@@ -1,70 +1,109 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ═════════════════════════════════════════════════════════════════════
-   DESIGN SYSTEM — ALL STYLES IN ONE FILE
-   OKLCH color tokens per brief 060c: “A rare book opened in a candlelit room.”
+   «Рукопись при свечах»
+   Тёмные «обложки» (hero, услуги, FAQ) чередуются со светлыми
+   «страницами» из пергамента (о практике, путь, запись).
+   Золото — тиснение. Багрянец — сургуч (кнопки). Свеча — тёплый свет.
+   Заголовки: Cormorant Garamond. Текст: Instrument Sans.
    ════════════════════════════════════════════════════════════════════ */
 
 @layer base {
-  /* ─── Design tokens (OKLCH) ─── */
   :root {
-    /* Color */
-    --bg: oklch(0.037 0.001 300);
-    --surface: oklch(0.067 0.002 300);
-    --surface-2: oklch(0.098 0.003 300);
-    --ink: oklch(0.920 0.008 65);
-    --muted: oklch(0.620 0.015 45);
-    --crimson: oklch(0.320 0.085 30);
-    --gold: oklch(0.660 0.095 55);
-    --hairline: oklch(0.920 0.008 65 / 0.08);
+    /* Тёмные поверхности: тёплый обугленный бордо, не чёрный */
+    --dark: oklch(0.215 0.034 30);
+    --dark-2: oklch(0.26 0.04 30);
+    --dark-3: oklch(0.165 0.026 30);
 
-    /* Radius — 2px per brief */
+    /* Пергамент */
+    --paper: oklch(0.948 0.022 85);
+    --paper-2: oklch(0.915 0.03 82);
+    --paper-ink: oklch(0.255 0.03 40);
+    --paper-muted: oklch(0.43 0.03 50);
+    --paper-accent: oklch(0.45 0.13 30);
+
+    /* Текст на тёмном */
+    --cream: oklch(0.955 0.02 85);
+    --cream-muted: oklch(0.8 0.03 75);
+
+    /* Акценты */
+    --gold: oklch(0.8 0.12 82);
+    --gold-deep: oklch(0.62 0.11 72);
+    --crimson: oklch(0.4 0.14 28);
+    --crimson-2: oklch(0.46 0.15 28);
+    --crimson-bright: oklch(0.7 0.15 30);
+    --candle: oklch(0.8 0.15 68);
+    --danger: oklch(0.7 0.17 25);
+    --success: oklch(0.76 0.12 150);
+
+    /* Прозрачности */
+    --gold-a15: color-mix(in oklab, var(--gold) 15%, transparent);
+    --gold-a25: color-mix(in oklab, var(--gold) 25%, transparent);
+    --gold-a40: color-mix(in oklab, var(--gold) 40%, transparent);
+    --hairline-d: color-mix(in oklab, var(--cream) 14%, transparent);
+    --hairline-p: color-mix(in oklab, var(--paper-ink) 20%, transparent);
+    --crimson-a35: color-mix(in oklab, var(--crimson) 35%, transparent);
+    --crimson-a60: color-mix(in oklab, var(--crimson) 60%, transparent);
+
+    /* Совместимость со старыми именами (их могут использовать компоненты) */
+    --bg: var(--dark);
+    --surface: var(--dark-2);
+    --surface-2: oklch(0.3 0.042 30);
+    --ink: var(--cream);
+    --muted: var(--cream-muted);
+    --hairline: var(--hairline-d);
+    --hairline-strong: color-mix(in oklab, var(--cream) 26%, transparent);
+
     --radius: 0.125rem;
+    --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-    /* Typefaces */
-    --font-serif: "Cormorant Garamond", serif;
-    --font-sans: "Inter", sans-serif;
+    --text-body: clamp(1rem, 0.3vw + 0.93rem, 1.125rem);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Fluid type scale via clamp() */
-    --text-eyebrow: 0.6875rem;       /* 11px */
-    --text-eyebrow-tracking: 0.26em;
-    --text-h1: clamp(2.875rem, 6vw + 1rem, 6.875rem);   /* 46–110px */
-    --text-h2: clamp(2.5rem, 5vw + 1rem, 5rem);
-    --text-h3: clamp(1.75rem, 3vw + 0.75rem, 2.5rem);
-    --text-body: clamp(0.9375rem, 1.5vw + 0.5rem, 1.125rem);
-    --text-lead: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+    /* Тон секции по умолчанию (тёмный). Светлые секции переопределяют */
+    --fg: var(--cream);
+    --fg-muted: var(--cream-muted);
+    --line: var(--hairline-d);
+    --accent: var(--gold);
+    --frame-bg: var(--dark);
+
+    /* Зерно пергамента */
+    --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: oklch(0.037 0.001 300);
-      --ink: oklch(0.920 0.008 65);
-    }
-  }
-
-  /* ─── Reset & base ─── */
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    background: var(--dark);
+    scrollbar-color: var(--hairline-strong) var(--dark);
+    scrollbar-width: thin;
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--ink);
+    margin: 0;
+    background-color: var(--dark);
+    color: var(--cream);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: 1.7;
-    margin: 0;
+    font-feature-settings: "kern", "liga";
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
-    color-scheme: dark;
   }
 
   h1,
@@ -73,368 +112,346 @@
   h4,
   .serif {
     font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 0.98;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
     text-wrap: balance;
+    font-feature-settings: "kern", "liga", "dlig", "onum";
   }
+  h1 { font-size: clamp(3rem, 7.5vw + 0.5rem, 7.5rem); font-weight: 400; margin: 0 0 1.25rem; }
+  h2 { font-size: clamp(2.25rem, 4.5vw + 0.75rem, 4.75rem); font-weight: 400; margin: 0 0 1.25rem; }
+  h3 { font-size: clamp(1.625rem, 2.2vw + 0.9rem, 2.375rem); margin: 0 0 0.75rem; }
+  h4 { font-size: 1.375rem; margin: 0 0 0.5rem; }
 
-  h1 {
-    font-size: var(--text-h1);
-    margin: 0 0 1rem 0;
-  }
-  h2 {
-    font-size: var(--text-h2);
-    margin: 0 0 1rem 0;
-  }
-  h3 {
-    font-size: var(--text-h3);
-    margin: 0 0 0.75rem 0;
-  }
-  h4 {
-    font-size: var(--text-body);
-    margin: 0 0 0.5rem 0;
-  }
+  p { margin: 0 0 1.1rem; text-wrap: pretty; }
+  strong { font-weight: 600; }
 
-  p {
-    margin: 0 0 1rem 0;
-    text-wrap: pretty;
-  }
-
-  a {
-    color: var(--gold);
+  :where(a) {
+    color: var(--accent, var(--gold));
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-color: var(--gold-a40);
     text-decoration-thickness: 1px;
-    text-decoration-color: var(--hairline);
-    transition: text-decoration-color 0.2s ease, color 0.2s ease;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
   }
+  :where(a):hover { text-decoration-color: currentColor; }
 
-  a:hover {
-    color: var(--gold);
-    text-decoration-color: var(--gold);
-  }
-
-  /* ─── Focus visible ring (dark-bg safe) ─── */
   :focus-visible {
-    outline: 2px solid var(--crimson);
-    outline-offset: 2px;
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+  }
+  ::selection { background: var(--crimson-a60); color: var(--cream); }
+
+  hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--hairline-strong), transparent);
+    margin: 3rem 0;
   }
 
-  /* ─── Drop cap ─── */
+  blockquote {
+    margin: 2rem 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 1px solid var(--gold-a40);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  img, svg, video { max-width: 100%; height: auto; }
+
+  /* Буквица */
   .drop-cap::first-letter {
     float: left;
     font-family: var(--font-serif);
-    font-size: 3.5rem;
-    font-weight: 700;
-    line-height: 0.9;
-    color: var(--gold);
     font-style: italic;
-    padding-right: 0.5rem;
-    padding-top: 0.1rem;
+    font-weight: 500;
+    font-size: 5.5rem;
+    line-height: 0.78;
+    color: var(--accent, var(--gold));
+    padding: 0.4rem 0.75rem 0 0;
+  }
+  @supports (initial-letter: 3) {
+    .drop-cap::first-letter {
+      initial-letter: 3;
+      font-size: inherit;
+      line-height: inherit;
+      padding: 0 0.6rem 0 0;
+    }
   }
 
-  /* ─── Roman-numeral section label ─── */
   .section-roman {
     display: inline-block;
-    font-size: var(--text-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: var(--text-eyebrow-tracking);
-    color: var(--gold);
-    font-family: var(--font-sans);
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.375rem;
+    letter-spacing: 0.1em;
+    color: var(--accent, var(--gold));
+    line-height: 1;
   }
 
-  /* ─── Diamond divider ─── */
+  /* Орнамент: линия — ромб — линия. Без маски, цвет линии любой фон переживёт */
   .diamond-divider {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1rem;
+    position: relative;
+    display: block;
+    width: min(12rem, 100%);
     height: 1rem;
     margin: 0 auto;
   }
+  .diamond-divider::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(
+            to right,
+            transparent,
+            color-mix(in oklab, var(--accent, var(--gold)) 55%, transparent) 25%,
+            color-mix(in oklab, var(--accent, var(--gold)) 55%, transparent) calc(50% - 0.9rem),
+            transparent calc(50% - 0.9rem),
+            transparent calc(50% + 0.9rem),
+            color-mix(in oklab, var(--accent, var(--gold)) 55%, transparent) calc(50% + 0.9rem),
+            color-mix(in oklab, var(--accent, var(--gold)) 55%, transparent) 75%,
+            transparent
+    );
+  }
   .diamond-divider::before {
     content: "";
-    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
     width: 0.5rem;
     height: 0.5rem;
-    background: var(--gold);
-    transform: rotate(45deg);
-    opacity: 0.6;
+    background: var(--accent, var(--gold));
+    transform: translate(-50%, -50%) rotate(45deg);
   }
 
-  /* ─── Hairline frame with expanding gold corner brackets ─── */
+  /* Главный элемент: книжная рамка (двойная линейка + золотые уголки) */
   .hairline-frame {
     position: relative;
-    border: 1px solid var(--hairline);
+    border: 1px solid var(--hairline-strong);
     border-radius: var(--radius);
-    overflow: hidden;
+    box-shadow: inset 0 0 0 4px var(--frame-bg), inset 0 0 0 5px var(--line);
   }
   .hairline-frame::before,
   .hairline-frame::after {
     content: "";
     position: absolute;
-    width: 0.5rem;
-    height: 0.5rem;
-    border: 1px solid var(--gold);
-    transition: all 0.3s ease;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 1px solid var(--accent, var(--gold));
+    pointer-events: none;
+    transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out);
   }
-  .hairline-frame::before {
-    top: -1px;
-    left: -1px;
-    border-right: none;
-    border-bottom: none;
-  }
-  .hairline-frame::after {
-    bottom: -1px;
-    right: -1px;
-    border-left: none;
-    border-top: none;
-  }
+  .hairline-frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .hairline-frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
   .hairline-frame:hover::before,
-  .hairline-frame:hover::after {
-    width: 1rem;
-    height: 1rem;
-    border-color: var(--gold);
+  .hairline-frame:hover::after,
+  .hairline-frame:focus-within::before,
+  .hairline-frame:focus-within::after {
+    width: 2rem;
+    height: 2rem;
   }
 
-  /* ─── Candle flame SVG container ─── */
-  .candle-flame {
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    color: var(--gold);
-  }
+  .candle-flame { display: inline-block; width: 1rem; height: 1rem; color: var(--gold); }
 
-  /* ─── Reduced motion ─── */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 999px; border: 2px solid var(--dark); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-a40); }
+
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
-
-  /* ─── Custom scrollbar ─── */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--surface);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--ink);
-    border-radius: var(--radius);
-    opacity: 0.2;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    opacity: 0.4;
-  }
-
-  /* ─── Text selection ─── */
-  ::selection {
-    background: oklch(from var(--crimson) l c h / 0.25);
-    color: var(--ink);
-  }
 }
 
 @layer components {
-  /* ─── Container ─── */
   .container {
     width: 100%;
     max-width: 100%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
+  @media (min-width: 640px) { .container { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .container { max-width: 76rem; padding-inline: 3rem; } }
 
-  @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-  }
+  .section { padding-block: clamp(5rem, 10vw, 9rem); }
+  .measure { max-width: 62ch; }
 
-  @media (min-width: 1024px) {
-    .container {
-      max-width: 72rem;
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
-  }
-
-  /* ─── Section ─── */
-  .section {
-    padding: 5rem 0;
-  }
-
-  @media (min-width: 1024px) {
-    .section {
-      padding: 8rem 0;
-    }
-  }
-
-  /* ─── Section header ─── */
-  .section-head {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
+  .section-head { text-align: center; margin-bottom: 4.5rem; }
   .section-eyebrow {
     display: inline-block;
-    font-size: var(--text-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: var(--text-eyebrow-tracking);
-    color: var(--gold);
-    margin-bottom: 1rem;
-    font-weight: 600;
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1875rem;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    color: var(--accent, var(--gold));
+    margin-bottom: 1.25rem;
   }
-
   .section-title {
     font-family: var(--font-serif);
-    font-size: var(--text-h2);
-    font-weight: 600;
-    margin: 0 0 1.5rem 0;
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 4.5vw + 0.75rem, 4.75rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
   }
-
   .section-desc {
-    color: var(--muted);
-    max-width: 48rem;
+    max-width: 40rem;
     margin: 0 auto 1rem;
-    font-size: var(--text-lead);
-    line-height: 1.8;
+    color: var(--fg-muted, var(--cream-muted));
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 0.8vw + 1.05rem, 1.55rem);
+    line-height: 1.45;
   }
 
-  /* ─── Card ─── */
   .card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
+    position: relative;
+    background: var(--dark-2);
+    border: 1px solid var(--hairline-d);
     border-radius: var(--radius);
-    padding: 1.75rem;
-    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 2rem;
+    transition: border-color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
   }
+  .card:hover { border-color: var(--gold-a40); }
+  .card-interactive { cursor: pointer; }
+  .card-interactive:hover { transform: translateY(-3px); }
 
-  .card:hover {
-    border-color: var(--gold);
-    transform: translateY(-2px);
-    box-shadow: 0 20px 40px -12px oklch(from var(--crimson) l c h / 0.08);
-  }
-
-  .card-interactive {
+  /* Кнопки */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.9rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.15s var(--ease-out);
   }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  .btn-primary { background: var(--crimson); border-color: var(--gold-a40); color: var(--cream); }
+  .btn-primary:hover {
+    background: var(--crimson-2);
+    border-color: var(--gold);
+    color: var(--cream);
+    box-shadow: 0 10px 36px -10px var(--crimson-a60);
+  }
+  .btn-gold { background: var(--gold); color: var(--dark); box-shadow: 0 0 0 1px var(--gold-a40); }
+  .btn-gold:hover { background: oklch(0.86 0.12 84); color: var(--dark); }
+  .btn-ghost { background: transparent; border-color: var(--hairline-strong); color: var(--cream); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
-  /* ─── Skip link ─── */
+  /* Формы (запись, админка) */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.8rem 1rem;
+    background: var(--dark-2);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+  }
+  .field::placeholder { color: color-mix(in oklab, var(--cream-muted) 65%, transparent); }
+  .field:hover { border-color: var(--gold-a40); }
+  .field:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--surface-2);
+    box-shadow: 0 0 0 3px var(--gold-a15);
+  }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+  textarea.field { min-height: 8rem; resize: vertical; }
+  .field-label { display: block; margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+  .field-hint { margin-top: 0.4rem; font-size: 0.875rem; color: var(--cream-muted); }
+  .field-error { margin-top: 0.4rem; font-size: 0.875rem; color: var(--danger); }
+
+  /* Юридические страницы */
+  .prose-legal { max-width: 68ch; margin-inline: auto; font-size: 1.0625rem; line-height: 1.8; }
+  .prose-legal h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); margin: 3.5rem 0 1rem; }
+  .prose-legal h3 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }
+  .prose-legal ul, .prose-legal ol { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+  .prose-legal li { margin-bottom: 0.45rem; }
+  .prose-legal li::marker { color: var(--gold); }
+
   .skip-link {
     position: absolute;
     top: -100%;
     left: 50%;
     transform: translateX(-50%);
-    padding: 0.5rem 1rem;
+    z-index: 2000;
+    padding: 0.6rem 1.1rem;
     background: var(--crimson);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-eyebrow);
-    font-weight: 600;
+    border: 1px solid var(--gold);
     border-radius: var(--radius);
-    z-index: 50;
-    transition: top 0.2s ease;
+    color: var(--cream);
+    font-size: 0.875rem;
+    font-weight: 600;
     text-decoration: none;
+    transition: top 0.2s var(--ease-out);
   }
+  .skip-link:focus { top: 1rem; }
 
-  .skip-link:focus {
-    top: 1rem;
-  }
+  .sigil { color: var(--accent, var(--gold)); opacity: 0.4; }
 
-  /* ─── Sigil (pure CSS ornamental flourish) ─── */
-  .sigil {
-    color: oklch(from var(--crimson) l c h / 0.25);
-    opacity: 0.6;
-  }
-
-  /* ─── Candle glow ─── */
-  .candle-glow {
-    position: relative;
-    overflow: hidden;
-  }
+  .candle-glow { position: relative; isolation: isolate; overflow: hidden; }
   .candle-glow::after {
     content: "";
     position: absolute;
     inset: -50%;
-    background: radial-gradient(
-      circle at 50% 30%,
-      oklch(from var(--crimson) l c h / 0.25),
-      transparent 60%
-    );
-    animation: flicker 6s ease-in-out infinite;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--candle) 30%, transparent), transparent 60%);
+    animation: flicker 7s ease-in-out infinite;
     pointer-events: none;
-    z-index: 0;
-  }
-  .candle-glow > * {
-    position: relative;
-    z-index: 1;
   }
 
-  /* ─── Film grain overlay ─── */
+  /* Зерно плёнки: рисуется самим CSS */
   .film-grain {
-    position: fixed;
+    position: absolute;
     inset: 0;
-    z-index: -50;
+    z-index: 1;
     pointer-events: none;
-    opacity: 0.04;
+    opacity: 0.09;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 180px 180px;
   }
+  .film-grain svg { display: none; }
 
-  /* ─── Dust motes container ─── */
-  .dust-motes {
-    position: fixed;
-    inset: 0;
-    z-index: -50;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  /* ─── Candlelight glow ─── */
-  .candlelight-glow {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: -10;
-    width: 80vh;
-    height: 80vh;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(
-      circle at 50% 40%,
-      oklch(from var(--crimson) l c h / 0.15),
-      transparent 60%
-    );
-    animation: candle-breathe 6s ease-in-out infinite;
-  }
-
-  /* ─── Vignette ─── */
+  .dust-motes { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .candlelight-glow { position: absolute; pointer-events: none; border-radius: 50%; }
   .vignette {
     position: fixed;
     inset: 0;
-    z-index: -40;
+    z-index: -10;
     pointer-events: none;
-    background: radial-gradient(
-      circle at center,
-      transparent 40%,
-      oklch(from var(--bg) l c h / 0.8) 100%
-    );
+    background: radial-gradient(ellipse at center, transparent 45%, color-mix(in oklab, var(--dark) 80%, black) 100%);
   }
 
-  /* ─── First-load overlay ─── */
   #first-load-overlay {
     position: fixed;
     inset: 0;
@@ -443,342 +460,496 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: var(--bg);
-    transition: opacity 700ms ease;
+    gap: 1.5rem;
+    background: var(--dark);
+    transition: opacity 0.8s var(--ease-out), visibility 0s linear 0.8s;
   }
-  #first-load-overlay[data-stage="done"] {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+  #first-load-overlay[data-stage="done"] { opacity: 0; visibility: hidden; pointer-events: none; }
 
-  /* ─── Sticky mobile CTA ─── */
   .sticky-cta {
     position: fixed;
-    bottom: 0;
     left: 0;
     right: 0;
+    bottom: 0;
     z-index: 50;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem 1rem 1rem 1rem;
-    background: oklch(from var(--bg) l c h / 0.9);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--hairline);
+    padding: 0.875rem 1rem calc(0.875rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in oklab, var(--dark) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--hairline-d);
     opacity: 0;
-    transition: opacity 300ms ease;
+    transform: translateY(100%);
     pointer-events: none;
+    transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
   }
-  .sticky-cta.visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .sticky-cta.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .sticky-cta a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    min-height: 3rem;
+    width: min(100%, 22rem);
     padding: 0.75rem 1.5rem;
-    background: var(--crimson);
-    color: var(--ink);
-    font-size: 0.875rem;
-    font-weight: 600;
+    background: var(--gold);
     border-radius: var(--radius);
-    min-height: 44px;
+    color: var(--dark);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     text-decoration: none;
-    transition: background 0.2s ease;
-  }
-  .sticky-cta a:hover {
-    background: oklch(from var(--crimson) l c h / 0.9);
   }
 
-  /* ─── Cursor glow (desktop only) ─── */
   .cursor-glow {
     position: fixed;
     z-index: 9999;
-    pointer-events: none;
-    width: 40px;
-    height: 40px;
-    border: 1px solid oklch(from var(--gold) l c h / 0.4);
-    border-radius: 50%;
-    transition: transform 100ms;
     display: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--gold-a40);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform 0.12s linear, opacity 0.3s ease;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .cursor-glow {
-      display: block;
-    }
-  }
+  @media (hover: hover) and (pointer: fine) { .cursor-glow { display: block; } }
 
-  /* ─── Sound toggle ─── */
   .sound-toggle {
     position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 50;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius);
-    border: 1px solid var(--hairline);
-    background: var(--surface);
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 51;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: color-mix(in oklab, var(--dark-2) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius);
+    color: var(--cream-muted);
     font-size: 0.875rem;
-    color: var(--muted);
-    transition: color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
   }
-  .sound-toggle:hover {
-    color: var(--gold);
-    border-color: var(--gold);
-  }
+  .sound-toggle:hover { color: var(--gold); border-color: var(--gold); }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .text-gold {
-    color: var(--gold);
-  }
-  .text-gold-dim {
-    color: oklch(from var(--gold) l 0.5 h);
-  }
-  .text-ink-muted {
-    color: var(--muted);
-  }
-  .text-ink {
-    color: var(--ink);
-  }
-  .text-lead {
-    font-size: var(--text-lead);
-  }
-  .text-muted {
-    color: var(--muted);
-  }
-  .bg-crimson {
-    background-color: var(--crimson);
-  }
-  .border-crimson {
-    border-color: var(--crimson);
-  }
-  .text-crimson {
-    color: var(--crimson);
-  }
-  .bg-crimson-surface {
-    background-color: oklch(from var(--crimson) l c h / 0.1);
-  }
-  .border-gold-dim {
-    border-color: oklch(from var(--gold) l c h / 0.4);
-  }
-  .bg-surface-hover {
-    background-color: var(--surface-2);
-  }
-  .bg-surface {
-    background-color: var(--surface);
-  }
-  .border-hairline {
-    border-color: var(--hairline);
-  }
-  .shadow-glow {
-    box-shadow: 0 20px 40px -12px oklch(from var(--crimson) l c h / 0.12);
-  }
-  .animate-draw-sigil {
-    animation: draw-sigil 3s ease-out forwards;
-  }
+  .text-balance { text-wrap: balance; }
+  .text-gold { color: var(--gold); }
+  .text-gold-dim { color: var(--gold-deep); }
+  .text-ink { color: var(--cream); }
+  .text-muted, .text-ink-muted { color: var(--cream-muted); }
+  .text-lead { font-size: 1.125rem; line-height: 1.75; }
+  .text-crimson { color: var(--crimson-bright); }
+  .bg-crimson { background-color: var(--crimson); }
+  .bg-crimson-surface { background-color: color-mix(in oklab, var(--crimson) 15%, transparent); }
+  .bg-surface { background-color: var(--dark-2); }
+  .bg-surface-hover { background-color: var(--surface-2); }
+  .border-crimson { border-color: var(--crimson); }
+  .border-hairline { border-color: var(--hairline-d); }
+  .border-gold-dim { border-color: var(--gold-a40); }
+  .shadow-glow { box-shadow: 0 24px 48px -24px var(--crimson-a60); }
+  .animate-draw-sigil { animation: draw-sigil 3.5s var(--ease-out) forwards; }
+  .animate-in { animation: fadeIn 0.9s var(--ease-out) both; animation-delay: var(--delay, 0ms); }
 }
 
 /* ═════════════════════════════════════════════════════════════════════
-   KEYFRAME ANIMATIONS (all animations consolidated here)
+   СТРАНИЦА: тона секций и переопределения под текущую разметку.
+   Селекторы через #id сильнее любых Tailwind-классов, поэтому
+   правятся стили, а не компоненты.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Тона */
+#content { color: var(--fg); }
+
+#about,
+#how-it-works,
+#begin {
+  --fg: var(--paper-ink);
+  --fg-muted: var(--paper-muted);
+  --line: var(--hairline-p);
+  --accent: var(--paper-accent);
+  --frame-bg: var(--paper);
+  color: var(--fg);
+  background-color: var(--paper);
+  background-image:
+          var(--paper-grain),
+          radial-gradient(90% 60% at 50% 0%, color-mix(in oklab, white 55%, transparent), transparent 70%);
+}
+#how-it-works { background-color: var(--paper-2); }
+
+#services {
+  --frame-bg: var(--dark-2);
+  background:
+          radial-gradient(70% 45% at 50% 0%, color-mix(in oklab, var(--crimson) 45%, transparent), transparent 72%),
+          var(--dark-2);
+}
+#faq { background: var(--dark); }
+
+/* Цвета текста по тону секции */
+#content .text-ink,
+#content :is(h1, h2, h3, h4) { color: var(--fg); }
+#content .text-muted,
+#content .text-ink-muted { color: var(--fg-muted); }
+#content .text-gold,
+#content .text-crimson { color: var(--accent); }
+#content [class*="border-hairline"] { border-color: var(--line); }
+
+/* Заголовки */
+#content h1,
+#content h2,
+#content h3 { font-family: var(--font-serif); font-weight: 400; text-wrap: balance; }
+#content h1 { font-size: clamp(3.5rem, 8.6vw, 8.25rem); line-height: 0.94; letter-spacing: -0.025em; margin: 0 0 1.75rem; }
+#content h2 { font-size: clamp(2.6rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
+#content h3 { font-size: clamp(1.75rem, 1.4vw + 1.2rem, 2.25rem); line-height: 1.1; letter-spacing: -0.01em; font-weight: 500; margin: 0 0 0.75rem; }
+#content h1 em,
+#content h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+
+#content .text-lead { font-size: 1.0625rem; line-height: 1.75; }
+
+/* Мелкие подписи: без крика капсом и без микроскопических размеров */
+#content .uppercase { text-transform: none; letter-spacing: 0.03em; }
+#content .tracking-widest { letter-spacing: 0.03em; }
+#content .text-xs { font-size: 0.9rem; line-height: 1.5; }
+#content [class*="text-[10px]"],
+#content [class*="text-[11px]"] { font-size: 0.8125rem; line-height: 1.5; }
+
+/* Шапки секций по центру, кроме «О практике» (там две колонки) */
+#services .container > div:first-child,
+#how-it-works .container > div:first-child,
+#faq .container > div:first-child { text-align: center; margin-bottom: 4rem; }
+#content .diamond-divider { width: min(12rem, 100%); height: 1rem; margin-bottom: 2rem; }
+#about .diamond-divider { margin-left: 0; }
+
+/* ── Шапка ── */
+header.fixed {
+  background: color-mix(in oklab, var(--dark) 82%, transparent);
+  border-bottom: 1px solid var(--hairline-d);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+header .uppercase { text-transform: none; letter-spacing: 0.02em; }
+header nav { font-size: 1rem; gap: 2.5rem; color: var(--cream-muted); }
+header nav a:hover { color: var(--gold); }
+header a[aria-label="Home"] span:first-child {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: none;
+}
+header .container > a:last-child {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  text-decoration: none;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--gold-a40);
+  border-radius: var(--radius);
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+header .container > a:last-child:hover { background: var(--gold-a15); border-color: var(--gold); text-decoration: none; }
+
+/* ── Hero ── */
+#hero {
+  isolation: isolate;
+  min-height: max(36rem, calc(100svh - 5rem));
+  padding-block: 4rem 5rem;
+  background:
+          radial-gradient(60% 55% at 50% 108%, color-mix(in oklab, var(--candle) 40%, transparent), transparent 72%),
+          radial-gradient(90% 70% at 50% -10%, color-mix(in oklab, var(--crimson) 55%, transparent), transparent 70%),
+          var(--dark);
+}
+#hero .container > div { text-align: center; }
+#hero .section-eyebrow {
+  text-transform: lowercase;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 1.75rem;
+}
+#hero .section-eyebrow::first-letter { text-transform: uppercase; }
+#hero p.text-lead {
+  max-width: 36rem;
+  margin-inline: auto;
+  font-size: clamp(1.125rem, 0.9vw + 1rem, 1.375rem);
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+/* CTA в hero: золотая кнопка, кликабельна вся площадь */
+#hero .bg-crimson {
+  position: relative;
+  padding: 1rem 3rem;
+  background: var(--gold);
+  border-radius: var(--radius);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 0 1px var(--gold-a40), 0 18px 50px -14px color-mix(in oklab, var(--candle) 65%, transparent);
+  transition: background-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+#hero .bg-crimson:hover { background: oklch(0.86 0.12 84); transform: translateY(-2px); }
+#hero .bg-crimson a { color: var(--dark); text-decoration: none; }
+#hero .bg-crimson a::after { content: ""; position: absolute; inset: 0; }
+
+/* Большая сигила за заголовком — единственный «громкий» элемент */
+#hero .sigil {
+  width: min(92vmin, 58rem);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--gold);
+  opacity: 0.17;
+  animation: sigil-turn 240s linear infinite;
+}
+#hero .cta-wrap {
+  position: relative;
+  z-index: 10;
+}
+
+#hero .candlelight-glow {
+  top: auto;
+  bottom: -35%;
+  left: 50%;
+  width: min(110vw, 72rem);
+  height: min(110vw, 72rem);
+  background: radial-gradient(circle, color-mix(in oklab, var(--candle) 24%, transparent), transparent 62%);
+  transform: translateX(-50%);
+  animation: candle-sway 9s ease-in-out infinite;
+}
+#hero .dust-motes > * {
+  background: var(--candle);
+  box-shadow: 0 0 8px 2px var(--gold-a40);
+  min-width: 2px;
+  min-height: 2px;
+  opacity: 0.7;
+}
+
+/* ── О практике (пергамент) ── */
+#about .grid { gap: clamp(2.5rem, 6vw, 6rem); }
+#about .text-lead { font-size: 1.1875rem; line-height: 1.8; color: var(--fg); }
+#about .italic.text-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+  line-height: 1.25;
+  padding-left: 2.75rem;
+}
+#about .italic.text-lead > span {
+  font-size: 5rem;
+  font-weight: 400;
+  line-height: 1;
+  left: 0;
+  top: -0.6rem;
+  color: var(--accent);
+}
+#about .hairline-frame {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  background: var(--paper-2);
+  background-image: var(--paper-grain);
+}
+#about .hairline-frame .sigil { width: 7rem; height: 7rem; opacity: 0.6; animation: sigil-turn 120s linear infinite; }
+#about .hairline-frame span.font-serif { font-size: 0.95rem; }
+
+/* ── Услуги: пергаментные карточки на тёмном ── */
+#services .grid { gap: 1.75rem; }
+#services .hairline-frame {
+  --fg: var(--paper-ink);
+  --fg-muted: var(--paper-muted);
+  --line: var(--hairline-p);
+  --accent: var(--paper-accent);
+  --frame-bg: var(--paper);
+  flex: 1;
+  min-height: 0;
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  border-color: color-mix(in oklab, var(--gold) 55%, transparent);
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--hairline-p), 0 40px 70px -45px black;
+  transition: transform 0.4s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+#services .hairline-frame:hover { transform: translateY(-4px); border-color: var(--gold); }
+#services .hairline-frame > .p-8 { flex: 1; display: flex; flex-direction: column; padding: 2.25rem 2rem 2rem; }
+#services .hairline-frame > .p-8 > .p-8 { padding: 1.5rem 0 0; border-top: 1px solid var(--line); }
+#services .hairline-frame .font-mono { display: none; }
+#services .hairline-frame .sigil { width: 2.5rem; height: 2.5rem; opacity: 0.7; }
+#services .hairline-frame h3 { font-size: 2.1rem; }
+#services .hairline-frame p.text-lead { font-size: 1.0625rem; color: var(--fg-muted); }
+#services .text-4xl { font-size: 3.75rem; font-weight: 500; line-height: 1; color: var(--fg); }
+#services span.block.text-gold {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.1rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+}
+#services button {
+  min-height: 3rem;
+  background: var(--crimson);
+  color: var(--cream);
+  border: 1px solid var(--gold-a40);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+#services button:hover { background: var(--crimson-2); border-color: var(--gold); }
+@media (min-width: 768px) {
+  #services .hairline-frame.border-gold\/60 { transform: translateY(-0.75rem); border-color: var(--gold); }
+  #services .hairline-frame.border-gold\/60:hover { transform: translateY(-1rem); }
+}
+
+/* ── Путь (пергамент) ── */
+#how-it-works .container > .absolute { display: none; } /* сломанная вертикальная линия */
+#how-it-works .grid { position: relative; gap: 3rem; }
+@media (min-width: 768px) {
+  #how-it-works .grid::before {
+    content: "";
+    position: absolute;
+    top: 1.75rem;
+    left: 16.66%;
+    right: 16.66%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--accent) 0 6px, transparent 6px 12px);
+    opacity: 0.5;
+  }
+}
+#how-it-works .rounded-full {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--paper-2);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 0 0.5rem var(--paper-2);
+}
+#how-it-works .rounded-full > span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+#how-it-works h3 { margin-top: 0.5rem; }
+
+/* ── FAQ ── */
+#faq .space-y-1 { max-width: 46rem; }
+#faq button {
+  padding-block: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1vw + 1.1rem, 1.65rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--fg);
+  cursor: pointer;
+}
+#faq button:hover { color: var(--accent); }
+#faq button > span:nth-child(3) { display: none; } /* дубль «+» */
+#faq button > span:nth-child(2) {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.3s var(--ease-out);
+}
+#faq button[aria-expanded="true"] > span:nth-child(2) { transform: rotate(45deg); }
+#faq [id^="accordion-content"] { color: var(--fg-muted); font-size: 1.0625rem; max-width: 40rem; }
+
+/* ── Запись (пергамент) ── */
+#begin .hairline-frame {
+  display: block;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background-color: var(--paper-2);
+  background-image: var(--paper-grain);
+}
+#begin .bg-surface-2 {
+  padding: 0.9rem 1rem;
+  background: color-mix(in oklab, var(--paper-ink) 6%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#begin .bg-surface-2 .sigil { width: 2rem; height: 2rem; opacity: 0.6; }
+#begin a.font-serif { font-size: 1.25rem; color: var(--accent); text-decoration-color: var(--line); }
+
+/* ── Подвал ── */
+#content footer {
+  background: var(--dark-3);
+  border-top: 1px solid var(--hairline-d);
+  padding-top: 4rem;
+  padding-bottom: 2.5rem;
+}
+#content footer h4 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+#content footer ul a { font-size: 1rem; }
+#content footer a[href^="https"] { width: auto; height: auto; padding: 0.55rem 1rem; font-size: 0.9rem; }
+#content footer .justify-between { flex-wrap: wrap; }
+
+@media (max-width: 767px) {
+  #hero { padding-block: 3rem 4rem; }
+  #hero .sigil { width: 130vw; }
+  #services .hairline-frame > .p-8 { padding: 1.75rem 1.5rem; }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   КЛЮЧЕВЫЕ КАДРЫ
    ════════════════════════════════════════════════════════════════════ */
 
 @keyframes flicker {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  25% {
-    opacity: 0.45;
-    transform: scale(1.02);
-  }
-  50% {
-    opacity: 0.2;
-    transform: scale(0.98);
-  }
-  75% {
-    opacity: 0.38;
-    transform: scale(1.01);
-  }
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  20% { opacity: 0.5; transform: scale(1.02); }
+  45% { opacity: 0.25; transform: scale(0.985); }
+  70% { opacity: 0.45; transform: scale(1.015); }
 }
-
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes draw-sigil {
-  to {
-    stroke-dashoffset: 0;
-  }
+@keyframes draw-sigil { to { stroke-dashoffset: 0; } }
+@keyframes reveal-node { to { opacity: 1; } }
+@keyframes sigil-turn { to { transform: rotate(360deg); } }
+@keyframes candle-sway {
+  0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
 }
-
-@keyframes reveal-node {
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes candle-breathe {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.05);
-  }
+  0%, 100% { opacity: 0.65; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
 }
-
-/* Dust motes — generated per-mote in JS, keyframes defined here */
-@keyframes mote-0 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(20px, -15px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-1 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(16px, -12px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-2 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(12px, -9px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-3 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(8px, -6px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-4 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(4px, -3px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-5 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(0, 0) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-6 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(-4px, 3px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-@keyframes mote-7 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(-8px, 6px) scale(1.3);
-    opacity: 0.7;
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════════════
-   PRINT STYLESHEET
-   ════════════════════════════════════════════════════════════════════ */
+ 
+/* Пылинки: десять траекторий (в разметке используются mote-0 … mote-9) */
+@keyframes mote-0 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(24px, -18px) scale(1.4); opacity: 0.85; } }
+@keyframes mote-1 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(18px, -26px) scale(1.3); opacity: 0.8; } }
+@keyframes mote-2 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; } 50% { transform: translate(-14px, -20px) scale(1.5); opacity: 0.9; } }
+@keyframes mote-3 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(10px, -10px) scale(1.2); opacity: 0.7; } }
+@keyframes mote-4 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; } 50% { transform: translate(-20px, -8px) scale(1.4); opacity: 0.8; } }
+@keyframes mote-5 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(6px, -30px) scale(1.3); opacity: 0.75; } }
+@keyframes mote-6 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; } 50% { transform: translate(-8px, 12px) scale(1.2); opacity: 0.8; } }
+@keyframes mote-7 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(-16px, 20px) scale(1.4); opacity: 0.85; } }
+@keyframes mote-8 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(14px, 16px) scale(1.3); opacity: 0.8; } }
+@keyframes mote-9 { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; } 50% { transform: translate(-10px, -24px) scale(1.4); opacity: 0.85; } }
 
 @media print {
-  * {
-    background: transparent !important;
-    color: #000 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-  a {
-    color: #000 !important;
-    text-decoration: underline !important;
-  }
-  .no-print,
-  header,
-  footer,
-  .sticky-cta,
-  .sound-toggle,
-  .cursor-glow {
-    display: none !important;
-  }
-  .print-only {
-    display: block !important;
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════════════
-   SAFE-AREA INSETS FOR iPhone
-   ════════════════════════════════════════════════════════════════════ */
-
-@supports (padding: max(0px)) {
-  body {
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
-    padding-top: max(1rem, env(safe-area-inset-top));
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
+  * { background: transparent !important; color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
+  body { background: #fff !important; }
+  a { text-decoration: underline !important; }
+  .no-print, header, footer, .sticky-cta, .sound-toggle, .cursor-glow, .film-grain,
+  .dust-motes, .candlelight-glow, .vignette, #first-load-overlay { display: none !important; }
 }

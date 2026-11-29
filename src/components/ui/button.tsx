@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "ghost" | "outline";
+  variant?: "primary" | "ghost" | "gold" | "outline";
   size?: "sm" | "default" | "large";
   asChild?: boolean;
 }
@@ -13,10 +13,10 @@ interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "default", asChild = false, ...props }, ref) => {
     const variants = {
-      primary: "bg-crimson text-white hover:bg-crimson/90 active:bg-crimson/80",
-      ghost: "bg-transparent text-ink hover:bg-surface",
-      outline:
-        "border border-hairline text-ink hover:bg-surface",
+      primary: "btn-primary",
+      ghost: "btn-ghost",
+      gold: "btn-gold",
+      outline: "btn-ghost",
     };
 
     const sizes = {
@@ -26,7 +26,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const base =
-      "inline-flex items-center justify-center gap-2 rounded font-medium min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--bg))] disabled:pointer-events-none disabled:opacity-50";
+      "btn min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--bg))] disabled:pointer-events-none disabled:opacity-50";
 
     if (asChild) {
       return (

@@ -19,32 +19,26 @@ export default function Header() {
 
   return (
     <header
-      className={React.useMemo(
-        () =>
-          "fixed top-0 left-0 right-0 z-50 border-b border-hairline/50 bg-ink-bg/80 backdrop-blur-md transition-colors duration-300" +
-          (scrolled ? " shadow-glow" : ""),
-        [scrolled]
-      )}
+      className={cn("site-header fixed top-0 left-0 right-0 z-50", scrolled && "scrolled")}
     >
-      <div className="container flex items-center justify-between h-16 px-4">
+      <div className="container">
         <Link
           href="/"
-          className="flex items-center gap-2 font-serif font-semibold text-xl text-ink tracking-tight no-underline"
+          className="flex items-center gap-2 no-underline"
           aria-label="Home"
         >
-          <span className="text-gold tracking-[0.26em] uppercase text-xs">[BRAND]</span>
+          <span className="block text-gold tracking-[0.14em] uppercase text-[11px] font-medium">
+            [BRAND]
+          </span>
           <CandleFlame className="w-4 h-4" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest text-muted">
+        <nav className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className={cn(
-                "no-underline hover:text-gold transition-colors",
-                pathname === link.href ? "text-gold" : ""
-              )}
+              className={cn("no-underline", pathname === link.href ? "text-gold" : "")}
             >
               {link.label}
             </Link>
@@ -53,16 +47,11 @@ export default function Header() {
 
         <Link
           href="/booking"
-          className="hidden md:block text-xs font-semibold uppercase tracking-widest text-gold no-underline hover:underline hover:decoration-gold transition-all"
+          className="hidden md:block block"
         >
           Book a session
         </Link>
       </div>
-
-      {/* Blurred bar appears after 40px scroll */}
-      {scrolled && (
-        <div className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold/40 to-transparent pointer-events-none" />
-      )}
     </header>
   );
 }

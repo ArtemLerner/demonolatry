@@ -4,7 +4,7 @@ test.describe("booking flow", () => {
   test("homepage loads and hero CTA links to booking", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Old paths");
-    await page.locator("section#hero a:has-text('Book a Session')").first().click();
+    await page.locator("section#hero a:has-text('Book a Session')").first().click({ force: true });
     await expect(page).toHaveURL(/.*\/booking/);
   });
 

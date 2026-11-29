@@ -15,12 +15,14 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-hairline bg-surface pt-12 pb-8">
+    <footer>
       <div className="container">
-        <div className="grid gap-10 md:grid-cols-4 mb-10">
+        <div className="grid gap-8 md:grid-cols-4 mb-12">
           <div className="col-span-4 md:col-span-1">
-            <div className="flex items-center gap-2 font-serif font-semibold text-xl text-ink tracking-tight mb-3">
-              <span className="text-gold tracking-[0.26em] uppercase text-xs">[BRAND]</span>
+            <div className="flex items-center gap-2 font-serif font-semibold text-xl text-ink tracking-tight mb-3 no-underline">
+              <span className="text-gold tracking-[0.14em] uppercase text-[11px] font-medium">
+                [BRAND]
+              </span>
               <CandleFlame className="w-4 h-4" />
             </div>
             <p className="text-xs text-muted">
@@ -28,37 +30,33 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted mb-4">
-              Services
-            </h4>
-            <ul className="space-y-3 text-sm text-ink-muted">
+            <h4>Services</h4>
+            <ul className="space-y-4 text-sm text-muted">
               <li>
-                <Link href="#services" className="no-underline hover:text-gold hover:decoration-gold transition-all">
+                <Link href="#services" className="no-underline">
                   Consultation
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="no-underline hover:text-gold hover:decoration-gold transition-all">
+                <Link href="#services" className="no-underline">
                   Deep Reading / Ritual
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="no-underline hover:text-gold hover:decoration-gold transition-all">
+                <Link href="#services" className="no-underline">
                   Ongoing Guidance
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted mb-4">
-              Legal
-            </h4>
-            <ul className="space-y-3 text-sm text-ink-muted">
+            <h4>Legal</h4>
+            <ul className="space-y-4 text-sm text-muted">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="no-underline hover:text-gold hover:decoration-gold transition-all"
+                    className="no-underline"
                   >
                     {l.label}
                   </Link>
@@ -67,10 +65,8 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted mb-4">
-              Follow
-            </h4>
-            <div className="flex gap-4">
+            <h4>Follow</h4>
+            <div className="flex gap-3">
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.label}
@@ -78,7 +74,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "w-10 h-10 rounded border border-hairline flex items-center justify-center text-sm text-ink-muted hover:text-gold hover:border-gold hover:decoration-gold transition-all",
+                    "w-10 h-10 rounded border border-hairline flex items-center justify-center text-sm text-muted hover:text-gold hover:border-gold transition-all",
                     s.label === "Instagram" ? "text-[11px]" : "text-sm"
                   )}
                 >
@@ -89,9 +85,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="border-hairline/50 mb-8" />
+        <hr className="border-hairline/50 mb-10" />
 
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Sigil size="sm" className="opacity-30" />
             <span className="text-[10px] text-muted uppercase tracking-widest">

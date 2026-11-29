@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     title: "[BRAND NAME] — Occult Practitioner",
     description:
       "Demonolatry and ritual work. Book a consultation or reading online.",
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",

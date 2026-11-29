@@ -119,11 +119,9 @@ export function BookingForm({
                     Select service
                   </span>
                 </div>
-                <label className="block text-sm font-medium mb-2 text-ink">
-                  Service
-                </label>
+                <label className="field-label">Service</label>
                 <select
-                  className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-crimson"
+                  className="field"
                   defaultValue={defaultService || "consultation"}
                   onChange={(e) => methods.setValue("service", e.target.value as any)}
                 >
@@ -147,15 +145,14 @@ export function BookingForm({
                     Date &amp; time
                   </span>
                 </div>
-                <label className="block text-sm font-medium mb-2 text-ink">
-                  Preferred date &amp; time
-                </label>
+                <label className="field-label">Preferred date &amp; time</label>
                 <Input
                   type="datetime-local"
                   min={minDateTime}
                   value={methods.getValues("dateTime")}
                   onChange={(e) => methods.setValue("dateTime", e.target.value)}
                   required
+                  label=""
                 />
                 <p className="mt-3 text-[12px] text-muted">
                   Your timezone: {methods.getValues("timezone")}
@@ -204,19 +201,14 @@ export function BookingForm({
                   Message
                 </span>
               </div>
-              <label className="block text-sm font-medium mb-2 text-ink">
-                What brings you here? (brief)
-              </label>
+              <label className="field-label">What brings you here? (brief)</label>
               <Textarea
                 rows={3}
                 placeholder="A few sentences about the working you have in mind…"
                 value={methods.getValues("message")}
                 onChange={(e) => methods.setValue("message", e.target.value)}
+                hint="Please do not include health, financial, or other sensitive personal data in this field."
               />
-              <p className="mt-3 text-[12px] text-muted">
-                Please do not include health, financial, or other sensitive
-                personal data in this field.
-              </p>
             </Card>
           </FadeInOnScroll>
 
@@ -256,9 +248,7 @@ export function BookingForm({
                   Payment method
                 </span>
               </div>
-              <label className="block text-sm font-medium mb-3 text-ink">
-                How would you like to pay?
-              </label>
+              <label className="field-label">How would you like to pay?</label>
               <div className="grid gap-3">
                 {availableProviders.map((p) => (
                   <label

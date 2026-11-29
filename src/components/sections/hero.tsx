@@ -38,7 +38,7 @@ export default function Hero() {
           <p className="text-lead text-muted mb-10 max-w-2xl mx-auto leading-relaxed">
             {HERO.sub}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="cta-wrap flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
               variant="primary"
               size="large"

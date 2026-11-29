@@ -10,6 +10,7 @@ interface CheckboxProps
   required?: boolean;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
+  hint?: string;
 }
 
 export function Checkbox({
@@ -20,44 +21,45 @@ export function Checkbox({
   required = false,
   checked = false,
   onChange,
+  hint,
+  inputClassName,
   ...props
-}: CheckboxProps) {
+}: CheckboxProps & { inputClassName?: string }) {
   const checkboxId = id || React.useId();
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange?.(e.target.checked);
   };
   return (
-    <div className="flex items-start gap-2" style={{ display: "contents" }}>
-      <input
-        id={checkboxId}
-        type="checkbox"
-        checked={checked}
-        onChange={handleChange}
-        className={cn(
-          "w-4 h-4 rounded border border-hairline bg-surface text-crimson focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:opacity-50",
-          className
-        )}
-        required={required}
-        {...props}
-      />
-      {label && (
-        <label
-          htmlFor={checkboxId}
-          className="text-sm text-ink cursor-pointer select-none"
-        >
-          {label}
-          {required && (
-            <span className="text-crimson ml-0.5" aria-label="required">
-              *
-            </span>
+    <div className={cn("space-y-1", className)} style={{ display: "contents" }}>
+      <div className="flex items-start gap-3">
+        <input
+          id={checkboxId}
+          type="checkbox"
+          checked={checked}
+          onChange={handleChange}
+          className={cn(
+            "w-1.25 h-1.25 rounded border border-hairline bg-surface text-crimson focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:opacity-50",
+            inputClassName
           )}
-        </label>
-      )}
-      {error && (
-        <p className="text-xs text-crimson" style={{ display: "contents" }}>
-          {error}
-        </p>
-      )}
+          required={required}
+          aria-invalid={error ? "true" : "false"}
+          {...props}
+        />
+        <div>
+          {label && (
+            <label htmlFor={checkboxId} className="field-label cursor-pointer select-none">
+              {label}
+              {required && (
+                <span className="text-crimson ml-0.5" aria-label="required">
+                  *
+                </span>
+              )}
+            </label>
+          )}
+          {hint && <p className="field-hint">{hint}</p>}
+        </div>
+      </div>
+      {error && <p className="field-error">{error}</p>}
     </div>
   );
 }
