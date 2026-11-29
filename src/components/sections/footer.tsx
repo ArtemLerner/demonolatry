@@ -77,7 +77,7 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded border border-ink-border flex items-center justify-center text-sm text-foreground-muted hover:text-gold hover:border-gold/50 transition-colors"
+                  className="w-11 h-11 rounded border border-ink-border flex items-center justify-center text-sm text-foreground-muted hover:text-gold hover:border-gold/50 transition-colors"
                 >
                   {s.label}
                 </a>

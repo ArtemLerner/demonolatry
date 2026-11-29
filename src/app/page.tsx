@@ -11,7 +11,7 @@ import Footer from "@/components/sections/footer";
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen relative">
+    <main id="content" className="min-h-screen relative">
       <Hero />
       <About />
       <Services />

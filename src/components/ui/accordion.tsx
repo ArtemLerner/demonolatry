@@ -61,7 +61,7 @@ const AccordionTrigger = React.forwardRef<
       aria-controls={`accordion-content-${value}`}
       disabled={disabled}
       className={cn(
-        "flex w-full items-center justify-between py-4 text-left text-sm font-medium text-foreground hover:text-gold transition-colors focus:outline-none",
+        "flex w-full items-center justify-between py-4 min-h-[44px] text-left text-sm font-medium text-foreground hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background))]",
         className
       )}
       onClick={() => setExpanded((prev) => !prev)}
