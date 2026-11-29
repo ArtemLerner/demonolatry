@@ -36,12 +36,6 @@ export default function Testimonials() {
         <FadeInOnScroll delay={0.2} className="relative">
           <div className="max-w-2xl mx-auto text-center">
             <div className="relative min-h-[200px]">
-              <motionQuote
-                className={cn(
-                  "absolute inset-0 opacity-0 transition-opacity duration-800",
-                  active === 0 ? "opacity-100 relative" : ""
-                )}
-              />
               {t && (
                 <blockquote
                   className="relative text-4xl md:text-5xl font-serif font-medium text-ink italic leading-none mb-6"

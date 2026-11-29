@@ -53,7 +53,7 @@ export default function Sessions() {
                     </h3>
                     <p className="text-lead text-muted leading-relaxed mb-8 flex-grow">
                       {service.description}
-                    </div>
+                    </p>
                     <div className="p-8 border-t border-hairline/50">
                       {isMiddle && (
                         <span className="text-[10px] font-semibold uppercase tracking-widest text-gold mb-3 block">

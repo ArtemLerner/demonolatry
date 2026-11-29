@@ -1,7 +1,7 @@
 "use client";
 
-import { useScroll, useTransform } from "framer-motion";
-import { motion } from "framer-motion";
+import * as React from "react";
+import { useScroll, useTransform, motion } from "framer-motion";
 import { SectionLabel } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
@@ -9,8 +9,15 @@ import { cn } from "@/lib/utils";
 import { PATH } from "@/content/sections/path";
 
 export default function HowItWorks() {
+  const sectionRef = React.useRef<HTMLDivElement>(null);
+  const scrollY = useScroll({
+    target: sectionRef,
+    offset: ["start 100%", "end 0%"],
+  });
+  const lineHeight = useTransform(scrollY.scrollYProgress, [0, 1], [0, "100%"]);
+
   return (
-    <section id="how-it-works" className="relative section">
+    <section id="how-it-works" className="relative section" ref={sectionRef}>
       <div className="container relative">
         <FadeInOnScroll delay={0.1}>
           <SectionLabel roman={PATH.roman} />
@@ -24,14 +31,7 @@ export default function HowItWorks() {
         <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] -ml-[0.5px]">
           <motion.div
             className="absolute inset-0 bg-gold/40"
-            style={{
-              height: useTransform(
-                useScroll({ target: document.body, offset: ["start 100%", "end 0%"] }),
-                [0, 1],
-                [0, "100%"]
-              ),
-              transformOrigin: "bottom",
-            }}
+            style={{ height: lineHeight, transformOrigin: "bottom" }}
           />
         </div>
 

@@ -42,7 +42,7 @@ module.exports = {
       animation: {
         flicker: "flicker 4s ease-in-out infinite",
         "fade-in": "fadeIn 0.8s ease-out both",
-        spin-slow: "spin 120s linear infinite",
+        "spin-slow": "spin 120s linear infinite",
       },
       keyframes: {
         flicker: {

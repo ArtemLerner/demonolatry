@@ -3,8 +3,8 @@ import { test, expect } from "@playwright/test";
 test.describe("booking flow", () => {
   test("homepage loads and hero CTA links to booking", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("Occult practitioner");
-    await page.getByRole("link", { name: /Book a session/ }).first().click();
+    await expect(page.locator("h1")).toContainText("Old paths");
+    await page.locator("section#hero a:has-text('Book a Session')").first().click();
     await expect(page).toHaveURL(/.*\/booking/);
   });
 
