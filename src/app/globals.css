@@ -6,54 +6,35 @@
 
 @layer base {
   :root {
-    /* Color — near-black base, crimson accent, muted gold */
-    --background: 10 10 12;
-    --foreground: 232 226 218;
-    --foreground-muted: 142 132 122;
-    --foreground-dim: 90 80 72;
+    /* Color — OKLCH per design brief 060c */
+    --bg: oklch(0.037 0.001 300);
+    --surface: oklch(0.067 0.002 300);
+    --surface-2: oklch(0.098 0.003 300);
+    --ink: oklch(0.920 0.008 65);
+    --muted: oklch(0.620 0.015 45);
+    --crimson: oklch(0.320 0.085 30);
+    --gold: oklch(0.660 0.095 55);
+    --hairline: oklch(0.920 0.008 65 / 0.08);
 
-    --surface: 18 16 22;
-    --surface-hover: 26 24 30;
-
-    --border: 42 36 44;
-    --border-hover: 74 62 76;
-    --border-focus: 139 26 26;
-
-    --crimson: 139 26 26;
-    --crimson-glow: 139 26 26 / 0.25;
-    --crimson-surface: 26 10 10 / 0.5;
-
-    --gold: 184 151 90;
-    --gold-dim: 140 115 70;
-    --gold-glow: 184 151 90 / 0.2;
-
-    --muted: 110 100 95;
-
-    --radius-sm: 0.375rem;
-    --radius: 0.625rem;
-    --radius-lg: 0.875rem;
+    --radius: 0.125rem; /* 2px per brief */
 
     --font-serif: "Cormorant Garamond", serif;
     --font-sans: "Inter", sans-serif;
 
-    /* Type scale */
-    --text-eyebrow: 0.75rem;
-    --text-eyebrow-tracking: 0.22em;
-    --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lg: 1.125rem;
-    --text-xl: 1.25rem;
-    --text-2xl: 1.5rem;
-    --text-3xl: 1.875rem;
-    --text-4xl: 2.25rem;
-    --text-5xl: 3rem;
-    --text-6xl: 4rem;
+    /* Fluid type scale via clamp() */
+    --text-eyebrow: 0.6875rem; /* 11px */
+    --text-eyebrow-tracking: 0.26em;
+    --text-h1: clamp(2.875rem, 6vw + 1rem, 6.875rem); /* 46-110px */
+    --text-h2: clamp(2.5rem, 5vw + 1rem, 5rem);
+    --text-h3: clamp(1.75rem, 3vw + 0.75rem, 2.5rem);
+    --text-body: clamp(0.9375rem, 1.5vw + 0.5rem, 1.125rem);
+    --text-lead: clamp(1rem, 2vw + 0.5rem, 1.25rem);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: 10 10 12;
-      --foreground: 232 226 218;
+      --bg: oklch(0.037 0.001 300);
+      --ink: oklch(0.920 0.008 65);
     }
   }
 
@@ -66,14 +47,15 @@
   }
 
   body {
-    background-color: rgb(var(--background));
-    color: rgb(var(--foreground));
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-size: var(--text-base);
+    font-size: var(--text-body);
     line-height: 1.7;
     margin: 0;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    color-scheme: dark;
   }
 
   h1,
@@ -83,35 +65,137 @@
   .serif {
     font-family: var(--font-serif);
     font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-wrap: balance;
   }
 
-  h1 { font-size: var(--text-6xl); margin: 0 0 1rem 0; }
-  h2 { font-size: var(--text-5xl); margin: 0 0 1rem 0; }
-  h3 { font-size: var(--text-3xl); margin: 0 0 0.75rem 0; }
-  h4 { font-size: var(--text-xl); margin: 0 0 0.5rem 0; }
+  h1 {
+    font-size: var(--text-h1);
+    margin: 0 0 1rem 0;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    margin: 0 0 1rem 0;
+  }
+  h3 {
+    font-size: var(--text-h3);
+    margin: 0 0 0.75rem 0;
+  }
+  h4 {
+    font-size: var(--text-body);
+    margin: 0 0 0.5rem 0;
+  }
 
-  p { margin: 0 0 1rem 0; }
+  p {
+    margin: 0 0 1rem 0;
+    text-wrap: pretty;
+  }
 
   a {
-    color: rgb(var(--gold));
+    color: var(--gold);
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 1px;
-    text-decoration-color: rgb(var(--gold) / 0.35);
+    text-decoration-color: var(--hairline);
     transition: text-decoration-color 0.2s ease, color 0.2s ease;
   }
 
   a:hover {
-    color: rgb(var(--gold));
-    text-decoration-color: rgb(var(--gold));
+    color: var(--gold);
+    text-decoration-color: var(--gold);
   }
 
   /* Focus visible ring with offset for dark backgrounds */
   :focus-visible {
-    outline: 2px solid rgb(var(--border-focus));
+    outline: 2px solid var(--crimson);
     outline-offset: 2px;
+  }
+
+  /* Drop cap */
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--gold);
+    font-style: italic;
+    padding-right: 0.5rem;
+    padding-top: 0.1rem;
+  }
+
+  /* Roman numeral section label */
+  .section-roman {
+    display: inline-block;
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: var(--text-eyebrow-tracking);
+    color: var(--gold);
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  /* Diamond divider */
+  .diamond-divider {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    margin: 0 auto;
+  }
+  .diamond-divider::before {
+    content: "";
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  /* Hairline frame */
+  .hairline-frame {
+    position: relative;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .hairline-frame::before,
+  .hairline-frame::after {
+    content: "";
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid var(--gold);
+    transition: all 0.3s ease;
+  }
+  .hairline-frame::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .hairline-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+  .hairline-frame:hover::before,
+  .hairline-frame:hover::after {
+    width: 1rem;
+    height: 1rem;
+    border-color: var(--gold);
+  }
+
+  /* Candle flame SVG container */
+  .candle-flame {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    color: var(--gold);
   }
 
   /* Reduced motion: disable animations */
@@ -132,20 +216,21 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: rgb(var(--surface));
+    background: var(--surface);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(var(--border));
-    border-radius: 4px;
+    background: var(--ink);
+    border-radius: var(--radius);
+    opacity: 0.2;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--foreground-muted));
+    opacity: 0.4;
   }
 
   /* Text selection */
   ::selection {
-    background: rgb(var(--crimson-glow));
-    color: rgb(var(--foreground));
+    background: oklch(from var(--crimson) l c h / 0.25);
+    color: var(--ink);
   }
 }
 
@@ -343,38 +428,161 @@
   }
 }
 
+@layer components {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 72rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding: 8rem 0;
+    }
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: var(--text-eyebrow-tracking);
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 48rem;
+    margin: 0 auto 1rem;
+    font-size: var(--text-lead);
+    line-height: 1.8;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -12px oklch(from var(--crimson) l c h / 0.08);
+  }
+
+  .card-interactive {
+    cursor: pointer;
+  }
+
+  .sigil {
+    color: oklch(from var(--crimson) l c h / 0.25);
+    opacity: 0.6;
+  }
+
+  /* Skip link for keyboard users */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 1rem;
+    background: var(--crimson);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    border-radius: var(--radius);
+    z-index: 50;
+    transition: top 0.2s ease;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
   .text-gold {
-    color: rgb(var(--gold));
+    color: var(--gold);
   }
   .text-gold-dim {
-    color: rgb(var(--gold-dim));
+    color: oklch(from var(--gold) l 0.5 h);
   }
-  .text-foreground-muted {
-    color: rgb(var(--foreground-muted));
+  .text-ink-muted {
+    color: var(--muted);
   }
   .text-foreground-dim {
-    color: rgb(var(--foreground-dim));
+    color: oklch(from var(--ink) l 0.6 h);
   }
   .bg-crimson {
-    background-color: rgb(var(--crimson));
+    background-color: var(--crimson);
   }
   .border-crimson {
-    border-color: rgb(var(--crimson));
+    border-color: var(--crimson);
   }
   .text-crimson {
-    color: rgb(var(--crimson));
+    color: var(--crimson);
   }
   .bg-crimson-surface {
-    background-color: rgb(var(--crimson-surface));
+    background-color: oklch(from var(--crimson) l c h / 0.1);
   }
   .border-gold-dim {
-    border-color: rgb(var(--gold-dim) / 0.4);
+    border-color: oklch(from var(--gold) l c h / 0.4);
   }
   .bg-surface-hover {
-    background-color: rgb(var(--surface-hover));
+    background-color: var(--surface-2);
+  }
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  .border-hairline {
+    border-color: var(--hairline);
+  }
+  .text-ink {
+    color: var(--ink);
   }
 }
