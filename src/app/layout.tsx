@@ -47,10 +47,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.svg" />
         <link rel="sitemap" href="/sitemap.xml" />
       </head>
       <body className={`bg-ink-bg text-foreground antialiased ${inter.variable} ${cormorant.variable}`}>
+        <a href="#content" className="skip-link">Skip to content</a>
         {children}
       </body>
     </html>

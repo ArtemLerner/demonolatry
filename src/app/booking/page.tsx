@@ -13,10 +13,16 @@ export default async function BookingPage({
 
   return (
     <main className="min-h-screen flex flex-col">
-      <BookingForm
-        defaultService={service}
-        availableProviders={availableProviders}
-      />
+      <section className="relative section">
+        <div className="container">
+          <div className="section-eyebrow mb-2">Book a session</div>
+          <h2 className="text-5xl md:text-6xl font-serif font-semibold mb-2 leading-tight">
+            Reserve your working
+          </h2>
+          <hr className="gold-divider mb-10" />
+          <BookingForm defaultService={service} availableProviders={availableProviders} />
+        </div>
+      </section>
     </main>
   );
 }

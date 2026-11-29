@@ -42,23 +42,24 @@ const FAQS = [
 
 export default function FAQ() {
   return (
-    <section id="faq">
+    <section id="faq" className="relative section">
       <div className="container">
         <FadeInOnScroll delay={0.1}>
           <div className="section-eyebrow mb-2">FAQ</div>
-          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-8 leading-tight">
+          <h2 className="text-5xl md:text-6xl font-serif font-semibold mb-2 leading-tight">
             Frequently asked
           </h2>
+          <hr className="gold-divider mb-10" />
         </FadeInOnScroll>
 
-        <Accordion className="max-w-2xl mx-auto">
+        <Accordion className="max-w-2xl mx-auto" type="single" collapsible>
           {FAQS.map((faq, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
-              <AccordionTrigger value={`faq-${i}`}>
+              <AccordionTrigger value={`faq-${i}`} className="text-base font-serif font-semibold text-foreground">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent value={`faq-${i}`}>
-                <p className="text-ink-muted leading-relaxed">{faq.a}</p>
+              <AccordionContent value={`faq-${i}`} className="text-foreground-muted text-sm leading-relaxed">
+                <p>{faq.a}</p>
               </AccordionContent>
             </AccordionItem>
           ))}
