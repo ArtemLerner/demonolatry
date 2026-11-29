@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/content/site";
-import { CandleFlame } from "@/components/layout/signature";
 import { cn } from "@/lib/utils";
 
 export default function Header() {
@@ -30,7 +29,6 @@ export default function Header() {
           <span className="block text-gold tracking-[0.14em] uppercase text-[11px] font-medium">
             [BRAND]
           </span>
-          <CandleFlame className="w-4 h-4" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

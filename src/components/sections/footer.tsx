@@ -3,9 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { SITE, SOCIAL_LINKS, LEGAL_LINKS, DISCLAIMER } from "@/content/site";
-import { Sigil } from "@/components/layout/signature";
-import { CandleFlame } from "@/components/layout/signature";
-import { cn } from "@/lib/utils";
 
 export default function Footer() {
   const [year, setYear] = React.useState<number | null>(null);
@@ -15,49 +12,45 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer>
+    <footer className="site-footer">
       <div className="container">
-        <div className="grid gap-8 md:grid-cols-4 mb-12">
+        <div className="footer-top grid gap-6 md:grid-cols-4 mb-14">
           <div className="col-span-4 md:col-span-1">
-            <div className="flex items-center gap-2 font-serif font-semibold text-xl text-ink tracking-tight mb-3 no-underline">
-              <span className="text-gold tracking-[0.14em] uppercase text-[11px] font-medium">
-                [BRAND]
-              </span>
-              <CandleFlame className="w-4 h-4" />
-            </div>
-            <p className="text-xs text-muted">
-              {SITE.tagline}
-            </p>
+            <a
+              href="/"
+              className="footer-brand block mb-3 no-underline"
+              aria-label="Home"
+            >
+              <span className="footer-brand-mark">[BRAND]</span>
+            </a>
+            <p className="footer-tagline">{SITE.tagline}</p>
           </div>
           <div>
-            <h4>Services</h4>
-            <ul className="space-y-4 text-sm text-muted">
+            <h4 className="footer-heading">Services</h4>
+            <ul className="footer-links space-y-4">
               <li>
-                <Link href="#services" className="no-underline">
+                <Link href="#services" className="footer-link">
                   Consultation
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="no-underline">
+                <Link href="#services" className="footer-link">
                   Deep Reading / Ritual
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="no-underline">
+                <Link href="#services" className="footer-link">
                   Ongoing Guidance
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4>Legal</h4>
-            <ul className="space-y-4 text-sm text-muted">
+            <h4 className="footer-heading">Legal</h4>
+            <ul className="footer-links space-y-4">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="no-underline"
-                  >
+                  <Link href={l.href} className="footer-link">
                     {l.label}
                   </Link>
                 </li>
@@ -65,18 +58,16 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Follow</h4>
-            <div className="flex gap-3">
+            <h4 className="footer-heading">Follow</h4>
+            <div className="footer-social flex gap-3">
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(
-                    "w-10 h-10 rounded border border-hairline flex items-center justify-center text-sm text-muted hover:text-gold hover:border-gold transition-all",
-                    s.label === "Instagram" ? "text-[11px]" : "text-sm"
-                  )}
+                  className="footer-social-link"
+                  aria-label={s.label}
                 >
                   {s.label}
                 </a>
@@ -85,32 +76,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="border-hairline/50 mb-10" />
+        <hr className="footer-divider" />
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Sigil size="sm" className="opacity-30" />
-            <span className="text-[10px] text-muted uppercase tracking-widest">
-              Sigil of the practice
-            </span>
-          </div>
-          <p className="text-[11px] text-muted leading-relaxed max-w-2xl">
+        <div className="footer-bottom flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="footer-copy">
             {DISCLAIMER}
             <br />
-            {year != null ? (
-              <>
-                © {year} {SITE.name}. All rights reserved.
-              </>
-            ) : (
-              <>
-                © {SITE.name}. All rights reserved.
-              </>
-            )}
+            {year != null ? `© ${year} ${SITE.name}` : `© ${SITE.name}`}. All
+            rights reserved.
           </p>
-          <div className="flex items-center gap-2 text-[10px] text-muted uppercase tracking-widest">
-            <CandleFlame className="w-3 h-3" />
-            <span>Flame</span>
-          </div>
         </div>
       </div>
     </footer>

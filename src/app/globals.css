@@ -882,25 +882,129 @@ header .container > a:last-child:hover { background: var(--gold-a15); border-col
 #begin .bg-surface-2 .sigil { width: 2rem; height: 2rem; opacity: 0.6; }
 #begin a.font-serif { font-size: 1.25rem; color: var(--accent); text-decoration-color: var(--line); }
 
-/* ── Подвал ── */
-#content footer {
-  background: var(--dark-3);
-  border-top: 1px solid var(--hairline-d);
-  padding-top: 4rem;
-  padding-bottom: 2.5rem;
+/* ── Подвал (без картинок, только типографика и линейки) ── */
+.site-footer {
+  border-top: 1px solid oklch(from var(--hairline) l c h / 0.35);
+  background: var(--surface);
 }
-#content footer h4 {
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+}
+@media (min-width: 1024px) {
+  .footer-top {
+    grid-template-columns: 1fr 1.15fr 1.15fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.footer-brand {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 1rem;
+}
+.footer-brand-mark {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
   color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.footer-tagline {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: oklch(from var(--muted) l c h / 0.7);
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  max-width: 26ch;
+}
+
+.footer-heading {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: oklch(from var(--muted) l c h / 0.55);
   margin-bottom: 1.25rem;
 }
-#content footer ul a { font-size: 1rem; }
-#content footer a[href^="https"] { width: auto; height: auto; padding: 0.55rem 1rem; font-size: 0.9rem; }
-#content footer .justify-between { flex-wrap: wrap; }
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.footer-link {
+  font-size: 0.9rem;
+  color: oklch(from var(--muted) l c h / 0.85);
+  text-decoration: none;
+  line-height: 1.6;
+  transition: all 0.2s ease;
+}
+.footer-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.75rem;
+}
+.footer-social-link {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  color: oklch(from var(--muted) l c h / 0.8);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.footer-social-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: oklch(from var(--gold) l c h / 0.06);
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid oklch(from var(--hairline) l c h / 0.25);
+  margin: 0;
+}
+
+.footer-bottom {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+}
+.footer-copy {
+  font-size: 0.72rem;
+  color: oklch(from var(--muted) l c h / 0.55);
+  line-height: 1.7;
+  max-width: 34ch;
+}
+.footer-copy br { display: none; }
+@media (min-width: 768px) {
+  .footer-copy br { display: block; }
+}
 
 @media (max-width: 767px) {
   #hero { padding-block: 3rem 4rem; }

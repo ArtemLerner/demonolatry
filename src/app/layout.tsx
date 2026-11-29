@@ -54,7 +54,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.svg" />
         <link rel="sitemap" href="/sitemap.xml" />
         <meta name="theme-color" content="#09090b" />
         <script
