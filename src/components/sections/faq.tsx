@@ -52,7 +52,7 @@ export default function FAQ() {
           <hr className="gold-divider mb-10" />
         </FadeInOnScroll>
 
-        <Accordion className="max-w-2xl mx-auto" type="single" collapsible>
+        <Accordion className="max-w-2xl mx-auto">
           {FAQS.map((faq, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
               <AccordionTrigger value={`faq-${i}`} className="text-base font-serif font-semibold text-foreground">
