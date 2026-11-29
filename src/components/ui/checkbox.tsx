@@ -34,7 +34,7 @@ export function Checkbox({
         checked={checked}
         onChange={handleChange}
         className={cn(
-          "w-4 h-4 rounded border border-ink-border bg-ink-card text-crimson focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:opacity-50",
+          "w-4 h-4 rounded border border-hairline bg-surface text-crimson focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         required={required}
@@ -43,7 +43,7 @@ export function Checkbox({
       {label && (
         <label
           htmlFor={checkboxId}
-          className="text-sm text-foreground cursor-pointer select-none"
+          className="text-sm text-ink cursor-pointer select-none"
         >
           {label}
           {required && (

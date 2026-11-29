@@ -17,10 +17,10 @@ export function ScrollIndicator() {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-opacity pointer-events-none">
-      <span className="text-[10px] text-ink-muted uppercase tracking-widest font-medium">
+      <span className="text-[10px] text-muted uppercase tracking-widest font-medium">
         Scroll
       </span>
-      <div className="w-px h-4 bg-ink-border animate-bounce" />
+      <div className="w-px h-4 bg-hairline animate-bounce" />
     </div>
   );
 }
