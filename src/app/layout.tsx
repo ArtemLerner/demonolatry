@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import * as React from "react";
 import { Inter } from "next/font/google";
 import { Cormorant_Garamond } from "next/font/google";
 import Header from "@/components/layout/header";
+import { StickyMobileCTA } from "@/components/layout/interactions";
+import { CursorGlow } from "@/components/layout/interactions";
+import { SoundToggle } from "@/components/layout/interactions";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,6 +42,9 @@ export const metadata: Metadata = {
     description: "Demonolatry and ritual work.",
   },
   robots: { index: true, follow: true },
+  other: {
+    "theme-color": "#09090b",
+  },
 };
 
 export default function RootLayout({
@@ -50,11 +57,35 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.svg" />
         <link rel="sitemap" href="/sitemap.xml" />
+        <meta name="theme-color" content="#09090b" />
+        <script
+          id="json-ld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: "[BRAND NAME]",
+              description:
+                "Demonolatry and ritual work. Private consultations and ritual guidance.",
+              url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+              telephone: process.env.ADMIN_EMAIL || "hello@example.com",
+              areaServed: "US",
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Services",
+              },
+            }),
+          }}
+        />
       </head>
       <body className={`bg-ink-bg text-ink antialiased ${inter.variable} ${cormorant.variable}`}>
         <a href="#content" className="skip-link">Skip to content</a>
         <Header />
         {children}
+        <StickyMobileCTA />
+        <CursorGlow />
+        <SoundToggle />
       </body>
     </html>
   );
