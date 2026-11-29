@@ -2,7 +2,8 @@
 
 Dark, atmospheric, premium booking site for an occult practitioner
 (demonolatry & ritual work). Built with Next.js 15 (App Router), TypeScript,
-Tailwind CSS, Supabase (PostgreSQL), Stripe Checkout, and Resend.
+Tailwind CSS, Supabase (PostgreSQL), provider-agnostic payments (NOWPayments
+crypto + manual bank/Payoneer), and Resend.
 
 Designed mobile-first (390px) for TikTok traffic. Turn a viewer into a paying
 client in as few taps as possible, and capture every lead's contact data safely.
@@ -11,7 +12,7 @@ client in as few taps as possible, and capture every lead's contact data safely.
 
 - Next.js 15 App Router + TypeScript + Tailwind CSS
 - Supabase (PostgreSQL + RSL) — database
-- Stripe Checkout — payments (never touches card data)
+- Provider-agnostic payments — NOWPayments crypto (USDT/BTC) + manual bank/Payoneer (never touches card data)
 - Resend — transactional email
 - Zod + React Hook Form — forms & validation
 - Cloudflare Turnstile + honeypot + rate limiting — bot protection
@@ -28,7 +29,7 @@ src/
   components/       # UI primitives + landing sections + booking form
   config/           # services.ts, availability.ts, site.ts (editable config)
   data/             # testimonials.json driver
-  lib/              # supabase, stripe, resend, validation, auth, rate-limit
+  lib/              # supabase, payment, resend, validation, auth, rate-limit
   types/
 scripts/seed.ts     # Demo data seed
 supabase/schema.sql # PostgreSQL schema (run in Supabase SQL editor)
@@ -38,7 +39,7 @@ supabase/schema.sql # PostgreSQL schema (run in Supabase SQL editor)
 
 - Node.js 20+
 - A Supabase project
-- A Stripe account (test mode first)
+- A NOWPayments account (for crypto payments) — optional if you only take manual payments
 - A Resend account (verified sender domain)
 - A Vercel account (for deployment)
 
@@ -50,7 +51,7 @@ npm install
 
 # 2. Copy the env example and fill it in
 cp .env.example .env.local
-# Edit .env.local with your Supabase, Stripe, Resend, Turnstile keys.
+# Edit .env.local with your Supabase, payment (NOWPayments / manual), Resend, Turnstile keys.
 
 # 3. Set up the database
 #   - Create a Supabase project at https://supabase.com
@@ -68,16 +69,24 @@ npm run dev
 # Open http://localhost:3000
 ```
 
-## 2. Stripe (test mode first)
+## 2. Payments (provider-agnostic)
 
-1. In the Stripe Dashboard (test mode), get your **Secret key** and **Publishable key**
-   → add `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` to `.env.local`.
-2. Add a webhook endpoint:
-   - Endpoint URL: `https://your-domain.com/api/stripe/webhook`
-   - Events to send: `checkout.session.completed`
-   - Copy the **Signing secret** (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`.
-3. Test with Stripe test card numbers (e.g. `4242 4242 4242 4242`).
-4. When ready for real payments, switch to live keys and re-create the webhook in live mode.
+### Crypto (NOWPayments) — recommended
+
+1. Create a merchant account at https://nowpayments.io → get your API key and IPN secret.
+   → add `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SECRET`, and `NOWPAYMENTS_PAY_CURRENCY` (e.g. `usdt`) to `.env.local`.
+2. Add an IPN webhook endpoint in your NOWPayments merchant panel:
+   - Endpoint URL: `https://your-domain.com/api/payments/webhook?provider=crypto`
+   - Copy the **IPN secret** into `NOWPAYMENTS_IPN_SECRET`.
+3. Test with NOWPayments test mode / sandbox.
+4. When ready, switch to live keys and re-create the webhook in live mode.
+
+### Manual (bank / Payoneer) — always available
+
+1. Set `MANUAL_PAYONEER_LINK`, `MANUAL_BANK_DETAILS`, and optionally
+   `MANUAL_PAYMENT_INSTRUCTIONS` (a template with `{{name}}`, `{{service}}`,
+   `{{price}}`, `{{bookingId}}`, `{{payoneerLink}}`, `{{bankDetails}}`) in `.env.local`.
+2. No webhook needed — admin reviews and marks payments as paid in `/admin`.
 
 ## 3. Resend (transactional email)
 
@@ -109,9 +118,9 @@ npm run dev
 2. Import the project in Vercel (framework preset: Next.js).
 3. Add all environment variables from `.env.example` (production values).
 4. Deploy. Set up your custom domain in Vercel → Domains.
-5. Re-create the Stripe webhook endpoint pointing at your production URL
-   (`https://your-domain.com/api/stripe/webhook`) and use the live-mode
-   webhook secret.
+5. Re-create the NOWPayments IPN webhook endpoint pointing at your production URL
+   (`https://your-domain.com/api/payments/webhook?provider=crypto`) and use the live-mode
+   IPN secret.
 
 ## 7. Checklist — fill in before launch
 
@@ -122,13 +131,13 @@ npm run dev
 - [ ] Legal texts — replace placeholders in `/privacy`, `/terms`, `/disclaimer`.
 - [ ] Social links — edit `src/config/site.ts` (Instagram, TikTok, Discord URLs).
 - [ ] From email + admin email — set `FROM_EMAIL` / `ADMIN_EMAIL` in `.env`.
-- [ ] Stripe test keys → live keys; re-create webhook in live mode.
+- [ ] NOWPayments test keys → live keys; re-create IPN webhook in live mode.
 - [ ] Turnstile keys (production).
 - [ ] Cookie consent + analytics only after consent (Plausible/GA4/TikTok Pixel).
 - [ ] **Legal review** — the privacy policy, terms, and disclaimer are placeholder
   drafts. Have a qualified attorney review them before launch. They include
   CCPA-style rights (access/deletion) and a spiritual/entertainment disclaimer.
-- [ ] Test the full booking flow in Stripe test mode, then in live mode with a
+- [ ] Test the full booking flow (crypto + manual), then in live mode with a
   real (small) payment.
 
 ## 8. Assumptions
@@ -136,7 +145,7 @@ npm run dev
 1. **Database:** Supabase (PostgreSQL) via the service-role key on the server.
    If you prefer Prisma + another Postgres host, the data layer can be swapped.
 2. **Email:** Resend. Nodemailer can be substituted in `src/lib/resend.ts`.
-3. **Payments:** Stripe test mode first; live keys for production.
+3. **Payments:** NOWPayments crypto (test → live) + manual bank/Payoneer.
 4. **Admin auth:** email + password (bcrypt). A magic-link-only flow can replace
    it by editing `src/actions/admin.ts` and `src/lib/auth.ts`.
 5. **Timezone:** captured from the browser (`Intl.DateTimeFormat`) and stored as
@@ -168,7 +177,7 @@ npm run dev
 
 - Honeypot + Turnstile + rate limit on every form.
 - Server-side Zod validation; parameterized queries via Supabase.
-- Card data never touches this server (Stripe Checkout).
+- Card data never touches this server (payments go via NOWPayments / manual provider).
 - IP addresses stored only as SHA-256 hashes.
 - Consent timestamp + IP hash logged per signup.
 - `httpOnly`, `Secure`, `SameSite` session cookie for admin.

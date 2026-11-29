@@ -28,7 +28,13 @@ export interface NewsletterFormData {
   turnstileToken: string;
 }
 
-export type BookingStatus = "pending" | "paid" | "cancelled" | "refunded" | "completed";
+export type BookingStatus =
+  | "pending"
+  | "awaiting_payment"
+  | "paid"
+  | "completed"
+  | "cancelled"
+  | "refunded";
 
 export interface Lead {
   id: string;
@@ -54,8 +60,9 @@ export interface Booking {
   scheduledAt: string | null;
   timezone: string | null;
   message: string | null;
-  stripeSessionId: string | null;
-  stripePaymentIntentId: string | null;
+  externalId: string | null;
+  paidAt: string | null;
+  provider: string | null;
   adminNotes: string | null;
   createdAt: string;
   updatedAt: string;
@@ -80,4 +87,16 @@ export interface UTMParams {
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
+}
+
+export interface PaymentRecord {
+  id: string;
+  bookingId: string;
+  provider: string;
+  amountCents: number;
+  currency: string;
+  status: string;
+  externalId: string | null;
+  paidAt: string | null;
+  createdAt: string;
 }

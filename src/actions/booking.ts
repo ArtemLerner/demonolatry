@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServer } from "@/lib/supabase/server";
-import { getStripe } from "@/lib/stripe";
 import { getResend, FROM_EMAIL, ADMIN_EMAIL } from "@/lib/resend";
 import { bookingFormSchema, sanitizeText } from "@/lib/validation";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -10,6 +9,11 @@ import { rateLimit } from "@/lib/rate-limit";
 import { serviceByKey } from "@/config/services";
 import { headers } from "next/headers";
 import { createHash } from "crypto";
+import {
+  getProvider,
+  isProviderAvailable,
+  type PaymentProviderName,
+} from "@/lib/payment";
 import type { ServiceKey } from "@/types";
 
 async function getClientIP(): Promise<string | undefined> {
@@ -38,6 +42,7 @@ export async function createBooking(formData: FormData) {
     message: formData.get("message"),
     consent: formData.get("consent"),
     turnstileToken: formData.get("turnstileToken"),
+    paymentProvider: formData.get("paymentProvider"),
     // Honeypot field — must be empty.
     website: formData.get("website"),
   };
@@ -69,6 +74,7 @@ export async function createBooking(formData: FormData) {
     message: sanitizeText(String(raw.message || "")),
     consent: String(raw.consent) === "true",
     turnstileToken: raw.turnstileToken,
+    paymentProvider: raw.paymentProvider,
   });
 
   if (!parsed.success) {
@@ -87,6 +93,12 @@ export async function createBooking(formData: FormData) {
   const service = serviceByKey(data.service);
   if (!service || !service.active) {
     return { error: "Selected service is not available." };
+  }
+
+  // Validate payment provider
+  const providerName = (data.paymentProvider || "manual") as PaymentProviderName;
+  if (!isProviderAvailable(providerName)) {
+    return { error: "Selected payment method is not available." };
   }
 
   const supabase = await createSupabaseServer();
@@ -128,7 +140,7 @@ export async function createBooking(formData: FormData) {
         message: data.message || null,
       },
     ])
-    .select("id, stripe_session_id")
+    .select("id")
     .single();
 
   if (bookingError || !booking) {
@@ -136,49 +148,67 @@ export async function createBooking(formData: FormData) {
     return { error: "Could not save your booking. Try again." };
   }
 
-  // Create Stripe Checkout Session
-  const session = await getStripe().checkout.sessions.create({
-    mode: "payment",
-    line_items: [
-      {
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: service.name,
-            description: service.description,
-          },
-          unit_amount: service.price,
-        },
-        quantity: 1,
-      },
-    ],
-    success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/booking/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/booking/cancelled`,
-    customer_email: data.email,
-    metadata: {
-      booking_id: booking.id,
-      lead_id: lead.id,
-      service: data.service,
-    },
+  const provider = getProvider(providerName);
+
+  // Create payment via provider
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const paymentResult = await provider.createPayment({
+    bookingId: booking.id,
+    amountCents: service.price,
+    currency: "usd",
+    description: service.name,
+    clientEmail: data.email,
+    clientName: data.name,
+    successUrl: `${siteUrl}/booking/success?booking_id=${booking.id}`,
+    cancelUrl: `${siteUrl}/booking/cancelled?booking_id=${booking.id}`,
   });
 
-  // Store the stripe session id on the booking
-  await supabase
-    .from("bookings")
-    .update({ stripe_session_id: session.id })
-    .eq("id", booking.id);
+  // Update booking with provider info
+  const updatePayload: Record<string, unknown> = {
+    updated_at: new Date().toISOString(),
+  };
+
+  if (providerName === "crypto") {
+    // Crypto: awaiting payment until webhook confirms
+    updatePayload.status = "awaiting_payment";
+    if (paymentResult.externalId) {
+      updatePayload.external_id = paymentResult.externalId;
+    }
+  } else {
+    // Manual: awaiting manual approval
+    updatePayload.status = "awaiting_payment";
+  }
+
+  await supabase.from("bookings").update(updatePayload).eq("id", booking.id);
+
+  // Create payment record
+  await supabase.from("payments").insert([
+    {
+      booking_id: booking.id,
+      provider: providerName,
+      amount_cents: service.price,
+      currency: "usd",
+      status: providerName === "crypto" ? "awaiting_payment" : "awaiting_payment",
+      external_id: paymentResult.externalId || null,
+    },
+  ]);
 
   // Notify admin (best effort; don't fail booking on email error)
   try {
     await getResend().emails.send({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
-      subject: `New pending booking — ${service.name}`,
-      text: `A new pending booking has been created.\n\nClient: ${data.name} (${data.email})\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nTime: ${data.dateTime} (${data.timezone})\nBooking ID: ${booking.id}\n\nApprove payment in Stripe dashboard.`,
+      subject: `New booking awaiting payment — ${service.name}`,
+      text: `A new booking has been created and awaits payment.\n\nClient: ${data.name} (${data.email})\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nTime: ${data.dateTime} (${data.timezone})\nPayment method: ${providerName}\nBooking ID: ${booking.id}\nExternal ID: ${paymentResult.externalId || "—"}\n\nReview in admin dashboard.`,
     });
   } catch (e) {
     console.error("[booking] admin notification email failed:", e);
   }
 
-  redirect(session.url!);
+  // Redirect: crypto → provider invoice URL; manual → success page with instructions
+  if (providerName === "crypto" && paymentResult.redirectUrl) {
+    redirect(paymentResult.redirectUrl);
+  }
+
+  redirect(`/booking/success?booking_id=${booking.id}&provider=${providerName}`);
 }

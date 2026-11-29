@@ -28,7 +28,10 @@ export async function GET() {
       b.status,
       b.scheduled_at || "",
       b.timezone || "",
-      b.stripe_session_id || "",
+      b.external_id || "",
+      b.provider || "",
+      b.status,
+      b.paid_at || "",
       b.created_at,
     ];
   });
@@ -41,9 +44,11 @@ export async function GET() {
     "service",
     "price_usd",
     "status",
+    "provider",
+    "external_id",
+    "paid_at",
     "scheduled_at",
     "timezone",
-    "stripe_session_id",
     "created_at",
   ];
 

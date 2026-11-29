@@ -35,6 +35,12 @@ export const bookingFormSchema = z.object({
     .boolean()
     .refine((v) => v === true, { message: "You must consent to the terms" }),
   turnstileToken: z.string().default(""),
+  paymentProvider: z
+    .string()
+    .refine((v) => v === "crypto" || v === "manual", {
+      message: "Please select a payment method",
+    })
+    .default("manual"),
 });
 
 export const newsletterSchema = z.object({

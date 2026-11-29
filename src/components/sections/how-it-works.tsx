@@ -13,7 +13,7 @@ export default function HowItWorks() {
     {
       step: "02",
       title: "Pay",
-      desc: "Complete payment through Stripe. No card details are stored here.",
+      desc: "Complete payment through your chosen method. No card details are stored here.",
     },
     {
       step: "03",

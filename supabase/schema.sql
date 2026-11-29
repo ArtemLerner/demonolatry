@@ -44,22 +44,25 @@ create table bookings (
   scheduled_at timestamptz,
   timezone text,
   message text,
-  stripe_session_id text unique,
-  stripe_payment_intent_id text,
+  external_id text unique,
+  provider text,
+  paid_at timestamptz,
   admin_notes text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
--- Payments
+-- Payments (provider-agnostic)
 create table payments (
   id uuid primary key default uuid_generate_v4(),
   booking_id uuid not null references bookings(id) on delete cascade,
-  stripe_payment_intent_id text unique not null,
+  provider text not null,
   amount_cents integer not null,
   currency text not null default 'usd',
-  status text not null default 'paid',
-  received_at timestamptz not null default now()
+  status text not null default 'pending',
+  external_id text unique,
+  paid_at timestamptz,
+  created_at timestamptz not null default now()
 );
 
 -- Newsletter subscribers
@@ -112,8 +115,11 @@ create table blocked_dates (
 );
 
 -- Indexes for common queries
-create index idx_bookings_stripe_session on bookings(stripe_session_id);
+create index idx_bookings_external_id on bookings(external_id);
 create index idx_bookings_status on bookings(status);
+create index idx_payments_booking_id on payments(booking_id);
+create index idx_payments_external_id on payments(external_id);
+create index idx_payments_status on payments(status);
 create index idx_bookings_scheduled_at on bookings(scheduled_at);
 create index idx_leads_email on leads(email);
 create index idx_leads_created_at on leads(created_at desc);

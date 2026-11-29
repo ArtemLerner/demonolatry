@@ -23,7 +23,7 @@ export default async function AdminDashboard() {
     .select("*")
     .order("created_at", { ascending: false });
 
-  const statuses = ["pending", "paid", "cancelled", "refunded", "completed"] as const;
+  const statuses = ["pending", "awaiting_payment", "paid", "cancelled", "refunded", "completed"] as const;
 
   return (
     <main className="min-h-screen px-4 py-6">
@@ -144,11 +144,17 @@ export default async function AdminDashboard() {
                         </form>
                       </td>
                       <td className="p-3">
-                        {booking.stripe_session_id ? (
-                          <span className="text-xs text-gold">Paid via Stripe</span>
-                        ) : (
-                          <span className="text-xs text-ink-muted">Pending</span>
-                        )}
+                        <span
+                          className={`text-xs font-medium rounded-full px-2 py-0.5 ${
+                            booking.status === "paid"
+                              ? "bg-crimson/10 text-crimson border border-crimson/20"
+                              : booking.status === "awaiting_payment"
+                              ? "bg-gold/10 text-gold/80 border border-gold/20"
+                              : "bg-ink-bg text-ink-muted border border-ink-border/50"
+                          }`}
+                        >
+                          {booking.status.replace("_", " ")}
+                        </span>
                       </td>
                     </tr>
                   );

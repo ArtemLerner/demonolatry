@@ -27,7 +27,7 @@ const FAQS = [
   {
     q: "How do I pay?",
     a:
-      "Payment is handled through Stripe Checkout. Your card details never touch this site.",
+      "Payment is handled through your chosen method — crypto via NOWPayments, or bank / Payoneer transfer. No card details are stored on this site.",
   },
   {
     q: "Can I cancel or reschedule?",

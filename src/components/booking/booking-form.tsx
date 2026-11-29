@@ -15,6 +15,7 @@ import { Link } from "@/components/ui/link";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
 import { SigilOrnament } from "@/components/layout/ornament";
+import { listProviders, isProviderAvailable } from "@/lib/payment";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
@@ -23,7 +24,13 @@ function autoTimezone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
 
-export function BookingForm({ defaultService }: { defaultService?: string }) {
+export function BookingForm({
+  defaultService,
+  availableProviders = ["manual"],
+}: {
+  defaultService?: string;
+  availableProviders?: ("crypto" | "manual")[];
+}) {
   const methods = useForm({
     resolver: zodResolver(bookingFormSchema),
     defaultValues: {
@@ -36,12 +43,16 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
       message: "",
       consent: false,
       turnstileToken: "",
+      paymentProvider: availableProviders[0] || "manual",
     },
   });
 
   const [status, setStatus] = React.useState<"idle" | "submitting" | "ok" | "error">("idle");
   const [serverMessage, setServerMessage] = React.useState("");
   const [turnstileToken, setTurnstileToken] = React.useState("");
+  const [selectedProvider, setSelectedProvider] = React.useState(
+    availableProviders[0] || "manual"
+  );
 
   const minDateTime = React.useMemo(() => {
     const now = new Date();
@@ -97,7 +108,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
               </h2>
               <p className="section-desc mb-8 max-w-2xl mx-auto">
                 Pick a service, choose your date and time, and complete payment
-                through Stripe. Your card details never touch this site.
+                through your chosen method. Your card details never touch this site.
               </p>
             </FadeInOnScroll>
 
@@ -240,6 +251,56 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
             </FadeInOnScroll>
 
             <FadeInOnScroll delay={0.7}>
+              <Card className="p-5">
+                <div className="flex items-center gap-2 mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
+                  <SigilOrnament size="sm" />
+                  <span className="text-xs font-mono text-ink-muted">
+                    Payment method
+                  </span>
+                </div>
+                <label className="block text-sm font-medium mb-3 text-foreground">
+                  How would you like to pay?
+                </label>
+                <div className="grid gap-3">
+                  {availableProviders.map((p) => (
+                    <label
+                      key={p}
+                      className={`flex items-center gap-3 rounded-xl border p-3 transition-colors ${
+                        selectedProvider === p
+                          ? "border-crimson bg-crimson/5"
+                          : "border-ink-border hover:border-crimson/50"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentProvider"
+                        value={p}
+                        checked={selectedProvider === p}
+                        onChange={() => setSelectedProvider(p)}
+                        className="w-4 h-4 text-crimson border-ink-border focus:ring-crimson"
+                      />
+                      <div>
+                        <div className="text-sm font-semibold text-foreground">
+                          {p === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}
+                        </div>
+                        <div className="text-xs text-ink-muted">
+                          {p === "crypto"
+                            ? "Instant payment via NOWPayments. No card data stored."
+                            : "Pay by bank transfer or Payoneer request link. We’ll confirm manually."}
+                        </div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+                <input
+                  name="paymentProvider"
+                  type="hidden"
+                  value={selectedProvider}
+                />
+              </Card>
+            </FadeInOnScroll>
+
+            <FadeInOnScroll delay={0.8}>
               <div className="grid gap-3">
                 <Button
                   variant="primary"
@@ -247,19 +308,37 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
                   disabled={status === "submitting"}
                   className="w-full py-3 text-lg"
                 >
-                  {status === "submitting" ? "Creating checkout…" : "Proceed to payment"}
+                  {status === "submitting"
+                    ? "Creating payment…"
+                    : selectedProvider === "crypto"
+                    ? "Proceed to crypto payment"
+                    : "Book and await payment instructions"}
                 </Button>
                 {status === "ok" && (
                   <p className="text-sm text-gold text-center">
-                    Redirecting to Stripe…
+                    Redirecting to payment…
                   </p>
                 )}
                 {status === "error" && serverMessage && (
                   <p className="text-sm text-crimson text-center">{serverMessage}</p>
                 )}
               </div>
-              <p className="text-[12px] text-ink-muted text-center">
-                Payment is handled by Stripe. No card data is stored here.
+              <div className="flex items-center justify-center gap-4 text-[11px] text-ink-muted/60">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1 h-1 rounded-full bg-crimson"></span>
+                  Encrypted session
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1 h-1 rounded-full bg-crimson"></span>
+                  No card data stored
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1 h-1 rounded-full bg-crimson"></span>
+                  Turnstile protected
+                </span>
+              </div>
+              <p className="text-[11px] text-ink-muted/40 text-center mt-2">
+                Crypto payments are processed by NOWPayments.
               </p>
             </FadeInOnScroll>
           </div>

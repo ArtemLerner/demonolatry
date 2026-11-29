@@ -12,7 +12,7 @@ test.describe("booking flow", () => {
     await page.goto("/booking");
 
     // Try to submit empty form; browser validation should block it.
-    await page.getByRole("button", { name: /Proceed to payment/ }).click();
+    await page.getByRole("button", { name: /Book|Proceed/ }).click();
 
     // The form should report invalid (required fields empty).
     const formValid = await page.evaluate(() => {
@@ -35,7 +35,7 @@ test.describe("booking flow", () => {
     await expect(page.getByPlaceholder("A few sentences about the working you have in mind…")).toBeVisible();
     await expect(page.locator('input[type="checkbox"]')).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Proceed to payment/ })
+      page.getByRole("button", { name: /Book|Proceed/ })
     ).toBeVisible();
   });
 });

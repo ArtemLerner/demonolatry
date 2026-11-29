@@ -41,8 +41,9 @@ async function main() {
       scheduled_at: new Date(Date.now() + 86400000).toISOString(),
       timezone: "America/New_York",
       message: "Looking for guidance on a new working.",
-      stripe_session_id: "cs_demo_1",
-      stripe_payment_intent_id: "pi_demo_1",
+      external_id: "inv_demo_1",
+      provider: "manual",
+      paid_at: new Date(Date.now() + 86400000).toISOString(),
     },
     {
       lead_id: insertedLeads?.[1]?.id,

@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <li>Name, email address, and optional phone number (booking form).</li>
           <li>Preferred service, date/time, timezone, and a short message.</li>
           <li>IP address hash (for consent and abuse prevention, not stored in plaintext).</li>
-          <li>Stripe payment intent ID (card details are never stored by us).</li>
+          <li>External payment reference (invoice id); card details are never stored by us.</li>
           <li>UTM parameters (for marketing attribution, optional).</li>
         </ul>
 

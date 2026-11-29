@@ -26,9 +26,10 @@ export default function TermsPage() {
 
         <h2 className="text-xl font-serif font-semibold mt-8 mb-3">2. Booking and payment</h2>
         <p className="text-ink-muted leading-relaxed mb-6">
-          Payment is processed through Stripe. A booking is confirmed only once
-          payment succeeds. We may cancel or reschedule a booking with notice
-          and offer a refund or alternative time.
+          Payment is processed through your chosen payment method (crypto via
+          NOWPayments, or bank / Payoneer transfer). A booking is confirmed only
+          once payment is received and verified. We may cancel or reschedule a
+          booking with notice and offer a refund or alternative time.
         </p>
 
         <h2 className="text-xl font-serif font-semibold mt-8 mb-3">3. Cancellations and refunds</h2>
