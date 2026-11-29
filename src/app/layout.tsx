@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Cormorant_Garamond } from "next/font/google";
+import Header from "@/components/layout/header";
 import "./globals.css";
 
 const inter = Inter({
@@ -50,8 +51,9 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" />
         <link rel="sitemap" href="/sitemap.xml" />
       </head>
-      <body className={`bg-ink-bg text-foreground antialiased ${inter.variable} ${cormorant.variable}`}>
+      <body className={`bg-ink-bg text-ink antialiased ${inter.variable} ${cormorant.variable}`}>
         <a href="#content" className="skip-link">Skip to content</a>
+        <Header />
         {children}
       </body>
     </html>

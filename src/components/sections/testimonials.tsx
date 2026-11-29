@@ -1,53 +1,80 @@
 "use client";
 
+import * as React from "react";
 import { testimonials } from "@/data/testimonials";
+import { SectionLabel } from "@/components/layout/signature";
+import { DiamondDivider } from "@/components/layout/signature";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
-import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import { VOICES } from "@/content/sections/voices";
 
 export default function Testimonials() {
   if (testimonials.length === 0) return null;
+
+  const [active, setActive] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % testimonials.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [testimonials.length]);
+
+  const t = testimonials[active];
 
   return (
     <section id="testimonials" className="relative section">
       <div className="container">
         <FadeInOnScroll delay={0.1}>
-          <div className="section-eyebrow mb-2">Client words</div>
-          <h2 className="text-5xl md:text-6xl font-serif font-semibold mb-2 leading-tight">
-            What people say
+          <SectionLabel roman={VOICES.roman} />
+          <h2 className="font-serif font-semibold text-ink leading-none mb-2">
+            {VOICES.head}
           </h2>
-          <hr className="gold-divider mb-10" />
+          <DiamondDivider className="w-8 h-8 mb-4" />
         </FadeInOnScroll>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <FadeInOnScroll key={i} delay={0.2 + i * 0.1}>
-              <Card className="p-8">
-                <div className="flex items-center gap-1 mb-5">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <span
-                      key={star}
-                      className="text-[12px]"
-                      aria-hidden="true"
-                    >
-                      {star <= t.rating ? "★" : "☆"}
-                    </span>
-                  ))}
-                </div>
-                <p className="text-lg text-foreground-muted leading-relaxed mb-6 italic">
-                  "{t.text}"
-                </p>
-                <p className="text-base font-serif font-semibold text-foreground">
-                  {t.name}
-                </p>
-                {t.role && (
-                  <p className="text-xs text-foreground-dim uppercase tracking-widest mt-1">
-                    {t.role}
-                  </p>
+        <FadeInOnScroll delay={0.2} className="relative">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="relative min-h-[200px]">
+              <motionQuote
+                className={cn(
+                  "absolute inset-0 opacity-0 transition-opacity duration-800",
+                  active === 0 ? "opacity-100 relative" : ""
                 )}
-              </Card>
-            </FadeInOnScroll>
-          ))}
-        </div>
+              />
+              {t && (
+                <blockquote
+                  className="relative text-4xl md:text-5xl font-serif font-medium text-ink italic leading-none mb-6"
+                >
+                  “{t.text}”
+                </blockquote>
+              )}
+              <p className="font-serif font-semibold text-ink">
+                {t ? t.name : ""}
+              </p>
+              {t?.role && (
+                <p className="text-xs text-muted uppercase tracking-widest mt-1">
+                  {t.role}
+                </p>
+              )}
+            </div>
+
+            {/* Dots navigation */}
+            <div className="flex justify-center gap-2 mt-8">
+              {testimonials.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActive(i)}
+                  className={cn(
+                    "w-2 h-2 rounded-full transition-colors",
+                    active === i ? "bg-gold" : "bg-hairline hover:bg-gold/40"
+                  )}
+                  aria-label={`Testimonial ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+        </FadeInOnScroll>
       </div>
     </section>
   );

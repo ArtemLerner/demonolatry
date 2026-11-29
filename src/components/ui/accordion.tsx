@@ -61,14 +61,14 @@ const AccordionTrigger = React.forwardRef<
       aria-controls={`accordion-content-${value}`}
       disabled={disabled}
       className={cn(
-        "flex w-full items-center justify-between py-4 min-h-[44px] text-left text-sm font-medium text-foreground hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background))]",
+        "flex w-full items-center justify-between py-4 min-h-[44px] text-left font-serif font-semibold text-ink hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--bg))]",
         className
       )}
       onClick={() => setExpanded((prev) => !prev)}
     >
       {children}
-      <span className="text-crimson">
-        {expanded ? "▲" : "▼"}
+      <span className="text-crimson font-serif font-bold">
+        {expanded ? "×" : "+"}
       </span>
     </button>
   );
@@ -85,7 +85,7 @@ const AccordionContent = React.forwardRef<
       ref={ref}
       id={`accordion-content-${value}`}
       className={cn(
-        "overflow-hidden text-sm text-ink-muted transition-all",
+        "overflow-hidden text-lead text-muted transition-all duration-300 ease-out",
         expanded ? "max-height-500 opacity-100 mt-2 pb-2" : "max-height-0 opacity-0 mt-0 pb-0",
         className
       )}

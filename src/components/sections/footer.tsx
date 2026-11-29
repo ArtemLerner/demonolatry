@@ -2,14 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { SOCIAL_LINKS } from "@/config/site";
-
-const LEGAL_LINKS = [
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-  { href: "/disclaimer", label: "Disclaimer" },
-  { href: "/admin/login", label: "Admin" },
-] as const;
+import { SITE, SOCIAL_LINKS, LEGAL_LINKS, DISCLAIMER } from "@/content/site";
+import { Sigil } from "@/components/layout/signature";
+import { CandleFlame } from "@/components/layout/signature";
+import { cn } from "@/lib/utils";
 
 export default function Footer() {
   const [year, setYear] = React.useState<number | null>(null);
@@ -19,47 +15,51 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-ink-border/40 bg-surface pt-12 pb-8">
+    <footer className="border-t border-hairline bg-surface pt-12 pb-8">
       <div className="container">
         <div className="grid gap-10 md:grid-cols-4 mb-10">
           <div className="col-span-4 md:col-span-1">
-            <span className="font-serif font-semibold text-lg tracking-tight">
-              [BRAND NAME]
-            </span>
-            <p className="text-xs text-foreground-dim mt-3">
-              Occult practitioner. Demonolatry &amp; ritual work.
+            <div className="flex items-center gap-2 font-serif font-semibold text-xl text-ink tracking-tight mb-3">
+              <span className="text-gold tracking-[0.26em] uppercase text-xs">[BRAND]</span>
+              <CandleFlame className="w-4 h-4" />
+            </div>
+            <p className="text-xs text-muted">
+              {SITE.tagline}
             </p>
           </div>
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-foreground-dim mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted mb-4">
               Services
             </h4>
-            <ul className="space-y-3 text-sm text-foreground-muted">
+            <ul className="space-y-3 text-sm text-ink-muted">
               <li>
-                <Link href="#services" className="hover:text-gold transition-colors">
+                <Link href="#services" className="no-underline hover:text-gold hover:decoration-gold transition-all">
                   Consultation
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-gold transition-colors">
+                <Link href="#services" className="no-underline hover:text-gold hover:decoration-gold transition-all">
                   Deep Reading / Ritual
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-gold transition-colors">
+                <Link href="#services" className="no-underline hover:text-gold hover:decoration-gold transition-all">
                   Ongoing Guidance
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-foreground-dim mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted mb-4">
               Legal
             </h4>
-            <ul className="space-y-3 text-sm text-foreground-muted">
+            <ul className="space-y-3 text-sm text-ink-muted">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="hover:text-gold transition-colors">
+                  <Link
+                    href={l.href}
+                    className="no-underline hover:text-gold hover:decoration-gold transition-all"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -67,7 +67,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-foreground-dim mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-muted mb-4">
               Follow
             </h4>
             <div className="flex gap-4">
@@ -77,7 +77,10 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded border border-ink-border flex items-center justify-center text-sm text-foreground-muted hover:text-gold hover:border-gold/50 transition-colors"
+                  className={cn(
+                    "w-10 h-10 rounded border border-hairline flex items-center justify-center text-sm text-ink-muted hover:text-gold hover:border-gold hover:decoration-gold transition-all",
+                    s.label === "Instagram" ? "text-[11px]" : "text-sm"
+                  )}
                 >
                   {s.label}
                 </a>
@@ -86,22 +89,33 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="border-ink-border/30 mb-8" />
+        <hr className="border-hairline/50 mb-8" />
 
-        <p className="text-[11px] text-foreground-dim leading-relaxed max-w-2xl">
-          Services are for spiritual and entertainment purposes only. No
-          guaranteed outcomes. Not medical, legal, or financial advice.
-          <br />
-          {year != null ? (
-            <>
-              © {year} [BRAND NAME]. All rights reserved.
-            </>
-          ) : (
-            <>
-              © [BRAND NAME]. All rights reserved.
-            </>
-          )}
-        </p>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Sigil size="sm" className="opacity-30" />
+            <span className="text-[10px] text-muted uppercase tracking-widest">
+              Sigil of the practice
+            </span>
+          </div>
+          <p className="text-[11px] text-muted leading-relaxed max-w-2xl">
+            {DISCLAIMER}
+            <br />
+            {year != null ? (
+              <>
+                © {year} {SITE.name}. All rights reserved.
+              </>
+            ) : (
+              <>
+                © {SITE.name}. All rights reserved.
+              </>
+            )}
+          </p>
+          <div className="flex items-center gap-2 text-[10px] text-muted uppercase tracking-widest">
+            <CandleFlame className="w-3 h-3" />
+            <span>Flame</span>
+          </div>
+        </div>
       </div>
     </footer>
   );

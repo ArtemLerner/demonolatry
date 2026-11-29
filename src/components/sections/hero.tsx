@@ -1,48 +1,64 @@
 "use client";
 
-import { Link } from "@/components/ui/link";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
-import { SigilOrnament } from "@/components/layout/ornament";
-import { CandleFlicker } from "@/components/layout/ornament";
-import { ScrollIndicator } from "@/components/ui/scroll-indicator";
+import { Sigil } from "@/components/layout/signature";
+import { CandleFlame } from "@/components/layout/signature";
+import { CandlelightGlow } from "@/components/layout/atmosphere";
+import { DustMotes } from "@/components/layout/atmosphere";
+import { FilmGrain } from "@/components/layout/atmosphere";
+import { HERO } from "@/content/sections/hero";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[70vh] flex flex-col justify-center items-center overflow-hidden" aria-label="Hero">
-      {/* Ornamental background elements — subtle, atmospheric */}
-      <div className="absolute top-1/5 left-1/6 -z-10 w-48 h-48 rounded-full border border-gold/10 opacity-40 animate-[spin_20s_linear_infinite]" />
-      <div className="absolute bottom-1/5 right-1/6 -z-10 w-40 h-40 rounded-full border border-crimson/10 opacity-30 animate-[spin_16s_linear_infinite_reverse]" />
-      <div className="absolute top-1/3 left-1/10 -z-10">
-        <SigilOrnament size="lg" className="opacity-20" />
+    <section
+      id="hero"
+      className="relative min-h-[667px] flex flex-col justify-center items-center overflow-hidden"
+      aria-label="Hero"
+    >
+      {/* Atmosphere layers — GPU only, disabled on reduced-motion / low-end */}
+      <FilmGrain opacity="0.04" />
+      <DustMotes count={10} />
+      <CandlelightGlow intensity="soft" className="top-1/4 left-1/10 -translate-x-1/2 -translate-y-1/2 w-[70vh] h-[70vh]" />
+
+      {/* Faint giant sigil behind hero */}
+      <div className="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none">
+        <Sigil size="xl" animate strokeColor="var(--gold)" className="opacity-10" />
       </div>
 
-      <div className="container relative z-10 text-center px-4">
+      <div className="container relative z-10 w-full px-4">
         <FadeInOnScroll delay={0.1}>
-          <span className="section-eyebrow block mb-2">{process.env.NEXT_PUBLIC_SITE_NAME || "[BRAND NAME]"}</span>
-          <h1 className="text-5xl md:text-6xl font-serif font-semibold text-foreground mb-6 leading-tight text-balance">
-            Occult practitioner.<br />
-            Demonolatry &amp; ritual work.
+          <span className="section-eyebrow block mb-3">{HERO.eyebrow}</span>
+          <h1 className="font-serif font-semibold text-ink mb-6 leading-none">
+            Old paths.{" "}
+            <em className="text-gold font-normal">Quiet</em> power. Honest
+            guidance.
           </h1>
-          <p className="text-lg md:text-xl text-foreground-muted mb-10 max-w-2xl mx-auto leading-relaxed">
-            Private consultations, deep readings, and guided ritual work for
-            seekers who arrive ready to commit.
+          <p className="text-lead text-muted mb-10 max-w-2xl mx-auto leading-relaxed">
+            {HERO.sub}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <CandleFlicker className="group">
-              <Button
-                variant="primary"
-                size="large"
-                asChild
-                className="px-10 py-3.5 text-base"
-              >
-                <Link href="/booking" className="text-white underline decoration-none">
-                  Book a session
-                </Link>
-              </Button>
-            </CandleFlicker>
+            <Button
+              variant="primary"
+              size="large"
+              asChild
+              className="px-10 py-3.5 text-base"
+            >
+              <Link href="/booking" className="text-white no-underline">
+                {HERO.cta}
+              </Link>
+            </Button>
           </div>
-          <ScrollIndicator />
+          <div className="mt-12 flex items-center justify-center gap-2 text-xs text-muted uppercase tracking-widest">
+            <CandleFlame className="w-3 h-3" />
+            <span>{HERO.responseLine}</span>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link href="#about" className="text-xs font-medium uppercase tracking-widest text-gold no-underline hover:underline hover:decoration-gold transition-all">
+              {HERO.loreLink}
+            </Link>
+          </div>
         </FadeInOnScroll>
       </div>
     </section>

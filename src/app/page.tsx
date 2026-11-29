@@ -6,19 +6,19 @@ import Services from "@/components/sections/services";
 import HowItWorks from "@/components/sections/how-it-works";
 import Testimonials from "@/components/sections/testimonials";
 import FAQ from "@/components/sections/faq";
-import Newsletter from "@/components/sections/newsletter";
+import Begin from "@/components/sections/begin";
 import Footer from "@/components/sections/footer";
 
 export default function LandingPage() {
   return (
-    <main id="content" className="min-h-screen relative">
+    <main id="content" className="min-h-screen relative pt-20">
       <Hero />
       <About />
       <Services />
       <HowItWorks />
       <Testimonials />
       <FAQ />
-      <Newsletter onSubmit={signupNewsletter} />
+      <Begin />
       <Footer />
     </main>
   );

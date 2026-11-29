@@ -1,69 +1,49 @@
 "use client";
 
-import { FadeInOnScroll } from "@/components/layout/fade-in";
+import { SectionLabel } from "@/components/layout/signature";
+import { DiamondDivider } from "@/components/layout/signature";
 import {
   Accordion,
   AccordionItem,
   AccordionContent,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-const FAQS = [
-  {
-    q: "Are the services real spiritual work?",
-    a:
-      "Yes. I am a practising occultist working in demonolatry and ritual guidance. Sessions are conducted privately and with intention.",
-  },
-  {
-    q: "Do you guarantee results?",
-    a:
-      "No outcomes are guaranteed. This work is offered for spiritual and entertainment purposes only.",
-  },
-  {
-    q: "Is this medical, legal, or financial advice?",
-    a:
-      "No. These services are not a substitute for professional medical, legal, or financial counsel.",
-  },
-  {
-    q: "How do I pay?",
-    a:
-      "Payment is handled through your chosen method — crypto via NOWPayments, or bank / Payoneer transfer. No card details are stored on this site.",
-  },
-  {
-    q: "Can I cancel or reschedule?",
-    a:
-      "Yes. Contact us at least 24 hours before your session and we will reschedule or refund per the terms.",
-  },
-  {
-    q: "How fast do you respond?",
-    a: "Within 24 hours, usually sooner.",
-  },
-];
+import { FadeInOnScroll } from "@/components/layout/fade-in";
+import { QUESTIONS } from "@/content/sections/questions";
 
 export default function FAQ() {
   return (
     <section id="faq" className="relative section">
       <div className="container">
         <FadeInOnScroll delay={0.1}>
-          <div className="section-eyebrow mb-2">FAQ</div>
-          <h2 className="text-5xl md:text-6xl font-serif font-semibold mb-2 leading-tight">
-            Frequently asked
+          <SectionLabel roman={QUESTIONS.roman} />
+          <h2 className="font-serif font-semibold text-ink leading-none mb-2">
+            {QUESTIONS.head}
           </h2>
-          <hr className="gold-divider mb-10" />
+          <DiamondDivider className="w-8 h-8 mb-4" />
         </FadeInOnScroll>
 
-        <Accordion className="max-w-2xl mx-auto">
-          {FAQS.map((faq, i) => (
-            <AccordionItem key={i} value={`faq-${i}`}>
-              <AccordionTrigger value={`faq-${i}`} className="text-base font-serif font-semibold text-foreground">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent value={`faq-${i}`} className="text-foreground-muted text-sm leading-relaxed">
-                <p>{faq.a}</p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <FadeInOnScroll delay={0.2}>
+          <Accordion className="max-w-2xl mx-auto">
+            {QUESTIONS.items.map((faq, i) => (
+              <AccordionItem key={i} value={`faq-${i}`}>
+                <AccordionTrigger
+                  value={`faq-${i}`}
+                  className="font-serif font-semibold text-ink flex items-center justify-between py-4"
+                >
+                  <span>{faq.q}</span>
+                  <span className="text-crimson">+</span>
+                </AccordionTrigger>
+                <AccordionContent
+                  value={`faq-${i}`}
+                  className="text-lead text-muted leading-relaxed"
+                >
+                  <p>{faq.a}</p>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </FadeInOnScroll>
       </div>
     </section>
   );

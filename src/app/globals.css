@@ -585,4 +585,13 @@
   .text-ink {
     color: var(--ink);
   }
+  .text-lead {
+    font-size: var(--text-lead);
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .shadow-glow {
+    box-shadow: 0 20px 40px -12px oklch(from var(--crimson) l c h / 0.12);
+  }
 }
