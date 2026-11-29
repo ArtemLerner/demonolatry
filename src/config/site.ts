@@ -1,0 +1,24 @@
+export const SITE = {
+  name: "[BRAND NAME]",
+  tagline: "Occult practitioner. Demonolatry & ritual work.",
+  description:
+    "Demonolatry and ritual work. Book a spiritual consultation or reading online. Dark, atmospheric, premium.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  email: process.env.ADMIN_EMAIL || "hello@example.com",
+  responseTimePromise: "We respond within 24 hours.",
+  currency: "usd",
+  country: "US",
+} as const;
+
+export const NAV_LINKS = [
+  { href: "#services", label: "Services" },
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#faq", label: "FAQ" },
+  { href: "/booking/success", label: "Book a session", external: false },
+] as const;
+
+export const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
+  { label: "TikTok", href: "https://tiktok.com", icon: "tiktok" },
+  { label: "Discord", href: "https://discord.gg", icon: "discord" },
+] as const;
