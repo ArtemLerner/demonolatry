@@ -18,7 +18,7 @@ export default function Hero() {
       aria-label="Hero"
     >
       {/* Atmosphere layers — GPU only, disabled on reduced-motion / low-end */}
-      <FilmGrain opacity="0.04" />
+      <FilmGrain />
       <DustMotes count={10} />
       <CandlelightGlow intensity="soft" className="top-1/4 left-1/10 -translate-x-1/2 -translate-y-1/2 w-[70vh] h-[70vh]" />
 

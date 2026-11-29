@@ -26,7 +26,7 @@ export default function NotFound() {
         </p>
         <a
           href="/"
-          className="inline-block px-8 py-3 rounded-md border border-hairline text-ink hover:bg-surface-2 transition-colors decoration-none min-h-[44px]"
+          className="inline-block px-8 py-3 rounded border border-hairline text-ink hover:bg-surface-2 transition-colors decoration-none min-h-[44px]"
         >
           Return to the working
         </a>

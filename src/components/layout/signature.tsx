@@ -12,8 +12,8 @@ interface SigilProps {
 
 /**
  * Original abstract sigil SVG: circle, thin intersecting lines, diamond nodes, 1px gold.
- * Draws itself via stroke-dashoffset, then rotates on a 120s loop.
- * No clip-art, no stock photos, no gothic clichés.
+ * Draws itself via stroke-dashoffset (CSS @keyframes draw-sigil), then rotates via
+ * animate-spin-slow utility (120s loop defined in globals.css).
  */
 export function Sigil({
   className,
@@ -28,7 +28,6 @@ export function Sigil({
     xl: "w-32 h-32",
   };
 
-  // SVG path: outer circle + intersecting chords + diamond nodes at cardinal points
   const path =
     "M 50 2 A 48 48 0 1 1 50 50 A 48 48 0 1 1 50 2 " +
     "M 14 50 L 86 50 " +
@@ -37,14 +36,14 @@ export function Sigil({
     "M 78 22 L 22 78";
 
   const diamondNodes = [
-    { cx: 50, cy: 14 }, // top
-    { cx: 86, cy: 50 }, // right
-    { cx: 50, cy: 86 }, // bottom
-    { cx: 14, cy: 50 }, // left
-    { cx: 22, cy: 22 }, // top-left
-    { cx: 78, cy: 78 }, // bottom-right
-    { cx: 78, cy: 22 }, // top-right
-    { cx: 22, cy: 78 }, // bottom-left
+    { cx: 50, cy: 14 },
+    { cx: 86, cy: 50 },
+    { cx: 50, cy: 86 },
+    { cx: 14, cy: 50 },
+    { cx: 22, cy: 22 },
+    { cx: 78, cy: 78 },
+    { cx: 78, cy: 22 },
+    { cx: 22, cy: 78 },
   ];
 
   return (
@@ -52,11 +51,12 @@ export function Sigil({
       className={cn(
         "sigil flex items-center justify-center",
         sizes[size],
-        animate ? "animate-spin-slow" : "",
+        animate ? "animate-draw-sigil animate-spin-slow" : "",
         className
       )}
       viewBox="0 0 100 100"
       aria-hidden="true"
+      style={{ stroke: strokeColor }}
     >
       <defs>
         {animate && (
@@ -71,7 +71,6 @@ export function Sigil({
               style={{
                 strokeDasharray: "500",
                 strokeDashoffset: "500",
-                animation: "draw-sigil 3s ease-out forwards",
               }}
             />
             {diamondNodes.map((node, i) => (
@@ -92,18 +91,15 @@ export function Sigil({
         )}
       </defs>
 
-      {/* Outer circle */}
-      <circle cx="50" cy="50" r="48" fill="none" stroke={strokeColor} strokeWidth="1" opacity={0.5} />
+      <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="1" opacity={0.5} />
 
-      {/* Intersecting lines */}
-      <g stroke={strokeColor} strokeWidth="1" strokeLinecap="round" opacity={0.6}>
+      <g stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity={0.6}>
         <line x1="14" y1="50" x2="86" y2="50" />
         <line x1="50" y1="14" x2="50" y2="86" />
         <line x1="22" y1="22" x2="78" y2="78" />
         <line x1="78" y1="22" x2="22" y2="78" />
       </g>
 
-      {/* Diamond nodes */}
       {diamondNodes.map((node, i) => (
         <rect
           key={i}
@@ -111,23 +107,10 @@ export function Sigil({
           y={node.cy - 1.5}
           width="3"
           height="3"
-          fill={strokeColor}
+          fill="currentColor"
           opacity={0.8}
         />
       ))}
-
-      {animate && (
-        <style>
-          {`
-            @keyframes draw-sigil {
-              to { stroke-dashoffset: 0; }
-            }
-            @keyframes reveal-node {
-              to { opacity: 1; }
-            }
-          `}
-        </style>
-      )}
     </svg>
   );
 }
@@ -138,9 +121,6 @@ interface CandleFlameProps {
   className?: string;
 }
 
-/**
- * Tiny flickering candle-flame SVG.
- */
 export function CandleFlame({ className }: CandleFlameProps) {
   return (
     <svg
@@ -151,9 +131,9 @@ export function CandleFlame({ className }: CandleFlameProps) {
     >
       <defs>
         <radialGradient id="flame-gradient" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="oklch(0.660 0.095 55)" stopOpacity="0.9" />
-          <stop offset="60%" stopColor="oklch(0.320 0.085 30)" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="oklch(0.320 0.085 30)" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.9" />
+          <stop offset="60%" stopColor="var(--crimson)" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="var(--crimson)" stopOpacity="0" />
         </radialGradient>
       </defs>
       <path
@@ -182,9 +162,6 @@ interface SectionLabelProps {
   className?: string;
 }
 
-/**
- * Roman-numeral section label: "I · About", "II · Sessions", etc.
- */
 export function SectionLabel({ roman, className }: SectionLabelProps) {
   return (
     <span className={cn("section-roman block mb-2", className)}>
@@ -199,13 +176,8 @@ interface DiamondDividerProps {
   className?: string;
 }
 
-/**
- * Diamond divider: small rotated square used between elements.
- */
 export function DiamondDivider({ className }: DiamondDividerProps) {
-  return (
-    <div className={cn("diamond-divider", className)} aria-hidden="true" />
-  );
+  return <div className={cn("diamond-divider", className)} aria-hidden="true" />;
 }
 
 DiamondDivider.displayName = "DiamondDivider";
@@ -216,9 +188,6 @@ interface HairlineFrameProps {
   expandable?: boolean;
 }
 
-/**
- * Hairline frame with gold corner brackets that expand on hover.
- */
 export function HairlineFrame({
   children,
   className,
@@ -240,9 +209,6 @@ interface DropCapProps {
   className?: string;
 }
 
-/**
- * Italic gold drop cap wrapper.
- */
 export function DropCap({ children, className }: DropCapProps) {
   return (
     <span className={cn("drop-cap italic text-gold font-serif font-bold", className)}>

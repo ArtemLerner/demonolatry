@@ -30,9 +30,9 @@ export function SigilOrnament({
       )}
       aria-hidden="true"
     >
-      <div className="absolute inset-0 rounded-full border border-ink-border/50 animate-[spin_10s_linear_infinite]" />
-      <div className="absolute inset-1 rounded-full border-t-crimson/30 border-b-crimson/30 animate-[spin_6s_linear_infinite_reverse]" />
-      <div className="absolute inset-2 rounded-full border-l-gold/20 border-r-gold/20 animate-[spin_4s_linear_infinite]" />
+      <div className="absolute inset-0 rounded-full border border-hairline/50 animate-spin-slow" />
+      <div className="absolute inset-1 rounded-full border-t-crimson/30 border-b-crimson/30 animate-spin-slow animate-[animation-direction:reverse]" />
+      <div className="absolute inset-2 rounded-full border-l-gold/20 border-r-gold/20 animate-spin-slow" />
     </div>
   );
 }

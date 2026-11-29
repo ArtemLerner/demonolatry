@@ -19,7 +19,6 @@ export function StickyMobileCTA({ bookingFormRef }: { bookingFormRef?: React.Ref
       const scrolledPastHero = window.scrollY > 500;
       setVisible(scrolledPastHero);
 
-      // Hide when near the booking form
       if (bookingFormRef?.current) {
         const rect = bookingFormRef.current.getBoundingClientRect();
         setNearBooking(rect.top < window.innerHeight && rect.top > 0);
@@ -33,19 +32,10 @@ export function StickyMobileCTA({ bookingFormRef }: { bookingFormRef?: React.Ref
   if (!visible || nearBooking) return null;
 
   return (
-    <div
-      className={cn(
-        "fixed bottom-0 left-0 right-0 z-50 flex items-center justify-center px-4 pb-4",
-        "bg-ink-bg/90 backdrop-blur-md border-t border-hairline",
-        "opacity-100 transition-opacity duration-300"
-      )}
-    >
+    <div className="sticky-cta visible">
       <Link
         href="/booking"
-        className={cn(
-          "flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-crimson hover:bg-crimson/90",
-          "rounded min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2"
-        )}
+        className="flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-crimson hover:bg-crimson/90 rounded min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2"
       >
         Book a Session
         <svg
@@ -70,7 +60,7 @@ StickyMobileCTA.displayName = "StickyMobileCTA";
 
 /**
  * Custom cursor glow: desktop only, never on touch devices.
- * A ring that expands over interactive elements.
+ * Base styles in globals.css (.cursor-glow); position set dynamically.
  */
 export function CursorGlow() {
   const [isActive, setIsActive] = React.useState(false);
@@ -78,7 +68,7 @@ export function CursorGlow() {
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    if ("ontouchstart" in window) return; // never on touch devices
+    if ("ontouchstart" in window) return;
 
     const onMove = (e: MouseEvent) => {
       setPos({ x: e.clientX, y: e.clientY });
@@ -102,14 +92,10 @@ export function CursorGlow() {
 
   return (
     <div
-      className="fixed pointer-events-none z-[9999] transition-transform duration-100"
+      className="cursor-glow"
       style={{
         left: pos.x - 20,
         top: pos.y - 20,
-        width: 40,
-        height: 40,
-        border: "1px solid oklch(0.660 0.095 55 / 0.4)",
-        borderRadius: "50%",
         transform: `translate(${pos.x - 20}px, ${pos.y - 20}px)`,
       }}
       aria-hidden="true"
@@ -121,7 +107,7 @@ CursorGlow.displayName = "CursorGlow";
 
 /**
  * Ambient sound toggle: OFF by default, remembered in localStorage.
- * Subtle fire crackle loop, never autoplay.
+ * Base styles in globals.css (.sound-toggle).
  */
 export function SoundToggle() {
   const [enabled, setEnabled] = React.useState(false);
@@ -160,11 +146,7 @@ export function SoundToggle() {
   return (
     <button
       onClick={toggle}
-      className={cn(
-        "fixed bottom-4 right-4 z-50 w-10 h-10 rounded border border-hairline bg-surface flex items-center justify-center",
-        "text-xs text-muted hover:text-gold hover:border-gold transition-all",
-        "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-crimson focus-visible:ring-offset-2"
-      )}
+      className={cn("sound-toggle", enabled ? "text-gold border-gold" : "")}
       aria-label={enabled ? "Disable ambient sound" : "Enable ambient sound"}
       aria-pressed={enabled}
       title={enabled ? "Sound: ON" : "Sound: OFF"}

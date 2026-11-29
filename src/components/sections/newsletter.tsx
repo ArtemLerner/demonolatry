@@ -32,13 +32,13 @@ export default function Newsletter({ onSubmit }: NewsletterProps) {
   return (
     <section id="newsletter" className="relative section">
       <div className="container relative">
-        <div className="absolute inset-0 -z-10 bg-surface/40 rounded-2xl" />
+        <div className="absolute inset-0 -z-10 bg-surface/40 rounded" />
         <FadeInOnScroll delay={0.1}>
           <div className="section-eyebrow mb-2">Newsletter</div>
           <h2 className="text-5xl md:text-6xl font-serif font-semibold mb-4 leading-tight">
             Join the list
           </h2>
-          <p className="text-lg text-foreground-muted mb-10 max-w-md mx-auto leading-relaxed">
+          <p className="text-lg text-muted mb-10 max-w-md mx-auto leading-relaxed">
             Occasional word on new workings, openings, and availability. No
             spam.
           </p>

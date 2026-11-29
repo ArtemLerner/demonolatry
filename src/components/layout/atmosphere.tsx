@@ -5,20 +5,11 @@ import { cn } from "@/lib/utils";
 
 interface FilmGrainProps {
   className?: string;
-  opacity?: string;
 }
 
-/**
- * Film grain overlay: SVG noise, subtle (.05 opacity), GPU-friendly.
- * Disabled on prefers-reduced-motion via CSS.
- */
-export function FilmGrain({ className, opacity = "0.05" }: FilmGrainProps) {
+export function FilmGrain({ className }: FilmGrainProps) {
   return (
-    <div
-      className={cn("fixed inset-0 -z-50 pointer-events-none opacity-fixed", className)}
-      style={{ opacity }}
-      aria-hidden="true"
-    >
+    <div className={cn("film-grain", className)} aria-hidden="true">
       <svg
         width="100%"
         height="100%"
@@ -52,10 +43,6 @@ interface DustMoteProps {
   count?: number;
 }
 
-/**
- * Gold dust motes: CSS-only, max 12 slow-moving particles.
- * Disabled on low-end devices and prefers-reduced-motion.
- */
 export function DustMotes({ className, count = 8 }: DustMoteProps) {
   const motes = [];
   for (let i = 0; i < count; i++) {
@@ -81,55 +68,19 @@ export function DustMotes({ className, count = 8 }: DustMoteProps) {
   }
 
   return (
-    <div
-      className={cn("fixed inset-0 -z-50 pointer-events-none overflow-hidden", className)}
-      aria-hidden="true"
-      style={motionsDisabledStyle()}
-    >
+    <div className={cn("dust-motes", className)} aria-hidden="true">
       {motes}
-      <style>
-        {`
-          ${motes
-            .map(
-              (_, i) => `
-            @keyframes mote-${i} {
-              0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-              50% { transform: translate(${20 - i * 4}px, ${-15 + i * 3}px) scale(1.3); opacity: 0.7; }
-            }
-          `
-            )
-            .join("")}
-        `}
-      </style>
     </div>
   );
 }
 
 DustMotes.displayName = "DustMotes";
 
-function motionsDisabledStyle() {
-  if (typeof window === "undefined") return {};
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const lowEnd =
-    navigator.hardwareConcurrency != null &&
-    navigator.hardwareConcurrency < 4;
-  const lowMem =
-    (navigator as any).deviceMemory != null &&
-    (navigator as any).deviceMemory < 4;
-  if (media.matches || lowEnd || lowMem) {
-    return { display: "none" };
-  }
-  return {};
-}
-
 interface CandlelightGlowProps {
   className?: string;
   intensity?: "soft" | "strong";
 }
 
-/**
- * Breathing candlelight radial glow behind hero.
- */
 export function CandlelightGlow({
   className,
   intensity = "soft",
@@ -137,25 +88,9 @@ export function CandlelightGlow({
   const opacity = intensity === "strong" ? "0.35" : "0.15";
   return (
     <div
-      className={cn(
-        "fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 w-[80vh] h-[80vh] rounded-full pointer-events-none",
-        className
-      )}
-      style={{
-        background: `radial-gradient(circle at 50% 40%, oklch(from var(--crimson) l c h / ${opacity}), transparent 60%)`,
-        animation: "candle-breathe 6s ease-in-out infinite",
-      }}
+      className={cn("candlelight-glow", className)}
       aria-hidden="true"
-    >
-      <style>
-        {`
-          @keyframes candle-breathe {
-            0%, 100% { opacity: 0.6; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
-          }
-        `}
-      </style>
-    </div>
+    />
   );
 }
 
@@ -165,22 +100,8 @@ interface VignetteProps {
   className?: string;
 }
 
-/**
- * Soft vignette overlay around the edges of the viewport.
- */
 export function Vignette({ className }: VignetteProps) {
-  return (
-    <div
-      className={cn(
-        "fixed inset-0 -z-40 pointer-events-none",
-        className
-      )}
-      style={{
-        background: `radial-gradient(circle at center, transparent 40%, oklch(from var(--bg) l c h / 0.8) 100%)`,
-      }}
-      aria-hidden="true"
-    />
-  );
+  return <div className={cn("vignette", className)} aria-hidden="true" />;
 }
 
 Vignette.displayName = "Vignette";
