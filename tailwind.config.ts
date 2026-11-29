@@ -11,17 +11,22 @@ module.exports = {
       colors: {
         ink: {
           bg: "#0a0a0c",
-          card: "#0f0e12",
-          border: "#1e1a20",
-          muted: "#6e645f",
+          surface: "#121016",
+          border: "#2a242c",
+          muted: "#8e847a",
+          foreground: "#e8e2da",
+          foregroundMuted: "#8e847a",
+          foregroundDim: "#5a5048",
         },
         crimson: {
           DEFAULT: "#8b1a1a",
-          glow: "rgba(139, 26, 26, 0.35)",
+          glow: "rgba(139, 26, 26, 0.25)",
+          surface: "rgba(139, 26, 26, 0.1)",
         },
         gold: {
           DEFAULT: "#b8975a",
           dim: "#8c7346",
+          glow: "rgba(184, 151, 90, 0.2)",
         },
       },
       fontFamily: {
