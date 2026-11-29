@@ -14,7 +14,7 @@ import { Card } from "@/components/ui/card";
 import { Link } from "@/components/ui/link";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
-import { SigilOrnament } from "@/components/layout/ornament";
+import { Sigil } from "@/components/layout/signature";
 import { listProviders, isProviderAvailable } from "@/lib/payment";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
@@ -101,7 +101,7 @@ export function BookingForm({
         <div className="container">
           <FadeInOnScroll delay={0.1}>
             <div className="section-eyebrow mb-2">Book a session</div>
-            <h2 className="text-5xl md:text-6xl font-serif font-semibold mb-4 leading-tight">
+            <h2 className="font-serif font-semibold text-ink mb-4 leading-none">
               Reserve your working
             </h2>
             <p className="section-desc">
@@ -112,18 +112,18 @@ export function BookingForm({
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <FadeInOnScroll delay={0.2}>
-              <Card className="p-6">
-                <div className="flex items-center gap-2 mb-4 opacity-50 group-hover:opacity-100 transition-opacity">
-                  <SigilOrnament size="sm" />
-                  <span className="text-[10px] font-mono text-foreground-dim uppercase tracking-widest">
+              <Card className="p-8">
+                <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                  <Sigil size="sm" className="opacity-50" />
+                  <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Select service
                   </span>
                 </div>
-                <label className="block text-sm font-medium mb-2 text-foreground">
+                <label className="block text-sm font-medium mb-2 text-ink">
                   Service
                 </label>
                 <select
-                  className="w-full rounded-md border border-ink-border bg-surface text-foreground px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-crimson"
+                  className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-crimson"
                   defaultValue={defaultService || "consultation"}
                   onChange={(e) => methods.setValue("service", e.target.value as any)}
                 >
@@ -133,21 +133,21 @@ export function BookingForm({
                     </option>
                   ))}
                 </select>
-                <p className="mt-3 text-[12px] text-foreground-dim">
+                <p className="mt-3 text-[12px] text-muted">
                   {service ? service.description : ""}
                 </p>
               </Card>
             </FadeInOnScroll>
 
             <FadeInOnScroll delay={0.3}>
-              <Card className="p-6">
-                <div className="flex items-center gap-2 mb-4 opacity-50 group-hover:opacity-100 transition-opacity">
-                  <SigilOrnament size="sm" />
-                  <span className="text-[10px] font-mono text-foreground-dim uppercase tracking-widest">
+              <Card className="p-8">
+                <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                  <Sigil size="sm" className="opacity-50" />
+                  <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Date &amp; time
                   </span>
                 </div>
-                <label className="block text-sm font-medium mb-2 text-foreground">
+                <label className="block text-sm font-medium mb-2 text-ink">
                   Preferred date &amp; time
                 </label>
                 <Input
@@ -157,17 +157,17 @@ export function BookingForm({
                   onChange={(e) => methods.setValue("dateTime", e.target.value)}
                   required
                 />
-                <p className="mt-3 text-[12px] text-foreground-dim">
+                <p className="mt-3 text-[12px] text-muted">
                   Your timezone: {methods.getValues("timezone")}
                 </p>
               </Card>
             </FadeInOnScroll>
 
             <FadeInOnScroll delay={0.4}>
-              <Card className="p-6">
-                <div className="flex items-center gap-2 mb-4 opacity-50 group-hover:opacity-100 transition-opacity">
-                  <SigilOrnament size="sm" />
-                  <span className="text-[10px] font-mono text-foreground-dim uppercase tracking-widest">
+              <Card className="p-8">
+                <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                  <Sigil size="sm" className="opacity-50" />
+                  <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Your details
                   </span>
                 </div>
@@ -197,14 +197,14 @@ export function BookingForm({
           </div>
 
           <FadeInOnScroll delay={0.5}>
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-4 opacity-50 group-hover:opacity-100 transition-opacity">
-                <SigilOrnament size="sm" />
-                <span className="text-[10px] font-mono text-foreground-dim uppercase tracking-widest">
+            <Card className="p-8">
+              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                <Sigil size="sm" className="opacity-50" />
+                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                   Message
                 </span>
               </div>
-              <label className="block text-sm font-medium mb-2 text-foreground">
+              <label className="block text-sm font-medium mb-2 text-ink">
                 What brings you here? (brief)
               </label>
               <Textarea
@@ -213,7 +213,7 @@ export function BookingForm({
                 value={methods.getValues("message")}
                 onChange={(e) => methods.setValue("message", e.target.value)}
               />
-              <p className="mt-3 text-[12px] text-foreground-dim">
+              <p className="mt-3 text-[12px] text-muted">
                 Please do not include health, financial, or other sensitive
                 personal data in this field.
               </p>
@@ -221,7 +221,7 @@ export function BookingForm({
           </FadeInOnScroll>
 
           <FadeInOnScroll delay={0.6}>
-            <Card className="p-6 border-crimson/10 bg-crimson-surface/30">
+            <Card className="p-8 border-crimson/10 bg-crimson-surface">
               <div className="flex items-start gap-3">
                 <Checkbox
                   label={
@@ -249,24 +249,24 @@ export function BookingForm({
           </FadeInOnScroll>
 
           <FadeInOnScroll delay={0.7}>
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-4 opacity-50 group-hover:opacity-100 transition-opacity">
-                <SigilOrnament size="sm" />
-                <span className="text-[10px] font-mono text-foreground-dim uppercase tracking-widest">
+            <Card className="p-8">
+              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                <Sigil size="sm" className="opacity-50" />
+                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                   Payment method
                 </span>
               </div>
-              <label className="block text-sm font-medium mb-3 text-foreground">
+              <label className="block text-sm font-medium mb-3 text-ink">
                 How would you like to pay?
               </label>
               <div className="grid gap-3">
                 {availableProviders.map((p) => (
                   <label
                     key={p}
-                    className={`flex items-center gap-3 rounded-lg border p-4 transition-all ${
+                    className={`flex items-center gap-3 rounded border p-4 transition-all ${
                       selectedProvider === p
-                        ? "border-crimson bg-crimson-surface/30 shadow-[0_0_20px_rgba(139,26,26,0.10)]"
-                        : "border-ink-border hover:border-crimson/50 hover:bg-surface-hover"
+                        ? "border-crimson bg-crimson-surface/30 shadow-glow"
+                        : "border-hairline hover:border-crimson/50 hover:bg-surface-hover"
                     }`}
                   >
                     <input
@@ -275,13 +275,13 @@ export function BookingForm({
                       value={p}
                       checked={selectedProvider === p}
                       onChange={() => setSelectedProvider(p)}
-                      className="w-4 h-4 text-crimson border-ink-border focus:ring-crimson"
+                      className="w-4 h-4 text-crimson border-hairline focus:ring-crimson"
                     />
                     <div>
-                      <div className="text-sm font-semibold text-foreground">
+                      <div className="text-sm font-semibold text-ink">
                         {p === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}
                       </div>
-                      <div className="text-xs text-foreground-dim">
+                      <div className="text-xs text-muted">
                         {p === "crypto"
                           ? "Instant payment via NOWPayments. No card data stored."
                           : "Pay by bank transfer or Payoneer request link. We’ll confirm manually."}
@@ -304,7 +304,7 @@ export function BookingForm({
                 variant="primary"
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full py-3.5 text-lg font-medium"
+                className="w-full py-3.5 text-lg font-medium min-h-[44px]"
               >
                 {status === "submitting"
                   ? "Creating payment…"
@@ -321,7 +321,7 @@ export function BookingForm({
                 <p className="text-sm text-crimson text-center">{serverMessage}</p>
               )}
             </div>
-            <div className="flex items-center justify-center gap-4 text-[11px] text-foreground-dim/60">
+            <div className="flex items-center justify-center gap-4 text-[11px] text-muted/60">
               <span className="flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-crimson" />
                 Encrypted session
@@ -335,7 +335,7 @@ export function BookingForm({
                 Turnstile protected
               </span>
             </div>
-            <p className="text-[11px] text-foreground-dim/40 text-center mt-2">
+            <p className="text-[11px] text-muted/40 text-center mt-2">
               Crypto payments are processed by NOWPayments.
             </p>
           </FadeInOnScroll>

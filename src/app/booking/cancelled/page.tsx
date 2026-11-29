@@ -1,23 +1,30 @@
 import Link from "next/link";
+import { Sigil } from "@/components/layout/signature";
 
 export const dynamic = "force-dynamic";
 
 export default function BookingCancelled() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-6">
-      <div className="text-center max-w-md">
+    <main className="min-h-screen flex flex-col items-center justify-center px-6 relative">
+      <div className="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none">
+        <Sigil size="xl" animate strokeColor="var(--crimson)" className="opacity-10" />
+      </div>
+      <div className="relative z-10 text-center max-w-md">
         <div className="mx-auto mb-8 w-20 h-20 rounded-full border border-crimson flex items-center justify-center">
-          <span className="text-crimson font-serif font-bold text-3xl">✦</span>
+          <span className="text-crimson font-serif font-bold text-4xl">✦</span>
         </div>
-        <h1 className="text-5xl md:text-6xl font-serif font-semibold mb-6 leading-tight">
+        <h1 className="font-serif font-semibold text-ink mb-2 leading-none">
           Payment cancelled
         </h1>
-        <p className="text-lg text-foreground-muted mb-10 max-w-md mx-auto leading-relaxed">
+        <p className="section-desc">
           Your session was not confirmed. You can try booking again whenever
-          you're ready.
+          you’re ready.
         </p>
+
         <Link href="/booking">
-          <a className="inline-block px-8 py-3 rounded-md bg-crimson text-white text-sm font-medium hover:bg-crimson/90 transition-colors decoration-none">
+          <a
+            className="inline-block px-8 py-3 rounded-md border border-hairline text-ink hover:bg-surface-2 transition-colors decoration-none min-h-[44px]"
+          >
             Book again
           </a>
         </Link>

@@ -26,12 +26,12 @@ export default async function AdminDashboard() {
   const statuses = ["pending", "awaiting_payment", "paid", "cancelled", "refunded", "completed"] as const;
 
   const statusConfig: Record<string, { label: string; bg: string; text: string; border: string }> = {
-    pending: { label: "Pending", bg: "bg-surface", text: "text-foreground-dim", border: "border-ink-border/40" },
+    pending: { label: "Pending", bg: "bg-surface", text: "text-muted", border: "border-hairline" },
     awaiting_payment: { label: "Awaiting payment", bg: "bg-gold/10", text: "text-gold-dim", border: "border-gold/30" },
     paid: { label: "Paid", bg: "bg-crimson/10", text: "text-crimson", border: "border-crimson/30" },
-    cancelled: { label: "Cancelled", bg: "bg-surface", text: "text-foreground-dim", border: "border-ink-border/40" },
-    refunded: { label: "Refunded", bg: "bg-surface", text: "text-foreground-dim", border: "border-ink-border/40" },
-    completed: { label: "Completed", bg: "bg-surface", text: "text-foreground-dim", border: "border-ink-border/40" },
+    cancelled: { label: "Cancelled", bg: "bg-surface", text: "text-muted", border: "border-hairline" },
+    refunded: { label: "Refunded", bg: "bg-surface", text: "text-muted", border: "border-hairline" },
+    completed: { label: "Completed", bg: "bg-surface", text: "text-muted", border: "border-hairline" },
   };
 
   return (
@@ -39,10 +39,10 @@ export default async function AdminDashboard() {
       <div className="container">
         <div className="flex items-center justify-between mb-10">
           <div>
-            <h1 className="text-4xl md:text-5xl font-serif font-semibold text-foreground">
+            <h1 className="font-serif font-semibold text-ink mb-2 leading-none">
               Admin dashboard
             </h1>
-            <p className="text-lg text-foreground-muted">Manage leads and bookings.</p>
+            <p className="section-desc">Manage leads and bookings.</p>
           </div>
           <div className="flex gap-3">
             <a href="/api/admin/exports/bookings">
@@ -55,24 +55,24 @@ export default async function AdminDashboard() {
         </div>
 
         <div className="grid gap-6 mb-10">
-          <div className="p-6 rounded-2xl border border-ink-border bg-surface">
-            <p className="text-4xl font-serif font-bold text-foreground">{bookings?.length || 0}</p>
-            <p className="text-xs text-foreground-dim uppercase tracking-widest">Total bookings</p>
+          <div className="p-8 rounded border-hairline bg-surface">
+            <p className="text-4xl font-serif font-bold text-ink">{bookings?.length || 0}</p>
+            <p className="text-xs text-muted uppercase tracking-widest">Total bookings</p>
           </div>
-          <div className="p-6 rounded-2xl border border-ink-border bg-surface">
+          <div className="p-8 rounded border-hairline bg-surface">
             <p className="text-4xl font-serif font-bold text-gold">{bookings?.filter((b) => b.status === "paid").length || 0}</p>
-            <p className="text-xs text-foreground-dim uppercase tracking-widest">Paid bookings</p>
+            <p className="text-xs text-muted uppercase tracking-widest">Paid bookings</p>
           </div>
-          <div className="p-6 rounded-2xl border border-ink-border bg-surface">
-            <p className="text-4xl font-serif font-bold text-foreground">{leads?.length || 0}</p>
-            <p className="text-xs text-foreground-dim uppercase tracking-widest">Total leads</p>
+          <div className="p-8 rounded border-hairline bg-surface">
+            <p className="text-4xl font-serif font-bold text-ink">{leads?.length || 0}</p>
+            <p className="text-xs text-muted uppercase tracking-widest">Total leads</p>
           </div>
         </div>
 
-        <section className="rounded-2xl border border-ink-border bg-surface overflow-hidden">
-          <div className="p-6 border-b border-ink-border/40 flex flex-col sm:flex-row gap-4">
-            <Input placeholder="Search name, email, or service" className="w-full sm:w-72" />
-            <select className="rounded-lg border border-ink-border bg-surface text-foreground px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-crimson">
+        <section className="rounded border-hairline bg-surface overflow-hidden">
+          <div className="p-8 border-b border-hairline/50 flex flex-col sm:flex-row gap-4">
+            <Input placeholder="Search name, email, or service" className="w-full sm:w-80" />
+            <select className="rounded border border-hairline bg-surface text-ink px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-crimson">
               <option>All statuses</option>
               {statuses.map((s) => (
                 <option key={s}>{s}</option>
@@ -82,7 +82,7 @@ export default async function AdminDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-ink-border/40 text-foreground-dim">
+                <tr className="border-b border-hairline/50 text-muted">
                   <th className="p-4">Client</th>
                   <th className="p-4">Service</th>
                   <th className="p-4">Scheduled</th>
@@ -99,14 +99,14 @@ export default async function AdminDashboard() {
                   return (
                     <tr
                       key={booking.id}
-                      className="border-b border-ink-border/30 hover:bg-surface-hover transition-colors"
+                      className="border-b border-hairline/30 hover:bg-surface-hover transition-colors"
                     >
                       <td className="p-4">
-                        <div className="font-medium text-foreground">{lead?.name || "—"}</div>
-                        <div className="text-xs text-foreground-dim">{lead?.email || "—"}</div>
+                        <div className="font-medium text-ink">{lead?.name || "—"}</div>
+                        <div className="text-xs text-muted">{lead?.email || "—"}</div>
                       </td>
-                      <td className="p-4 text-foreground">{booking.service_key}</td>
-                      <td className="p-4 text-xs text-foreground-dim">
+                      <td className="p-4 text-ink">{booking.service_key}</td>
+                      <td className="p-4 text-xs text-muted">
                         {booking.scheduled_at || "—"}
                       </td>
                       <td className="p-4">
@@ -118,7 +118,7 @@ export default async function AdminDashboard() {
                           <select
                             name="status"
                             defaultValue={booking.status}
-                            className="w-full rounded-lg border border-ink-border bg-surface text-foreground px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-crimson"
+                            className="w-full rounded border border-hairline bg-surface text-ink px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-crimson"
                           >
                             {statuses.map((s) => (
                               <option key={s} value={s}>{s}</option>
@@ -126,13 +126,13 @@ export default async function AdminDashboard() {
                           </select>
                           <button
                             type="submit"
-                            className="text-[10px] text-crimson/70 underline underline-offset-2 hover:text-crimson transition-colors"
+                            className="text-[10px] text-crimson underline underline-offset-2 hover:text-crimson/80 transition-colors"
                           >
                             Save
                           </button>
                         </form>
                       </td>
-                      <td className="p-4 text-foreground">
+                      <td className="p-4 text-ink">
                         ${(booking.price_cents / 100).toFixed(2)}
                       </td>
                       <td className="p-4">
@@ -141,11 +141,11 @@ export default async function AdminDashboard() {
                           <textarea
                             name="notes"
                             defaultValue={booking.admin_notes || ""}
-                            className="w-full rounded-lg border border-ink-border bg-surface text-foreground px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-crimson"
+                            className="w-full rounded border border-hairline bg-surface text-ink px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-crimson"
                           />
                           <button
                             type="submit"
-                            className="text-[10px] text-crimson/70 underline underline-offset-2 hover:text-crimson transition-colors"
+                            className="text-[10px] text-crimson underline underline-offset-2 hover:text-crimson/80 transition-colors"
                           >
                             Save
                           </button>
@@ -153,7 +153,7 @@ export default async function AdminDashboard() {
                       </td>
                       <td className="p-4">
                         <span
-                          className={`text-xs font-medium rounded-lg px-3 py-1 ${config.bg} ${config.text} ${config.border}`}
+                          className={`text-xs font-medium rounded border px-3 py-1 ${config.bg} ${config.text} ${config.border}`}
                         >
                           {config.label}
                         </span>

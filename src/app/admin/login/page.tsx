@@ -14,48 +14,50 @@ export default async function LoginPage({
           <span className="font-serif font-semibold text-lg tracking-tight">
             [BRAND NAME]
           </span>
-          <p className="text-xs text-foreground-dim mt-2">Admin login</p>
+          <p className="text-[11px] text-muted mt-2 uppercase tracking-widest">Admin login</p>
         </div>
 
         {error === "invalid" && (
-          <div className="mb-6 p-4 rounded-xl border border-crimson bg-crimson-surface/30 text-sm text-crimson">
+          <div className="mb-6 p-4 rounded border border-crimson bg-crimson-surface text-sm text-crimson">
             Invalid email or password.
           </div>
         )}
         {error === "missing" && (
-          <div className="mb-6 p-4 rounded-xl border border-crimson bg-crimson-surface/30 text-sm text-crimson">
+          <div className="mb-6 p-4 rounded border border-crimson bg-crimson-surface text-sm text-crimson">
             Please fill in both fields.
           </div>
         )}
 
-        <div className="rounded-2xl border border-ink-border bg-surface p-8">
-          <h2 className="text-3xl font-serif font-semibold mb-6 leading-tight">Sign in</h2>
+        <div className="rounded border-hairline bg-surface p-8">
+          <h2 className="font-serif font-semibold text-ink mb-6 leading-none">
+            Sign in
+          </h2>
           <form action={login} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium mb-1.5 text-foreground">
+              <label className="block text-sm font-medium mb-1.5 text-ink">
                 Email
               </label>
               <input
                 name="email"
                 type="email"
                 required
-                className="w-full rounded-lg border border-ink-border bg-surface text-foreground px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1.5 text-foreground">
+              <label className="block text-sm font-medium mb-1.5 text-ink">
                 Password
               </label>
               <input
                 name="password"
                 type="password"
                 required
-                className="w-full rounded-lg border border-ink-border bg-surface text-foreground px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-3 rounded-lg bg-crimson text-white font-medium hover:bg-crimson/90 transition-colors"
+              className="w-full py-3 rounded bg-crimson text-white font-medium hover:bg-crimson/90 transition-colors min-h-[44px]"
             >
               Sign in
             </button>

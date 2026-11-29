@@ -1,3 +1,6 @@
+import { Sigil } from "@/components/layout/signature";
+import { DiamondDivider } from "@/components/layout/signature";
+
 export const metadata = {
   title: "Not Found — [BRAND NAME]",
   description: "The page you're looking for doesn't exist.",
@@ -5,21 +8,25 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-6">
-      <div className="text-center">
+    <main className="min-h-screen flex flex-col items-center justify-center px-6 relative">
+      <div className="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none">
+        <Sigil size="xl" animate strokeColor="var(--gold)" className="opacity-10" />
+      </div>
+      <div className="relative z-10 text-center">
         <div className="mx-auto mb-8 w-20 h-20 rounded-full border border-gold flex items-center justify-center">
-          <span className="text-gold font-serif font-bold text-3xl">✦</span>
+          <span className="text-gold font-serif font-bold text-4xl">✦</span>
         </div>
-        <h1 className="text-4xl md:text-6xl font-serif font-semibold mb-4 leading-tight">
-          Not Found
+        <h1 className="font-serif font-semibold text-ink mb-4 leading-none">
+          This path leads nowhere.
         </h1>
-        <p className="text-ink-muted mb-8 max-w-md mx-auto">
+        <DiamondDivider className="w-8 h-8 mb-6" />
+        <p className="section-desc">
           The path you seek does not exist here. Perhaps it was never meant to
           be found.
         </p>
         <a
           href="/"
-          className="inline-block px-6 py-2.5 rounded-md bg-crimson text-white text-sm font-medium hover:bg-crimson/90 transition-colors decoration-none"
+          className="inline-block px-8 py-3 rounded-md border border-hairline text-ink hover:bg-surface-2 transition-colors decoration-none min-h-[44px]"
         >
           Return to the working
         </a>

@@ -15,7 +15,7 @@ export function Textarea({ className, label, error, id, ...props }: TextareaProp
       {label && (
         <label
           htmlFor={textareaId}
-          className="text-sm font-medium text-foreground mb-0.5 block"
+          className="text-sm font-medium text-ink mb-0.5 block"
         >
           {label}
         </label>
@@ -23,7 +23,7 @@ export function Textarea({ className, label, error, id, ...props }: TextareaProp
       <textarea
         id={textareaId}
         className={cn(
-          "w-full rounded-md border border-ink-border bg-ink-card text-foreground px-3 py-2 text-sm placeholder-ink-muted focus:outline-none focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:opacity-50",
+          "w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 text-sm placeholder-[oklch(0.620_0.015_45_/0.6)] focus:outline-none focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:opacity-50",
           error && "border-crimson",
           className
         )}
