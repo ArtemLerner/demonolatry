@@ -12,7 +12,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
-import { FadeInOnScroll } from "@/components/layout/fade-in";
 import { listProviders } from "@/lib/payment";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
@@ -97,186 +96,174 @@ export function BookingForm({
     >
       <section className="relative">
         <div className="container">
-          <FadeInOnScroll delay={0.1}>
-            <div className="text-center mb-12">
-              <div className="section-eyebrow block mb-2 text-sm">Book a session</div>
-              <div className="w-12 h-[1px] bg-crimson mx-auto mb-6" />
-              <p className="section-desc mx-auto max-w-xl">
-                Your card details never touch this site.
-              </p>
-            </div>
-          </FadeInOnScroll>
+          <div className="text-center mb-12">
+            <div className="section-eyebrow block mb-2 text-sm">Book a session</div>
+            <div className="w-12 h-[1px] bg-crimson mx-auto mb-6" />
+            <p className="section-desc mx-auto max-w-xl">
+              Your card details never touch this site.
+            </p>
+          </div>
 
           {/* Service + Date side by side */}
           <div className="grid gap-6 md:grid-cols-2">
-            <FadeInOnScroll delay={0.2}>
-              <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
-                <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                  <span className="w-1 h-1 rounded-full bg-crimson" />
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                    Select service
-                  </span>
-                </div>
-                <label className="field-label">Service</label>
-                <select
-                  className="field"
-                  defaultValue={defaultService || "consultation"}
-                  onChange={(e) => methods.setValue("service", e.target.value as any)}
-                >
-                  {SERVICES.filter((s) => s.active).map((s) => (
-                    <option key={s.key} value={s.key}>
-                      {s.name} — ${(s.price / 100).toFixed(2)} ({s.durationMin} min)
-                    </option>
-                  ))}
-                </select>
-                <p className="mt-3 text-[12px] text-muted">
-                  {service ? service.description : ""}
-                </p>
+            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
+              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                <span className="w-1 h-1 rounded-full bg-crimson" />
+                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
+                  Select service
+                </span>
               </div>
-            </FadeInOnScroll>
+              <label className="field-label">Service</label>
+              <select
+                className="field"
+                defaultValue={defaultService || "consultation"}
+                onChange={(e) => methods.setValue("service", e.target.value as any)}
+              >
+                {SERVICES.filter((s) => s.active).map((s) => (
+                  <option key={s.key} value={s.key}>
+                    {s.name} — ${(s.price / 100).toFixed(2)} ({s.durationMin} min)
+                  </option>
+                ))}
+              </select>
+              <p className="mt-3 text-[12px] text-muted">
+                {service ? service.description : ""}
+              </p>
+            </div>
 
-            <FadeInOnScroll delay={0.3}>
-              <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
-                <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                  <span className="w-1 h-1 rounded-full bg-crimson" />
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                    Date &amp; time
-                  </span>
-                </div>
-                <label className="field-label">Preferred date &amp; time</label>
-                <Input
-                  type="datetime-local"
-                  min={minDateTime}
-                  value={methods.getValues("dateTime")}
-                  onChange={(e) => methods.setValue("dateTime", e.target.value)}
-                  required
-                />
-                <p className="mt-3 text-[12px] text-muted">
-                  Your timezone: {methods.getValues("timezone")}
-                </p>
+            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
+              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                <span className="w-1 h-1 rounded-full bg-crimson" />
+                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
+                  Date &amp; time
+                </span>
               </div>
-            </FadeInOnScroll>
+              <label className="field-label">Preferred date &amp; time</label>
+              <Input
+                type="datetime-local"
+                min={minDateTime}
+                value={methods.getValues("dateTime")}
+                onChange={(e) => methods.setValue("dateTime", e.target.value)}
+                required
+              />
+              <p className="mt-3 text-[12px] text-muted">
+                Your timezone: {methods.getValues("timezone")}
+              </p>
+            </div>
           </div>
 
           {/* Your details full width */}
-          <FadeInOnScroll delay={0.4}>
-            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
-              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                  Your details
-                </span>
-              </div>
-              <div className="grid gap-4 md:grid-cols-3">
-                <Input
-                  label="Full name"
-                  placeholder="Your name"
-                  value={methods.getValues("name")}
-                  onChange={(e) => methods.setValue("name", e.target.value)}
-                  required
-                />
-                <Input
-                  label="Email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={methods.getValues("email")}
-                  onChange={(e) => methods.setValue("email", e.target.value)}
-                  required
-                />
-                <Input
-                  label="Phone (optional)"
-                  placeholder="+1 (555) 000-0000"
-                  value={methods.getValues("phone")}
-                  onChange={(e) => methods.setValue("phone", e.target.value)}
-                />
-              </div>
+          <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
+            <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
+                Your details
+              </span>
             </div>
-          </FadeInOnScroll>
-
-          {/* Message full width */}
-          <FadeInOnScroll delay={0.5}>
-            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
-              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                  Message
-                </span>
-              </div>
-              <label className="field-label">What brings you here? (brief)</label>
-              <Textarea
-                rows={4}
-                placeholder="A few sentences about the working you have in mind…"
-                value={methods.getValues("message")}
-                onChange={(e) => methods.setValue("message", e.target.value)}
-                hint="Please do not include health, financial, or other sensitive personal data in this field."
+            <div className="grid gap-4 md:grid-cols-3">
+              <Input
+                label="Full name"
+                placeholder="Your name"
+                value={methods.getValues("name")}
+                onChange={(e) => methods.setValue("name", e.target.value)}
+                required
+              />
+              <Input
+                label="Email"
+                type="email"
+                placeholder="you@example.com"
+                value={methods.getValues("email")}
+                onChange={(e) => methods.setValue("email", e.target.value)}
+                required
+              />
+              <Input
+                label="Phone (optional)"
+                placeholder="+1 (555) 000-0000"
+                value={methods.getValues("phone")}
+                onChange={(e) => methods.setValue("phone", e.target.value)}
               />
             </div>
-          </FadeInOnScroll>
+          </div>
+
+          {/* Message full width */}
+          <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
+            <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
+                Message
+              </span>
+            </div>
+            <label className="field-label">What brings you here? (brief)</label>
+            <Textarea
+              rows={4}
+              placeholder="A few sentences about the working you have in mind…"
+              value={methods.getValues("message")}
+              onChange={(e) => methods.setValue("message", e.target.value)}
+              hint="Please do not include health, financial, or other sensitive personal data in this field."
+            />
+          </div>
 
           {/* Consent + payment */}
-          <FadeInOnScroll delay={0.6}>
-            <div className="p-8 rounded border border-hairline bg-surface border-crimson/10 bg-crimson-surface/30">
+          <div className="p-8 rounded border border-hairline bg-surface border-crimson/10 bg-crimson-surface/30">
+            <div className="flex items-start gap-3 mb-6">
+              <Checkbox
+                label={
+                  <>
+                    I consent to my contact details being stored to process
+                    this booking, and I understand services are for spiritual
+                    and entertainment purposes only — no guaranteed outcomes,
+                    not medical/legal/financial advice.
+                  </>
+                }
+                required
+                checked={methods.getValues("consent")}
+                onChange={(checked) => methods.setValue("consent", checked)}
+              />
+            </div>
+            <div className="mb-6">
               <div className="flex items-start gap-3 mb-6">
-                <Checkbox
-                  label={
-                    <>
-                      I consent to my contact details being stored to process
-                      this booking, and I understand services are for spiritual
-                      and entertainment purposes only — no guaranteed outcomes,
-                      not medical/legal/financial advice.
-                    </>
-                  }
-                  required
-                  checked={methods.getValues("consent")}
-                  onChange={(checked) => methods.setValue("consent", checked)}
+                <TurnstileWidget
+                  siteKey={TURNSTILE_SITE_KEY}
+                  onVerify={setTurnstileToken}
+                  onError={() => setServerMessage("Verification failed. Try again.")}
+                  className="w-full"
                 />
               </div>
-              <div className="mb-6">
-                <div className="flex items-start gap-3 mb-6">
-                  <TurnstileWidget
-                    siteKey={TURNSTILE_SITE_KEY}
-                    onVerify={setTurnstileToken}
-                    onError={() => setServerMessage("Verification failed. Try again.")}
-                    className="w-full"
-                  />
-                </div>
-                <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                    Payment method
-                  </span>
-                </div>
-                <label className="field-label">How would you like to pay?</label>
-                <div className="grid gap-3">
-                  {availableProviders.map((p) => (
-                    <label
-                      key={p}
-                      className={`flex items-center gap-3 rounded border p-4 transition-all ${
-                        selectedProvider === p
-                          ? "border-crimson bg-crimson-surface/30 shadow-glow"
-                          : "border-hairline hover:border-crimson/50 hover:bg-surface-hover"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="paymentProvider"
-                        value={p}
-                        checked={selectedProvider === p}
-                        onChange={() => setSelectedProvider(p)}
-                        className="w-4 h-4 text-crimson border-hairline focus:ring-crimson"
-                      />
-                      <div>
-                        <div className="text-sm font-semibold text-ink">
-                          {p === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}
-                        </div>
-                        <div className="text-xs text-muted">
-                          {p === "crypto"
-                            ? "Instant payment via NOWPayments. No card data stored."
-                            : "Pay by bank transfer or Payoneer request link. We’ll confirm manually."}
-                        </div>
+              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
+                  Payment method
+                </span>
+              </div>
+              <label className="field-label">How would you like to pay?</label>
+              <div className="grid gap-3">
+                {availableProviders.map((p) => (
+                  <label
+                    key={p}
+                    className={`flex items-center gap-3 rounded border p-4 transition-all ${
+                      selectedProvider === p
+                        ? "border-crimson bg-crimson-surface/30 shadow-glow"
+                        : "border-hairline hover:border-crimson/50 hover:bg-surface-hover"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="paymentProvider"
+                      value={p}
+                      checked={selectedProvider === p}
+                      onChange={() => setSelectedProvider(p)}
+                      className="w-4 h-4 text-crimson border-hairline focus:ring-crimson"
+                    />
+                    <div>
+                      <div className="text-sm font-semibold text-ink">
+                        {p === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}
                       </div>
-                    </label>
-                  ))}
-                </div>
+                      <div className="text-xs text-muted">
+                        {p === "crypto"
+                          ? "Instant payment via NOWPayments. No card data stored."
+                          : "Pay by bank transfer or Payoneer request link. We’ll confirm manually."}
+                      </div>
+                    </div>
+                  </label>
+                ))}
                 <input
                   name="paymentProvider"
                   type="hidden"
@@ -284,50 +271,48 @@ export function BookingForm({
                 />
               </div>
             </div>
-          </FadeInOnScroll>
+          </div>
 
           {/* Submit */}
-          <FadeInOnScroll delay={0.8}>
-            <div className="grid gap-3">
-              <Button
-                variant="primary"
-                type="submit"
-                disabled={status === "submitting"}
-                className="w-full py-4 text-lg font-medium min-h-[52px]"
-              >
-                {status === "submitting"
-                  ? "Creating payment…"
-                  : selectedProvider === "crypto"
-                  ? "Proceed to crypto payment"
-                  : "Book and await payment instructions"}
-              </Button>
-              {status === "ok" && (
-                <p className="text-sm text-gold text-center">
-                  Redirecting to payment…
-                </p>
-              )}
-              {status === "error" && serverMessage && (
-                <p className="text-sm text-crimson text-center">{serverMessage}</p>
-              )}
-            </div>
-            <div className="flex items-center justify-center gap-4 text-[11px] text-muted/60">
-              <span className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                Encrypted session
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                No card data stored
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                Turnstile protected
-              </span>
-            </div>
-            <p className="text-[11px] text-muted/40 text-center mt-2">
-              Crypto payments are processed by NOWPayments.
-            </p>
-          </FadeInOnScroll>
+          <div className="grid gap-3">
+            <Button
+              variant="primary"
+              type="submit"
+              disabled={status === "submitting"}
+              className="w-full py-4 text-lg font-medium min-h-[52px]"
+            >
+              {status === "submitting"
+                ? "Creating payment…"
+                : selectedProvider === "crypto"
+                ? "Proceed to crypto payment"
+                : "Book and await payment instructions"}
+            </Button>
+            {status === "ok" && (
+              <p className="text-sm text-gold text-center">
+                Redirecting to payment…
+              </p>
+            )}
+            {status === "error" && serverMessage && (
+              <p className="text-sm text-crimson text-center">{serverMessage}</p>
+            )}
+          </div>
+          <div className="flex items-center justify-center gap-4 text-[11px] text-muted/60">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              Encrypted session
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              No card data stored
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              Turnstile protected
+            </span>
+          </div>
+          <p className="text-[11px] text-muted/40 text-center mt-2">
+            Crypto payments are processed by NOWPayments.
+          </p>
         </div>
       </section>
     </form>
