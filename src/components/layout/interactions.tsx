@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,6 +10,9 @@ import { cn } from "@/lib/utils";
  * Only shown on mobile (below md breakpoint).
  */
 export function StickyMobileCTA({ bookingFormRef }: { bookingFormRef?: React.RefObject<HTMLDivElement> }) {
+  const pathname = usePathname();
+  if (pathname === "/booking") return null;
+
   const [visible, setVisible] = React.useState(false);
   const [nearBooking, setNearBooking] = React.useState(false);
 
