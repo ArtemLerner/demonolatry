@@ -13,8 +13,6 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
-import { Sigil } from "@/components/layout/signature";
-import { CandleFlame } from "@/components/layout/signature";
 import { listProviders } from "@/lib/payment";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
@@ -120,7 +118,6 @@ export function BookingForm({
               <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
                 <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
                   <span className="w-1 h-1 rounded-full bg-crimson" />
-                  <Sigil size="sm" className="opacity-50 ml-1" />
                   <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Select service
                   </span>
@@ -147,7 +144,6 @@ export function BookingForm({
               <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
                 <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
                   <span className="w-1 h-1 rounded-full bg-crimson" />
-                  <CandleFlame className="w-3 h-3 ml-1" />
                   <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Date &amp; time
                   </span>
@@ -172,7 +168,6 @@ export function BookingForm({
             <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
               <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
                 <span className="w-1 h-1 rounded-full bg-crimson" />
-                <Sigil size="sm" className="opacity-50 ml-1" />
                 <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                   Your details
                 </span>
@@ -208,7 +203,6 @@ export function BookingForm({
             <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
               <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
                 <span className="w-1 h-1 rounded-full bg-crimson" />
-                <Sigil size="sm" className="opacity-50 ml-1" />
                 <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                   Message
                 </span>
@@ -252,7 +246,6 @@ export function BookingForm({
                   />
                 </div>
                 <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                  <Sigil size="sm" className="opacity-50" />
                   <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Payment method
                   </span>
