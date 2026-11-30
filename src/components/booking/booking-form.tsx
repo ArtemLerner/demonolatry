@@ -100,14 +100,9 @@ export function BookingForm({
           <FadeInOnScroll delay={0.1}>
             <div className="text-center mb-12">
               <div className="section-eyebrow block mb-2 text-sm">Book a session</div>
-              <h2 className="font-serif font-semibold text-ink mb-4 leading-none">
-                Reserve your working
-              </h2>
               <div className="w-12 h-[1px] bg-crimson mx-auto mb-6" />
               <p className="section-desc mx-auto max-w-xl">
-                Pick a service, choose your date and time, and complete payment
-                through your chosen method. Your card details never touch this
-                site.
+                Your card details never touch this site.
               </p>
             </div>
           </FadeInOnScroll>
