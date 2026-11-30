@@ -100,23 +100,27 @@ export function BookingForm({
       <section className="relative">
         <div className="container">
           <FadeInOnScroll delay={0.1}>
-            <div className="section-eyebrow mb-2">Book a session</div>
-            <h2 className="font-serif font-semibold text-ink mb-4 leading-none">
-              Reserve your working
-            </h2>
-            <p className="section-desc">
-              Pick a service, choose your date and time, and complete payment
-              through your chosen method. Your card details never touch this
-              site.
-            </p>
+            <div className="text-center mb-12">
+              <div className="section-eyebrow block mb-2 text-sm">Book a session</div>
+              <h2 className="font-serif font-semibold text-ink mb-4 leading-none">
+                Reserve your working
+              </h2>
+              <div className="w-12 h-[1px] bg-crimson mx-auto mb-6" />
+              <p className="section-desc mx-auto max-w-xl">
+                Pick a service, choose your date and time, and complete payment
+                through your chosen method. Your card details never touch this
+                site.
+              </p>
+            </div>
           </FadeInOnScroll>
 
           {/* Service + Date side by side */}
           <div className="grid gap-6 md:grid-cols-2">
             <FadeInOnScroll delay={0.2}>
-              <div className="p-8 rounded border border-hairline bg-surface">
+              <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
                 <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                  <Sigil size="sm" className="opacity-50" />
+                  <span className="w-1 h-1 rounded-full bg-crimson" />
+                  <Sigil size="sm" className="opacity-50 ml-1" />
                   <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Select service
                   </span>
@@ -140,9 +144,10 @@ export function BookingForm({
             </FadeInOnScroll>
 
             <FadeInOnScroll delay={0.3}>
-              <div className="p-8 rounded border border-hairline bg-surface">
+              <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
                 <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                  <CandleFlame className="w-3 h-3" />
+                  <span className="w-1 h-1 rounded-full bg-crimson" />
+                  <CandleFlame className="w-3 h-3 ml-1" />
                   <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                     Date &amp; time
                   </span>
@@ -164,9 +169,10 @@ export function BookingForm({
 
           {/* Your details full width */}
           <FadeInOnScroll delay={0.4}>
-            <div className="p-8 rounded border border-hairline bg-surface">
+            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
               <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <Sigil size="sm" className="opacity-50" />
+                <span className="w-1 h-1 rounded-full bg-crimson" />
+                <Sigil size="sm" className="opacity-50 ml-1" />
                 <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                   Your details
                 </span>
@@ -199,9 +205,10 @@ export function BookingForm({
 
           {/* Message full width */}
           <FadeInOnScroll delay={0.5}>
-            <div className="p-8 rounded border border-hairline bg-surface">
+            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
               <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <Sigil size="sm" className="opacity-50" />
+                <span className="w-1 h-1 rounded-full bg-crimson" />
+                <Sigil size="sm" className="opacity-50 ml-1" />
                 <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
                   Message
                 </span>

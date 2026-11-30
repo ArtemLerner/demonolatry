@@ -1,10 +1,8 @@
 import { BookingForm } from "@/components/booking/booking-form";
 import { listProviders } from "@/lib/payment";
-import Image from "next/image";
 import { SectionLabel } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
-import { HairlineFrame } from "@/components/layout/signature";
-import { Sigil } from "@/components/layout/signature";
+import Footer from "@/components/sections/footer";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +16,7 @@ export default async function BookingPage({
 
   return (
     <main className="min-h-screen flex flex-col relative">
-      <div className="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none">
-        <Sigil size="xl" animate strokeColor="var(--gold)" className="opacity-10" />
-      </div>
-
-      <div className="container relative z-10 px-4 py-12 md:py-20">
+      <div className="container relative z-10 px-4 py-12 md:py-24">
         <div className="text-center">
           <SectionLabel roman="Begin" />
           <h1 className="font-serif font-semibold text-ink mb-2 leading-none">
@@ -34,34 +28,17 @@ export default async function BookingPage({
             through your chosen method.
           </p>
         </div>
+
+        {/* Centered booking form */}
+        <div className="mt-16 md:mt-20 mx-auto max-w-2xl">
+          <BookingForm
+            defaultService={service}
+            availableProviders={availableProviders}
+          />
+        </div>
       </div>
 
-      <div className="relative z-10">
-        <HairlineFrame className="max-w-3xl mx-auto p-8 md:p-12">
-          {/* Centered image above the form */}
-          <div className="flex flex-col items-center gap-8">
-            <div className="relative h-[450px] md:h-[550px] w-full max-w-xs mx-auto">
-              <Image
-                src="/.jpg"
-                alt="Ritual space with candles"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="rounded border border-hairline/50 object-cover opacity-75 shadow-glow"
-                style={{ objectPosition: "center" }}
-              />
-              <div className="absolute -inset-1 bg-gradient-to-br from-crimson/20 via-transparent to-gold/20 rounded" />
-            </div>
-
-            {/* Form centered with max width */}
-            <div className="w-full max-w-lg">
-              <BookingForm
-                defaultService={service}
-                availableProviders={availableProviders}
-              />
-            </div>
-          </div>
-        </HairlineFrame>
-      </div>
+      <Footer />
     </main>
   );
 }
