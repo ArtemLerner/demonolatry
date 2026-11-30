@@ -2,11 +2,9 @@
 
 import * as React from "react";
 import { SectionLabel } from "@/components/layout/signature";
-import { HairlineFrame } from "@/components/layout/signature";
 import { DropCap } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import { CandleFlame } from "@/components/layout/signature";
-import { Sigil } from "@/components/layout/signature";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
 import { ABOUT } from "@/content/sections/about";
 
@@ -40,17 +38,6 @@ export default function About() {
               </span>
               {ABOUT.pullQuote}
             </div>
-
-            <HairlineFrame className="aspect-square max-w-[20rem] mx-auto mb-12">
-              <div className="flex h-full items-center justify-center p-4">
-                <div className="flex flex-col items-center gap-3">
-                  <Sigil size="lg" className="opacity-15" />
-                  <span className="text-xs font-serif italic text-muted">
-                    "The work is silent until it is summoned."
-                  </span>
-                </div>
-              </div>
-            </HairlineFrame>
 
             <div className="flex items-center justify-center gap-2 text-[10px] text-muted uppercase tracking-widest">
               <CandleFlame className="w-3 h-3" />
