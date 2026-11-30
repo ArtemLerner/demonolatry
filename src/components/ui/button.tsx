@@ -11,7 +11,7 @@ interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "default", asChild = false, ...props }, ref) => {
+  ({ className, variant = "primary", size = "default", asChild = false, children, ...props }, ref) => {
     const variants = {
       primary: "btn-primary",
       ghost: "btn-ghost",
@@ -33,7 +33,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <span
           className={cn(base, variants[variant], sizes[size], className)}
           {...props}
-        />
+        >
+          {children}
+        </span>
       );
     }
 
@@ -43,7 +45,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(base, variants[variant], sizes[size], className)}
         type="button"
         {...props}
-      />
+      >
+        {children}
+      </button>
     );
   }
 );
