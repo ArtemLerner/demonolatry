@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/content/site";
+import { NAV_LINKS, SITE } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export default function Header() {
@@ -27,7 +27,7 @@ export default function Header() {
           aria-label="Home"
         >
           <span className="block text-gold tracking-[0.14em] uppercase text-[11px] font-medium">
-            [BRAND]
+            Maragel
           </span>
         </Link>
 
@@ -43,12 +43,19 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link
-          href="/booking"
-          className="hidden md:block block"
-        >
-          Book a session
-        </Link>
+        <div className="flex items-center gap-4">
+          <a
+            href={`https://wa.me/380674350404`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:block block no-underline"
+          >
+            WhatsApp
+          </a>
+          <Link href="/booking" className="hidden md:block block">
+            Book a session
+          </Link>
+        </div>
       </div>
     </header>
   );

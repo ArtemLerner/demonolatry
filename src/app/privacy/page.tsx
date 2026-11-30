@@ -1,8 +1,8 @@
 import { DiamondDivider } from "@/components/layout/signature";
 
 export const metadata = {
-  title: "Privacy Policy — [BRAND NAME]",
-  description: "Privacy policy for [BRAND NAME], occult practitioner.",
+  title: "Privacy Policy — Maragel",
+  description: "Privacy policy for Maragel, occult practitioner.",
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </p>
 
         <p className="section-desc">
-          This privacy policy describes how [BRAND NAME] ("we", "us", "our")
+          This privacy policy describes how Maragel ("we", "us", "our")
           collects, uses, and protects your personal information when you book
           a session or sign up for our newsletter.
         </p>

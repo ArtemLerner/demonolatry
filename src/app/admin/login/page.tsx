@@ -12,7 +12,7 @@ export default async function LoginPage({
       <div className="max-w-md w-full">
         <div className="mb-10 text-center">
           <span className="font-serif font-semibold text-lg tracking-tight">
-            [BRAND NAME]
+            Maragel
           </span>
           <p className="text-[11px] text-muted mt-2 uppercase tracking-widest">Admin login</p>
         </div>

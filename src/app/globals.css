@@ -514,28 +514,6 @@
     transition: transform 0.12s linear, opacity 0.3s ease;
   }
   @media (hover: hover) and (pointer: fine) { .cursor-glow { display: block; } }
-
-  .sound-toggle {
-    position: fixed;
-    right: calc(1rem + env(safe-area-inset-right, 0px));
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    z-index: 51;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    background: color-mix(in oklab, var(--dark-2) 90%, transparent);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius);
-    color: var(--cream-muted);
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
-  }
-  .sound-toggle:hover { color: var(--gold); border-color: var(--gold); }
 }
 
 @layer utilities {
@@ -850,19 +828,37 @@ header .container > a:last-child:hover { background: var(--gold-a15); border-col
   line-height: 1.25;
   color: var(--fg);
   cursor: pointer;
+  background: var(--dark-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  width: 100%;
+  text-align: left;
+  transition: all 0.3s var(--ease-out);
 }
-#faq button:hover { color: var(--accent); }
+#faq button:hover { color: var(--accent); border-color: var(--gold-a40); }
 #faq button > span:nth-child(3) { display: none; } /* дубль «+» */
 #faq button > span:nth-child(2) {
   font-family: var(--font-serif);
   font-size: 2rem;
   font-weight: 300;
   line-height: 1;
-  color: var(--accent);
+  color: var(--crimson-bright);
   transition: transform 0.3s var(--ease-out);
 }
-#faq button[aria-expanded="true"] > span:nth-child(2) { transform: rotate(45deg); }
+#faq button[aria-expanded="true"] {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: color-mix(in oklab, var(--gold) 8%, transparent);
+}
+#faq button[aria-expanded="true"] > span:nth-child(2) {
+  color: var(--gold);
+  transform: rotate(45deg);
+}
 #faq [id^="accordion-content"] { color: var(--fg-muted); font-size: 1.0625rem; max-width: 40rem; }
+#faq [id^="accordion-content"] p {
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
 
 /* ── Запись (пергамент) ── */
 #begin .hairline-frame {
@@ -1054,6 +1050,6 @@ header .container > a:last-child:hover { background: var(--gold-a15); border-col
   * { background: transparent !important; color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
   body { background: #fff !important; }
   a { text-decoration: underline !important; }
-  .no-print, header, footer, .sticky-cta, .sound-toggle, .cursor-glow, .film-grain,
+  .no-print, header, footer, .sticky-cta, .cursor-glow, .film-grain,
   .dust-motes, .candlelight-glow, .vignette, #first-load-overlay { display: none !important; }
 }

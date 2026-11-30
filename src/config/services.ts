@@ -10,33 +10,55 @@ export const SERVICES: Service[] = [
     key: "consultation",
     name: "Consultation",
     description:
-      "A focused one-on-one session to discuss your situation, your questions, and the path forward.",
-    price: 7500, // $75.00
-    durationMin: 30,
+      "Free initial consultation. We discuss your situation, your questions, and the path forward. $0 — a meeting to decide whether diagnostics are the right next step. No obligation to proceed.",
+    price: 0, // FREE
+    durationMin: 20,
     active: true,
     sortOrder: 1,
   },
   {
-    id: "srv_deep_reading",
-    key: "deep_reading",
-    name: "Deep Reading / Ritual Guidance",
+    id: "srv_diagnostics",
+    key: "diagnostics",
+    name: "Diagnostics",
     description:
-      "A longer working: reading, ritual planning, and personalised guidance for a specific working.",
-    price: 18000, // $180.00
-    durationMin: 60,
+      "Mandatory stage before any ritual. I see what is actually happening — no guesswork, no unnecessary rituals. $30. Nothing begins without diagnostics.",
+    price: 3000, // $30.00
+    durationMin: 30,
     active: true,
     sortOrder: 2,
   },
   {
-    id: "srv_ongoing",
-    key: "ongoing_guidance",
-    name: "Ongoing Guidance",
+    id: "srv_ritual_sphere",
+    key: "ritual_sphere",
+    name: "Ritual for a Sphere of Life",
     description:
-      "Monthly support across multiple sessions. For committed workings that unfold over time.",
-    price: 45000, // $450.00
+      "A ritual to improve one sphere of life at your discretion — love, money, career, protection, and more. Strictly after mandatory diagnostics. From $150.",
+    price: 15000, // $150.00
     durationMin: 60,
     active: true,
     sortOrder: 3,
+  },
+  {
+    id: "srv_cleanse",
+    key: "cleanse",
+    name: "Cleanse (Possession / Curse / Influence Removal)",
+    description:
+      "Removal of possession, curses, negative influences, and attachments. Strictly after mandatory diagnostics. From $150.",
+    price: 15000, // $150.00
+    durationMin: 60,
+    active: true,
+    sortOrder: 4,
+  },
+  {
+    id: "srv_quick_money",
+    key: "quick_money",
+    name: "Quick Money",
+    description:
+      "Fast influx of money. Price confirmed after diagnostics. From $150.",
+    price: 15000, // $150.00
+    durationMin: 45,
+    active: true,
+    sortOrder: 5,
   },
 ] as const;
 

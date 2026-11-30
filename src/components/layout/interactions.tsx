@@ -60,7 +60,8 @@ StickyMobileCTA.displayName = "StickyMobileCTA";
 
 /**
  * Custom cursor glow: desktop only, never on touch devices.
- * Base styles in globals.css (.cursor-glow); position set dynamically.
+ * Base styles in globals.css (.cursor-glow); position set dynamically via transform only
+ * (no left/top mixing) so the circle tracks the cursor precisely without drifting.
  */
 export function CursorGlow() {
   const [isActive, setIsActive] = React.useState(false);
@@ -90,13 +91,14 @@ export function CursorGlow() {
 
   if (!isActive) return null;
 
+  // 2.5rem = 40px; half is 20px to center on cursor
+  const offset = -20;
+
   return (
     <div
       className="cursor-glow"
       style={{
-        left: pos.x - 20,
-        top: pos.y - 20,
-        transform: `translate(${pos.x - 20}px, ${pos.y - 20}px)`,
+        transform: `translate(${pos.x + offset}px, ${pos.y + offset}px)`,
       }}
       aria-hidden="true"
     />
@@ -104,56 +106,3 @@ export function CursorGlow() {
 }
 
 CursorGlow.displayName = "CursorGlow";
-
-/**
- * Ambient sound toggle: OFF by default, remembered in localStorage.
- * Base styles in globals.css (.sound-toggle).
- */
-export function SoundToggle() {
-  const [enabled, setEnabled] = React.useState(false);
-  const [audio, setAudio] = React.useState<HTMLAudioElement | null>(null);
-
-  React.useEffect(() => {
-    const stored = localStorage.getItem("domonolator:sound");
-    setEnabled(stored === "1");
-  }, []);
-
-  React.useEffect(() => {
-    if (enabled && !audio) {
-      const audioEl = new Audio("/sounds/crackle.mp3");
-      audioEl.loop = true;
-      audioEl.volume = 0.3;
-      setAudio(audioEl);
-    }
-    if (audio) {
-      if (enabled) {
-        audio.play().catch(() => {});
-      } else {
-        audio.pause();
-      }
-    }
-    return () => {
-      if (audio) audio.pause();
-    };
-  }, [enabled, audio]);
-
-  const toggle = () => {
-    const next = !enabled;
-    setEnabled(next);
-    localStorage.setItem("domonolator:sound", next ? "1" : "0");
-  };
-
-  return (
-    <button
-      onClick={toggle}
-      className={cn("sound-toggle", enabled ? "text-gold border-gold" : "")}
-      aria-label={enabled ? "Disable ambient sound" : "Enable ambient sound"}
-      aria-pressed={enabled}
-      title={enabled ? "Sound: ON" : "Sound: OFF"}
-    >
-      {enabled ? "🔊" : "🔇"}
-    </button>
-  );
-}
-
-SoundToggle.displayName = "SoundToggle";

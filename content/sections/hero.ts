@@ -1,5 +1,5 @@
 export const HERO = {
-  eyebrow: "OCCULT PRACTITIONER · DEMONOLATRY & RITUAL WORK",
+  eyebrow: "MARAGEL · DEMONOLOGIST · GOETIA WORKINGS",
   head: "Old paths. <em>Quiet</em> power. Honest guidance.",
   sub:
     "Private consultations and ritual guidance for those who seek knowledge of the old spirits, offered with discretion and respect.",

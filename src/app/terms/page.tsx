@@ -1,8 +1,8 @@
 import { DiamondDivider } from "@/components/layout/signature";
 
 export const metadata = {
-  title: "Terms of Service — [BRAND NAME]",
-  description: "Terms of service for [BRAND NAME].",
+  title: "Terms of Service — Maragel",
+  description: "Terms of service for Maragel.",
 };
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
         </p>
 
         <p className="section-desc">
-          Welcome to [BRAND NAME]. By booking a session or using this website,
+          Welcome to Maragel. By booking a session or using this website,
           you agree to these terms. Please read them carefully.
         </p>
 
@@ -63,7 +63,7 @@ export default function TermsPage() {
           5. Limitation of liability
         </h2>
         <p className="section-desc">
-          To the fullest extent permitted by law, [BRAND NAME] is not liable
+          To the fullest extent permitted by law, Maragel is not liable
           for any indirect, incidental, or consequential damages arising from
           your use of our services.
         </p>
@@ -72,7 +72,7 @@ export default function TermsPage() {
           6. Governing law
         </h2>
         <p className="section-desc">
-          These terms are governed by the laws of the State of [STATE], USA.
+          These terms are governed by the laws of your jurisdiction.
         </p>
 
         <p className="mt-16 text-[11px] text-muted/60">

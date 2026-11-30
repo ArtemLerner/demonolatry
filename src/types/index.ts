@@ -1,4 +1,9 @@
-export type ServiceKey = "consultation" | "deep_reading" | "ongoing_guidance";
+export type ServiceKey =
+  | "consultation"
+  | "diagnostics"
+  | "ritual_sphere"
+  | "cleanse"
+  | "quick_money";
 
 export interface Service {
   id: string;

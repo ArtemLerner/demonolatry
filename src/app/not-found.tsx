@@ -2,7 +2,7 @@ import { Sigil } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 
 export const metadata = {
-  title: "Not Found — [BRAND NAME]",
+  title: "Not Found — Maragel",
   description: "The page you're looking for doesn't exist.",
 };
 

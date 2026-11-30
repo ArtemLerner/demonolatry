@@ -4,8 +4,6 @@ import { Inter } from "next/font/google";
 import { Cormorant_Garamond } from "next/font/google";
 import Header from "@/components/layout/header";
 import { StickyMobileCTA } from "@/components/layout/interactions";
-import { CursorGlow } from "@/components/layout/interactions";
-import { SoundToggle } from "@/components/layout/interactions";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,27 +20,47 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "[BRAND NAME] — Occult Practitioner. Demonolatry & Ritual Work.",
+  title: {
+    template: "%s | Maragel",
+    default: "Maragel — Demonologist & Ritual Practitioner",
+  },
   description:
-    "Book a spiritual consultation or ritual reading online. Dark, atmospheric, premium occult practice. Serving the USA.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    "Maragel — private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia. Book a spiritual consultation or reading online. Free consultation, diagnostics from $30, rituals from $150.",
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "[BRAND NAME]",
-    title: "[BRAND NAME] — Occult Practitioner",
+    siteName: "Maragel",
+    title: "Maragel — Demonologist & Ritual Practitioner",
     description:
-      "Demonolatry and ritual work. Book a consultation or reading online.",
+      "Private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia. Free consultation, diagnostics from $30, rituals from $150.",
+    url: SITE_URL,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Maragel — Demonologist & Ritual Practitioner",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "[BRAND NAME] — Occult Practitioner",
-    description: "Demonolatry and ritual work.",
+    title: "Maragel — Demonologist & Ritual Practitioner",
+    description:
+      "Private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia.",
+    images: ["/og.png"],
   },
   robots: { index: true, follow: true },
   other: {
-    "theme-color": "#09090b",
+    "theme-color": "#0a0a0a",
+    "whatsapp": "+380674350404",
   },
 };
 
@@ -55,7 +73,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <head>
         <link rel="sitemap" href="/sitemap.xml" />
-        <meta name="theme-color" content="#09090b" />
+        <meta name="theme-color" content="#0a0a0a" />
         <script
           id="json-ld"
           type="application/ld+json"
@@ -63,16 +81,23 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              name: "[BRAND NAME]",
+              name: "Maragel",
+              alternateName: ["Maragel Demonologist", "Maragel Ritual Work"],
               description:
-                "Demonolatry and ritual work. Private consultations and ritual guidance.",
-              url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-              telephone: process.env.ADMIN_EMAIL || "hello@example.com",
-              areaServed: "US",
+                "Private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia. Book a spiritual consultation or reading online.",
+              url: SITE_URL,
+              telephone: "+380674350404",
+              areaServed: ["US", "UA", "World"],
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Services",
               },
+              sameAs: [
+                "https://instagram.com",
+                "https://tiktok.com",
+                "https://discord.gg",
+                "https://wa.me/380674350404",
+              ],
             }),
           }}
         />
@@ -82,8 +107,6 @@ export default function RootLayout({
         <Header />
         {children}
         <StickyMobileCTA />
-        <CursorGlow />
-        <SoundToggle />
       </body>
     </html>
   );

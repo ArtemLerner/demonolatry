@@ -21,26 +21,37 @@ export default function Footer() {
               className="footer-brand block mb-3 no-underline"
               aria-label="Home"
             >
-              <span className="footer-brand-mark">[BRAND]</span>
+              <span className="footer-brand-mark">Maragel</span>
             </a>
             <p className="footer-tagline">{SITE.tagline}</p>
+            <div className="mt-4 flex items-center gap-2 text-xs text-muted">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              <a
+                href={`https://wa.me/380674350404`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="no-underline hover:text-gold transition-colors"
+              >
+                WhatsApp: {SITE.whatsapp}
+              </a>
+            </div>
           </div>
           <div>
             <h4 className="footer-heading">Services</h4>
             <ul className="footer-links space-y-4">
               <li>
                 <Link href="#services" className="footer-link">
-                  Consultation
+                  Consultation (Free)
                 </Link>
               </li>
               <li>
                 <Link href="#services" className="footer-link">
-                  Deep Reading / Ritual
+                  Diagnostics ($30)
                 </Link>
               </li>
               <li>
                 <Link href="#services" className="footer-link">
-                  Ongoing Guidance
+                  Rituals & Cleansing (from $150)
                 </Link>
               </li>
             </ul>

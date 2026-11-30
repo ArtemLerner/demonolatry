@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/layout/signature";
 import { HairlineFrame } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import { Sigil } from "@/components/layout/signature";
+import { CandleFlame } from "@/components/layout/signature";
 import { Button } from "@/components/ui/button";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
 import { cn } from "@/lib/utils";
@@ -68,18 +69,5 @@ export default function Begin() {
         </FadeInOnScroll>
       </div>
     </section>
-  );
-}
-
-function CandleFlame({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 20 20"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path d="M 10 2 Q 7 2 7 8 Q 7 14 10 14 Q 13 14 13 8 Q 13 2 10 2 Z" fill="var(--gold)" />
-    </svg>
   );
 }

@@ -1,10 +1,11 @@
 export const SITE = {
-  name: "[BRAND NAME]",
+  name: "Maragel",
   tagline: "Occult practitioner. Demonolatry & ritual work.",
   description:
     "Demonolatry and ritual work. Book a spiritual consultation or reading online. Dark, atmospheric, premium.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   email: process.env.ADMIN_EMAIL || "hello@example.com",
+  whatsapp: "+380674350404",
   responseTimePromise: "We respond within 24 hours.",
   currency: "usd",
   country: "US",
@@ -13,7 +14,6 @@ export const SITE = {
 export const NAV_LINKS = [
   { href: "#services", label: "Services" },
   { href: "#how-it-works", label: "How it works" },
-  { href: "#faq", label: "FAQ" },
   { href: "/booking/success", label: "Book a session", external: false },
 ] as const;
 

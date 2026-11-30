@@ -1,8 +1,8 @@
 import { DiamondDivider } from "@/components/layout/signature";
 
 export const metadata = {
-  title: "Disclaimer — [BRAND NAME]",
-  description: "Disclaimer for [BRAND NAME].",
+  title: "Disclaimer — Maragel",
+  description: "Disclaimer for Maragel, occult practitioner.",
 };
 
 export default function DisclaimerPage() {
@@ -15,11 +15,11 @@ export default function DisclaimerPage() {
         </h1>
         <DiamondDivider className="w-8 h-8 mb-4" />
         <p className="text-[12px] text-muted mb-10">
-          Last updated: November 29, 2026.
+          Last updated: November 30, 2026.
         </p>
 
         <p className="section-desc">
-          The services offered by [BRAND NAME] are provided for spiritual and
+          The services offered by Maragel are provided for spiritual and
           entertainment purposes only.
         </p>
 

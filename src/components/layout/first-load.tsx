@@ -63,7 +63,7 @@ export function FirstLoadMoment({ children }: { children: React.ReactNode }) {
           <Sigil size="sm" animate strokeColor="var(--gold)" className="opacity-10" />
           <h1 className="font-serif font-semibold text-6xl text-ink tracking-tight leading-none">
             <span className="block text-gold tracking-[0.26em] uppercase text-[11px] mb-2">
-              [BRAND NAME]
+              Maragel
             </span>
             Occult Practitioner
           </h1>
