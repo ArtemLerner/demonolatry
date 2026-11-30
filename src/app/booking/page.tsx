@@ -38,21 +38,22 @@ export default async function BookingPage({
 
       <div className="relative z-10">
         <HairlineFrame className="max-w-3xl mx-auto p-8 md:p-12">
-          <div className="grid gap-8 md:grid-cols-2 items-start justify-center">
-            <div className="flex flex-col gap-4">
-              <div className="relative h-[450px] md:h-[550px] w-full max-w-xs mx-auto">
-                <Image
-                  src="/.jpg"
-                  alt="Ritual space with candles"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="rounded border border-hairline/50 object-cover opacity-75 shadow-glow"
-                  style={{ objectPosition: "center" }}
-                />
-                <div className="absolute -inset-1 bg-gradient-to-br from-crimson/20 via-transparent to-gold/20 rounded" />
-              </div>
+          {/* Centered image above the form */}
+          <div className="flex flex-col items-center gap-8">
+            <div className="relative h-[450px] md:h-[550px] w-full max-w-xs mx-auto">
+              <Image
+                src="/.jpg"
+                alt="Ritual space with candles"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="rounded border border-hairline/50 object-cover opacity-75 shadow-glow"
+                style={{ objectPosition: "center" }}
+              />
+              <div className="absolute -inset-1 bg-gradient-to-br from-crimson/20 via-transparent to-gold/20 rounded" />
             </div>
-            <div className="flex flex-col gap-6 max-w-lg mx-auto">
+
+            {/* Form centered with max width */}
+            <div className="w-full max-w-lg">
               <BookingForm
                 defaultService={service}
                 availableProviders={availableProviders}
