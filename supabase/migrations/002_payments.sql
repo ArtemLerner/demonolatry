@@ -29,7 +29,8 @@ create index if not exists idx_payments_status on payments(status);
 
 -- Enable RLS on payments
 alter table payments enable row level security;
-create policy if not exists "Payments are not publicly readable" on payments
+drop policy if exists "Payments are not publicly readable" on payments;
+create policy "Payments are not publicly readable" on payments
   for select using (false);
 
 -- Migrate existing Stripe session id to external_id if present
