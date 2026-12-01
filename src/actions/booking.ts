@@ -213,6 +213,18 @@ export async function createBooking(formData: FormData) {
     console.error("[booking] admin notification email failed:", e);
   }
 
+  // Confirm booking to client
+  try {
+    await getResend().emails.send({
+      from: FROM_EMAIL,
+      to: data.email,
+      subject: `Your booking is reserved — ${service.name} (Booking #${booking.id})`,
+      text: `Hi ${data.name},\n\nYour booking has been received and is awaiting payment.\n\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nScheduled: ${data.dateTime} (${data.timezone})\nBooking ID: ${booking.id}\nPayment method: ${providerName === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}\n\n${providerName === "crypto" ? "You will be redirected to complete your crypto payment. Once confirmed, your session is locked in." : "We'll review your booking and send you payment instructions (Payoneer request link or bank transfer) shortly."}\n\nSave the date.\n\n— Maragel`,
+    });
+  } catch (e) {
+    console.error("[booking] client confirmation email failed:", e);
+  }
+
   // Redirect: crypto → provider invoice URL; manual → success page with instructions
   if (providerName === "crypto" && paymentResult.redirectUrl) {
     redirect(paymentResult.redirectUrl);
