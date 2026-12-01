@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Sigil } from "@/components/layout/signature";
 import { SectionLabel } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
+import Footer from "@/components/sections/footer";
 
 export const dynamic = "force-dynamic";
 
@@ -13,29 +14,33 @@ export default async function BookingSuccess({
   const { booking_id } = await searchParams;
 
   return (
-    <main className="min-h-screen flex flex-col relative bg-ink-bg text-ink">
-      <div className="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none">
+    <main id="content" className="min-h-screen relative pt-20 bg-ink-bg text-ink">
+      {/* Decorative sigil in the corner, like the hero section */}
+      <div className="absolute top-0 right-0 -z-10 w-96 h-96 flex items-end justify-end pointer-events-none">
         <Sigil size="xl" animate strokeColor="var(--gold)" className="opacity-10" />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center justify-center px-6 py-12 max-w-2xl mx-auto">
-        <SectionLabel roman="Begin" />
-        <DiamondDivider className="w-8 h-8 mx-auto mb-6" />
+      <div className="container">
+        {/* Header section */}
+        <div className="text-center mb-12">
+          <SectionLabel roman="Begin" />
+          <DiamondDivider className="w-8 h-8 mx-auto mb-4" />
 
-        <div className="mx-auto mb-10 w-24 h-24 rounded-full border border-gold/30 bg-surface flex items-center justify-center shadow-[0_0_30px_rgba(212,116,86,0.2)]">
-          <span className="text-gold font-serif font-bold text-5xl">✦</span>
+          <div className="inline-block w-24 h-24 rounded-full border border-gold/30 bg-surface flex items-center justify-center shadow-[0_0_30px_rgba(212,116,86,0.2)] mx-auto mb-6">
+            <span className="text-gold font-serif font-bold text-5xl">✦</span>
+          </div>
+
+          <h1 className="font-serif font-semibold text-ink mb-3 leading-none text-3xl md:text-4xl">
+            Booking received
+          </h1>
+          <p className="text-cream-muted text-lg max-w-md mx-auto mb-10 leading-relaxed">
+            Thank you for your booking. Maragel will contact you within 24 hours
+            via WhatsApp or email to discuss your service and payment details.
+          </p>
         </div>
 
-        <h1 className="font-serif font-semibold text-ink mb-3 leading-none text-center text-3xl md:text-4xl">
-          Booking received
-        </h1>
-        <p className="text-cream-muted text-center text-lg max-w-md mx-auto mb-10 leading-relaxed">
-          Thank you for your booking. Maragel will contact you within 24 hours
-          via WhatsApp or email to discuss your service and payment details.
-        </p>
-
         {/* Booking card */}
-        <div className="w-full mb-10 rounded border border-hairline/30 bg-surface p-8 shadow-[0_0_40px_rgba(0,0,0,0.4)]">
+        <div className="mb-10 rounded border border-hairline/30 bg-surface p-8 shadow-[0_0_40px_rgba(0,0,0,0.4)]">
           <div className="flex items-center gap-4 mb-6 pb-6 border-b border-hairline/20">
             <div className="w-10 h-10 rounded bg-crimson/10 flex items-center justify-center text-crimson">
               <span className="text-[12px] font-serif font-bold">#{booking_id}</span>
@@ -71,7 +76,8 @@ export default async function BookingSuccess({
           </div>
         </div>
 
-        <div className="w-full mb-10 rounded border border-gold/20 bg-gold/5 p-8">
+        {/* What happens next */}
+        <div className="mb-10 rounded border border-gold/20 bg-gold/5 p-8">
           <div className="flex items-start gap-4">
             <div className="w-8 h-8 rounded bg-gold flex items-center justify-center text-ink flex-shrink-0">
               <span className="text-[10px] font-bold">📱</span>
@@ -89,10 +95,11 @@ export default async function BookingSuccess({
           </div>
         </div>
 
+        {/* Return home */}
         <div className="w-full flex flex-col gap-3">
           <Link href="/">
             <a
-              className="inline-block px-8 py-4 rounded bg-crimson text-white text-sm font-medium text-center hover:bg-crimson/90 transition-colors decoration-none min-h-[44px]"
+              className="inline-block px-8 py-4 rounded bg-crimson text-white text-sm font-medium text-center hover:bg-crimson/90 transition-colors decoration-none min-h-[44px] w-fit"
             >
               Return home
             </a>
@@ -103,6 +110,8 @@ export default async function BookingSuccess({
           Maragel • Spiritual consultations &amp; ritual guidance
         </p>
       </div>
+
+      <Footer />
     </main>
   );
 }
