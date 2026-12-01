@@ -34,10 +34,18 @@ create policy "Payments are not publicly readable" on payments
   for select using (false);
 
 -- Migrate existing Stripe session id to external_id if present
-update bookings
-set external_id = stripe_session_id
-where stripe_session_id is not null
-  and external_id is null;
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_name = 'bookings' and column_name = 'stripe_session_id'
+  ) then
+    update bookings
+    set external_id = stripe_session_id
+    where stripe_session_id is not null
+      and external_id is null;
+  end if;
+end $$;
 
 -- Note: keep stripe_session_id / stripe_payment_intent_id columns for backward
 -- compatibility with existing data. They are no longer written to by the app.
