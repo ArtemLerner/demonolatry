@@ -54,13 +54,13 @@ export default function Sessions() {
                     <p className="text-lead text-muted leading-relaxed mb-8 flex-grow">
                       {service.description}
                     </p>
-                    <div className="p-8 border-t border-hairline/50">
+                    <div className="p-10 border-t border-hairline/50 flex flex-col gap-4">
                       {isMiddle && (
                         <span className="text-[10px] font-semibold uppercase tracking-widest text-gold mb-3 block">
                           {SESSIONS.mostChosen}
                         </span>
                       )}
-                      <div className="flex items-baseline gap-2 mb-6">
+                      <div className="flex items-baseline gap-2">
                         <span className="text-4xl font-serif font-bold text-ink">
                           ${formatPrice(service.price)}
                         </span>
