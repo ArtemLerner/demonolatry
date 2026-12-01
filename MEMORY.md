@@ -1,0 +1,1 @@
+- [audit-stage-1-complete](memory/audit-stage-1-complete.md) — AUDIT.md Stage 1 complete; awaiting "продолжай" before Stage 2 remediation
