@@ -176,8 +176,12 @@ export async function POST(req: NextRequest) {
         subject: `Your booking is confirmed — ${booking.service_key}`,
         text: `Hi ${lead?.name || "there"},\n\nYour booking is confirmed and payment received.\n\nService: ${booking.service_key}\nScheduled: ${booking.scheduled_at}\nTimezone: ${booking.timezone}\nBooking ID: ${booking.id}\n\nWe'll be in touch shortly with session details.\n\nSave the date.`,
       });
-    } catch (e) {
-      console.error("[webhook] client email failed:", e);
+    } catch (e: any) {
+      console.error(
+        "[webhook] client email failed:",
+        e?.message || String(e),
+        e?.stack || ""
+      );
     }
   }
 
@@ -188,8 +192,12 @@ export async function POST(req: NextRequest) {
       subject: `Payment ${result.status} — ${booking.service_key}`,
       text: `Booking payment status changed to ${result.status}.\n\nClient: ${clientEmail}\nService: ${booking.service_key}\nBooking ID: ${booking.id}\nExternal ID: ${result.externalId}\nAmount: ${result.amountCents != null ? (result.amountCents / 100).toFixed(2) : "—"}`,
     });
-  } catch (e) {
-    console.error("[webhook] admin email failed:", e);
+  } catch (e: any) {
+    console.error(
+      "[webhook] admin email failed:",
+      e?.message || String(e),
+      e?.stack || ""
+    );
   }
 
   return NextResponse.json({ ok: true });

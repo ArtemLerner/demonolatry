@@ -201,37 +201,58 @@ export async function createBooking(formData: FormData) {
     },
   ]);
 
+  // Validate email env vars up front — fail fast with a clear message
+  // instead of silently swallowing Resend errors later.
+  let fromEmail: string;
+  let adminEmail: string;
+  try {
+    fromEmail = getFromEmail();
+    adminEmail = getAdminEmail();
+  } catch (e: any) {
+    return { error: `Email not configured: ${e?.message || String(e)}` };
+  }
+
   // Notify admin (best effort; don't fail booking on email error)
   let adminEmailError: string | null = null;
   try {
     await getResend().emails.send({
-      from: getFromEmail(),
-      to: getAdminEmail(),
+      from: fromEmail,
+      to: adminEmail,
       subject: `New booking awaiting payment — ${service.name}`,
       text: `A new booking has been created and awaits payment.\n\nClient: ${data.name} (${data.email})\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nTime: ${data.dateTime} (${data.timezone})\nPayment method: ${providerName}\nBooking ID: ${booking.id}\nExternal ID: ${paymentResult.externalId || "—"}\n\nReview in admin dashboard.`,
     });
   } catch (e: any) {
-    adminEmailError = e?.message || String(e);
-    console.error("[booking] admin notification email failed:", e);
+    adminEmailError = `${e?.message || String(e)}`;
+    console.error(
+      "[booking] admin notification email failed:",
+      adminEmailError,
+      e?.stack || ""
+    );
   }
 
   // Confirm booking to client
   let clientEmailError: string | null = null;
   try {
     await getResend().emails.send({
-      from: getFromEmail(),
+      from: fromEmail,
       to: data.email,
       subject: `Your booking is reserved — ${service.name} (Booking #${booking.id})`,
       text: `Hi ${data.name},\n\nYour booking has been received and is awaiting payment.\n\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nScheduled: ${data.dateTime} (${data.timezone})\nBooking ID: ${booking.id}\nPayment method: ${providerName === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}\n\n${providerName === "crypto" ? "You will be redirected to complete your crypto payment. Once confirmed, your session is locked in." : "We'll review your booking and send you payment instructions (Payoneer request link or bank transfer) shortly."}\n\nSave the date.\n\n— Maragel`,
     });
   } catch (e: any) {
-    clientEmailError = e?.message || String(e);
-    console.error("[booking] client confirmation email failed:", e);
+    clientEmailError = `${e?.message || String(e)}`;
+    console.error(
+      "[booking] client confirmation email failed:",
+      clientEmailError,
+      e?.stack || ""
+    );
   }
 
   // Redirect: crypto → provider invoice URL; manual → success page with instructions
-  const emailErrorParam = clientEmailError
-    ? `&email_error=${encodeURIComponent(clientEmailError)}`
+  const emailErrorParam = clientEmailError || adminEmailError
+    ? `&email_error=${encodeURIComponent(
+        clientEmailError || adminEmailError || ""
+      )}`
     : "";
 
   if (providerName === "crypto" && paymentResult.redirectUrl) {
