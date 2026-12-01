@@ -7,9 +7,8 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
+      pageCode: "PAGE-123",
       service: "consultation",
-      dateTime: "2026-12-01T10:00",
-      timezone: "America/New_York",
       message: "Hello",
       consent: true,
       turnstileToken: "tok_123",
@@ -17,15 +16,28 @@ describe("bookingFormSchema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("requires pageCode", () => {
+    const result = bookingFormSchema.safeParse({
+      name: "Artem",
+      email: "artem@example.com",
+      phone: "+1 (555) 000-0000",
+      service: "consultation",
+      message: "Hello",
+      consent: true,
+      turnstileToken: "tok_123",
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.some((i) => i.path.includes("pageCode"))).toBe(true);
+  });
+
   it("requires consent", () => {
     const result = bookingFormSchema.safeParse({
       name: "Artem",
       email: "artem@example.com",
-      phone: "",
+      phone: "+1 (555) 000-0000",
+      pageCode: "PAGE-123",
       service: "consultation",
-      dateTime: "2026-12-01T10:00",
-      timezone: "America/New_York",
-      message: "",
+      message: "Hello",
       consent: false,
       turnstileToken: "tok_123",
     });
@@ -37,10 +49,9 @@ describe("bookingFormSchema", () => {
     const result = bookingFormSchema.safeParse({
       name: "Artem",
       email: "not-an-email",
-      phone: "",
+      phone: "+1 (555) 000-0000",
+      pageCode: "PAGE-123",
       service: "consultation",
-      dateTime: "2026-12-01T10:00",
-      timezone: "America/New_York",
       message: "",
       consent: true,
       turnstileToken: "tok_123",
@@ -48,21 +59,19 @@ describe("bookingFormSchema", () => {
     expect(result.success).toBe(false);
   });
 
-  it("defaults phone and message to empty strings", () => {
+  it("requires phone", () => {
     const result = bookingFormSchema.safeParse({
       name: "Artem",
       email: "artem@example.com",
+      phone: "",
+      pageCode: "PAGE-123",
       service: "consultation",
-      dateTime: "2026-12-01T10:00",
-      timezone: "America/New_York",
+      message: "",
       consent: true,
       turnstileToken: "tok_123",
     });
-    expect(result.success).toBe(true);
-    if (result.success) {
-      expect(result.data.phone).toBe("");
-      expect(result.data.message).toBe("");
-    }
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.some((i) => i.path.includes("phone"))).toBe(true);
   });
 });
 

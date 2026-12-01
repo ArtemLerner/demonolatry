@@ -13,9 +13,15 @@ const NAME_SCHEMA = z
 
 const PHONE_SCHEMA = z
   .string()
+  .min(1, "WhatsApp number is required")
   .max(30, "Phone number is too long")
-  .trim()
-  .default("");
+  .trim();
+
+const PAGE_CODE_SCHEMA = z
+  .string()
+  .min(1, "Page code is required")
+  .max(20, "Page code is too long")
+  .trim();
 
 const MESSAGE_SCHEMA = z
   .string()
@@ -27,6 +33,7 @@ export const bookingFormSchema = z.object({
   name: NAME_SCHEMA,
   email: EMAIL_SCHEMA,
   phone: PHONE_SCHEMA,
+  pageCode: PAGE_CODE_SCHEMA,
   service: z.string().min(1, "Please select a service"),
   message: MESSAGE_SCHEMA,
   consent: z
