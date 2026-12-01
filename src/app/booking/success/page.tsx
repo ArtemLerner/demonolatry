@@ -8,12 +8,18 @@ export const dynamic = "force-dynamic";
 export default async function BookingSuccess({
   searchParams,
 }: {
-  searchParams: Promise<{ session_id?: string; booking_id?: string; provider?: string }>;
+  searchParams: Promise<{
+    session_id?: string;
+    booking_id?: string;
+    provider?: string;
+    email_error?: string;
+  }>;
 }) {
-  const { booking_id, provider } = await searchParams;
+  const { booking_id, provider, email_error } = await searchParams;
 
   const isManual = provider === "manual";
   const isCrypto = provider === "crypto";
+  const emailFailed = Boolean(email_error);
 
   return (
     <main className="min-h-screen flex flex-col relative bg-ink-bg text-ink">
@@ -89,6 +95,28 @@ export default async function BookingSuccess({
             </div>
           </div>
         </div>
+
+        {emailFailed && (
+          <div className="w-full mb-10 rounded border border-crimson/30 bg-crimson-surface/10 p-8">
+            <div className="flex items-start gap-4">
+              <div className="w-8 h-8 rounded bg-crimson flex items-center justify-center text-white flex-shrink-0">
+                <span className="text-[10px] font-bold">⚠</span>
+              </div>
+              <div>
+                <h3 className="text-ink font-serif font-semibold text-lg mb-1">
+                  Email не удалось отправить
+                </h3>
+                <p className="text-sm text-crimson leading-relaxed">
+                  {email_error}
+                </p>
+                <p className="text-sm text-cream-muted mt-2">
+                  Бронирование сохранено, но подтверждение на почту не ушло.
+                  Проверьте переменные FROM_EMAIL / ADMIN_EMAIL в панели Vercel.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {isManual && (
           <div className="w-full mb-10 rounded border border-crimson/20 bg-crimson-surface/10 p-8">
