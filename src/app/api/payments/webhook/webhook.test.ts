@@ -5,7 +5,6 @@ const origEnv = process.env;
 
 beforeEach(() => {
   process.env = { ...origEnv };
-  process.env.NODE_ENV = "test";
   process.env.SESSION_SECRET = "test-secret-key-for-testing-only";
   process.env.RESEND_API_KEY = "re_test_key";
   process.env.NOWPAYMENTS_API_KEY = "test-api-key";
@@ -46,8 +45,8 @@ const mockEmails = { send: vi.fn().mockResolvedValue({ data: {}, error: null }) 
 
 vi.mock("@/lib/resend", () => ({
   getResend: vi.fn(() => ({ emails: mockEmails })),
-  FROM_EMAIL: "hello@example.com",
-  ADMIN_EMAIL: "admin@example.com",
+  getFromEmail: vi.fn(() => "hello@example.com"),
+  getAdminEmail: vi.fn(() => "admin@example.com"),
 }));
 
 // ── Mock payment providers ──────────────────────────────────────────────────
@@ -255,7 +254,7 @@ describe("POST /api/payments/webhook", () => {
 
     // Booking should be updated to paid
     expect(mockSupabase.update).toHaveBeenCalled();
-    const updateCall = mockSupabase.update.mock.calls[0][0];
+    const updateCall = (mockSupabase.update as any).mock.calls[0][0];
     expect(updateCall.status).toBe("paid");
     expect(updateCall.paid_at).toBeDefined();
 
@@ -300,7 +299,7 @@ describe("POST /api/payments/webhook", () => {
     const res = await webhookPOST(req as any);
 
     expect(res.status).toBe(200);
-    const updateCall = mockSupabase.update.mock.calls[0][0];
+    const updateCall = (mockSupabase.update as any).mock.calls[0][0];
     expect(updateCall.status).toBe("cancelled");
   });
 
@@ -318,7 +317,7 @@ describe("POST /api/payments/webhook", () => {
     const res = await webhookPOST(req as any);
 
     expect(res.status).toBe(200);
-    const updateCall = mockSupabase.update.mock.calls[0][0];
+    const updateCall = (mockSupabase.update as any).mock.calls[0][0];
     expect(updateCall.status).toBe("refunded");
   });
 });

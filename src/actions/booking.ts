@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServiceRole } from "@/lib/supabase/server";
-import { getResend, FROM_EMAIL, ADMIN_EMAIL } from "@/lib/resend";
+import { getResend, getFromEmail, getAdminEmail } from "@/lib/resend";
 import { bookingFormSchema, sanitizeText } from "@/lib/validation";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { rateLimit } from "@/lib/rate-limit";
@@ -204,8 +204,8 @@ export async function createBooking(formData: FormData) {
   // Notify admin (best effort; don't fail booking on email error)
   try {
     await getResend().emails.send({
-      from: FROM_EMAIL,
-      to: ADMIN_EMAIL,
+      from: getFromEmail(),
+      to: getAdminEmail(),
       subject: `New booking awaiting payment — ${service.name}`,
       text: `A new booking has been created and awaits payment.\n\nClient: ${data.name} (${data.email})\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nTime: ${data.dateTime} (${data.timezone})\nPayment method: ${providerName}\nBooking ID: ${booking.id}\nExternal ID: ${paymentResult.externalId || "—"}\n\nReview in admin dashboard.`,
     });
@@ -216,7 +216,7 @@ export async function createBooking(formData: FormData) {
   // Confirm booking to client
   try {
     await getResend().emails.send({
-      from: FROM_EMAIL,
+      from: getFromEmail(),
       to: data.email,
       subject: `Your booking is reserved — ${service.name} (Booking #${booking.id})`,
       text: `Hi ${data.name},\n\nYour booking has been received and is awaiting payment.\n\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nScheduled: ${data.dateTime} (${data.timezone})\nBooking ID: ${booking.id}\nPayment method: ${providerName === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}\n\n${providerName === "crypto" ? "You will be redirected to complete your crypto payment. Once confirmed, your session is locked in." : "We'll review your booking and send you payment instructions (Payoneer request link or bank transfer) shortly."}\n\nSave the date.\n\n— Maragel`,

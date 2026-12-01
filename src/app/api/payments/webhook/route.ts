@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { createSupabaseServiceRole } from "@/lib/supabase/server";
-import { getResend, FROM_EMAIL, ADMIN_EMAIL } from "@/lib/resend";
+import { getResend, getFromEmail, getAdminEmail } from "@/lib/resend";
 import { getProvider } from "@/lib/payment";
 import { rateLimit } from "@/lib/rate-limit";
 import { headers } from "next/headers";
@@ -171,7 +171,7 @@ export async function POST(req: NextRequest) {
   if (result.status === "paid" && clientEmail) {
     try {
       await getResend().emails.send({
-        from: FROM_EMAIL,
+        from: getFromEmail(),
         to: clientEmail,
         subject: `Your booking is confirmed — ${booking.service_key}`,
         text: `Hi ${lead?.name || "there"},\n\nYour booking is confirmed and payment received.\n\nService: ${booking.service_key}\nScheduled: ${booking.scheduled_at}\nTimezone: ${booking.timezone}\nBooking ID: ${booking.id}\n\nWe'll be in touch shortly with session details.\n\nSave the date.`,
@@ -183,8 +183,8 @@ export async function POST(req: NextRequest) {
 
   try {
     await getResend().emails.send({
-      from: FROM_EMAIL,
-      to: ADMIN_EMAIL,
+      from: getFromEmail(),
+      to: getAdminEmail(),
       subject: `Payment ${result.status} — ${booking.service_key}`,
       text: `Booking payment status changed to ${result.status}.\n\nClient: ${clientEmail}\nService: ${booking.service_key}\nBooking ID: ${booking.id}\nExternal ID: ${result.externalId}\nAmount: ${result.amountCents != null ? (result.amountCents / 100).toFixed(2) : "—"}`,
     });
