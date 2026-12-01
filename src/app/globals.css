@@ -440,7 +440,9 @@
 #services .container > div:first-child, #how-it-works .container > div:first-child,
 #testimonials .container > div:first-child, #faq .container > div:first-child { text-align: center; }
 #faq .container > div:first-child, #testimonials .container > div:first-child, #how-it-works .container > div:first-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-
+.gap-2{
+  padding-bottom: 20px;
+}
 /* ── ШАПКА ── */
 .site-header {
   background: color-mix(in oklab, var(--dark) 55%, transparent);
