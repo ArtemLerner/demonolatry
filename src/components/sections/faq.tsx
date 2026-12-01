@@ -32,7 +32,6 @@ export default function FAQ() {
                   className="font-serif font-semibold text-ink flex items-center justify-between py-4"
                 >
                   <span>{faq.q}</span>
-                  <span className="text-crimson">+</span>
                 </AccordionTrigger>
                 <AccordionContent
                   value={`faq-${i}`}

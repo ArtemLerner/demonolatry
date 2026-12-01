@@ -54,13 +54,13 @@ export default function Sessions() {
                     <p className="text-lead text-muted leading-relaxed mb-8 flex-grow">
                       {service.description}
                     </p>
-                    <div className="p-8 border-t border-hairline/50">
+                    <div className="p-10 border-t border-hairline/50">
                       {isMiddle && (
                         <span className="text-[10px] font-semibold uppercase tracking-widest text-gold mb-3 block">
                           {SESSIONS.mostChosen}
                         </span>
                       )}
-                      <div className="flex items-baseline gap-2 mb-6">
+                      <div className="flex items-baseline gap-2 mb-8">
                         <span className="text-4xl font-serif font-bold text-ink">
                           ${formatPrice(service.price)}
                         </span>
@@ -75,7 +75,7 @@ export default function Sessions() {
                       >
                         <Button
                           variant="primary"
-                          className="w-full py-3 text-sm font-medium"
+                          className="w-full py-3 text-sm font-medium mt-2"
                         >
                           Book this service
                         </Button>

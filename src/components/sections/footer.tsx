@@ -68,23 +68,6 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div>
-            <h4 className="footer-heading">Follow</h4>
-            <div className="footer-social flex gap-3">
-              {SOCIAL_LINKS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-link"
-                  aria-label={s.label}
-                >
-                  {s.label}
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
 
         <hr className="footer-divider" />
