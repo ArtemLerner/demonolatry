@@ -4,8 +4,6 @@ import Link from "next/link";
 import { SectionLabel } from "@/components/layout/signature";
 import { HairlineFrame } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
-import { Sigil } from "@/components/layout/signature";
-import { CandleFlame } from "@/components/layout/signature";
 import { Button } from "@/components/ui/button";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
 import { cn } from "@/lib/utils";
@@ -34,9 +32,9 @@ export default function Begin() {
                   Reserve your working
                 </h3>
                 <p className="text-lead text-muted leading-relaxed">
-                  Pick a service, choose your date and time, and complete
-                  payment through your chosen method. Your card details never
-                  touch this site.
+                  Pick a service and submit your request. Maragel will contact
+                  you within 24 hours via WhatsApp or email to discuss your
+                  service.
                 </p>
                 <div className="flex items-center gap-3 text-xs text-muted uppercase tracking-widest">
                   <span className="w-1.5 h-1.5 rounded-full bg-crimson" />
@@ -45,18 +43,6 @@ export default function Begin() {
               </div>
 
               <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-3 p-3 rounded border-hairline bg-surface-2">
-                  <Sigil size="md" className="opacity-20" />
-                  <span className="font-serif font-semibold text-ink">
-                    {BEGIN.crypto}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded border-hairline bg-surface-2">
-                  <CandleFlame className="w-4 h-4" />
-                  <span className="font-serif font-semibold text-ink">
-                    {BEGIN.bank}
-                  </span>
-                </div>
                 <Link
                   href="/booking"
                   className="font-serif font-semibold text-gold no-underline hover:underline hover:decoration-gold transition-all"

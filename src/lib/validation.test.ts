@@ -7,7 +7,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: true,
@@ -16,18 +15,32 @@ describe("bookingFormSchema", () => {
     expect(result.success).toBe(true);
   });
 
-  it("requires pageCode", () => {
+  it("requires phone starting with +", () => {
     const result = bookingFormSchema.safeParse({
       name: "Artem",
       email: "artem@example.com",
-      phone: "+1 (555) 000-0000",
+      phone: "15550000000",
       service: "consultation",
       message: "Hello",
       consent: true,
       turnstileToken: "tok_123",
     });
     expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("pageCode"))).toBe(true);
+    expect(result.error?.issues.some((i) => i.path.includes("phone"))).toBe(true);
+  });
+
+  it("requires phone with sufficient length", () => {
+    const result = bookingFormSchema.safeParse({
+      name: "Artem",
+      email: "artem@example.com",
+      phone: "+1",
+      service: "consultation",
+      message: "Hello",
+      consent: true,
+      turnstileToken: "tok_123",
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.some((i) => i.path.includes("phone"))).toBe(true);
   });
 
   it("requires consent", () => {
@@ -35,7 +48,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: false,
@@ -50,7 +62,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "not-an-email",
       phone: "+1 (555) 000-0000",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "",
       consent: true,
@@ -64,7 +75,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "",
       consent: true,
