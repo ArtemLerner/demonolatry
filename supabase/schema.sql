@@ -167,3 +167,21 @@ insert into blocked_dates (date, reason) values
   ('2026-12-25', 'Closed'),
   ('2027-01-01', 'Closed')
 on conflict (date) do nothing;
+
+-- Page visits tracking
+create table page_visits (
+  id uuid primary key default uuid_generate_v4(),
+  path text not null,
+  referrer text,
+  user_agent text,
+  ip_hash text,
+  created_at timestamptz not null default now()
+);
+
+create index idx_page_visits_path on page_visits(path);
+create index idx_page_visits_created_at on page_visits(created_at desc);
+
+-- Row Level Security
+alter table page_visits enable row level security;
+create policy "Page visits are not publicly readable" on page_visits
+  for select using (false);
