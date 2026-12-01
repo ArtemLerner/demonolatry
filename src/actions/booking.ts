@@ -9,12 +9,6 @@ import { rateLimit } from "@/lib/rate-limit";
 import { serviceByKey } from "@/config/services";
 import { headers } from "next/headers";
 import { createHash } from "crypto";
-import {
-  getProvider,
-  isProviderAvailable,
-  type PaymentProviderName,
-} from "@/lib/payment";
-import type { ServiceKey } from "@/types";
 
 async function getClientIP(): Promise<string | undefined> {
   const h = await headers();
@@ -37,12 +31,9 @@ export async function createBooking(formData: FormData) {
     email: formData.get("email"),
     phone: formData.get("phone"),
     service: formData.get("service"),
-    dateTime: formData.get("dateTime"),
-    timezone: formData.get("timezone"),
     message: formData.get("message"),
     consent: formData.get("consent"),
     turnstileToken: formData.get("turnstileToken"),
-    paymentProvider: formData.get("paymentProvider"),
     // Honeypot field — must be empty.
     website: formData.get("website"),
   };
@@ -69,12 +60,9 @@ export async function createBooking(formData: FormData) {
     email: raw.email,
     phone: raw.phone,
     service: raw.service,
-    dateTime: raw.dateTime,
-    timezone: raw.timezone,
     message: sanitizeText(String(raw.message || "")),
     consent: String(raw.consent) === "true",
     turnstileToken: raw.turnstileToken,
-    paymentProvider: raw.paymentProvider,
   });
 
   if (!parsed.success) {
@@ -83,14 +71,6 @@ export async function createBooking(formData: FormData) {
   }
 
   const data = parsed.data;
-
-  // Validate scheduled date/time is in the future (at least 1 hour ahead).
-  const scheduledAt = new Date(data.dateTime);
-  const now = new Date();
-  const minFuture = new Date(now.getTime() + 60 * 60 * 1000);
-  if (isNaN(scheduledAt.getTime()) || scheduledAt <= minFuture) {
-    return { error: "Please select a date and time at least 1 hour in the future." };
-  }
 
   // Verify Turnstile
   const turnstile = await verifyTurnstile(data.turnstileToken, ip);
@@ -101,12 +81,6 @@ export async function createBooking(formData: FormData) {
   const service = serviceByKey(data.service);
   if (!service || !service.active) {
     return { error: "Selected service is not available." };
-  }
-
-  // Validate payment provider
-  const providerName = (data.paymentProvider || "manual") as PaymentProviderName;
-  if (!isProviderAvailable(providerName)) {
-    return { error: "Selected payment method is not available." };
   }
 
   const supabase = createSupabaseServiceRole();
@@ -134,7 +108,6 @@ export async function createBooking(formData: FormData) {
   }
 
   // Insert booking as pending
-  const scheduledAtISO = scheduledAt.toISOString();
   const { data: booking, error: bookingError } = await supabase
     .from("bookings")
     .insert([
@@ -143,8 +116,6 @@ export async function createBooking(formData: FormData) {
         service_key: data.service,
         price_cents: service.price,
         status: "pending",
-        scheduled_at: scheduledAtISO,
-        timezone: data.timezone,
         message: data.message || null,
       },
     ])
@@ -156,53 +127,7 @@ export async function createBooking(formData: FormData) {
     return { error: "Could not save your booking. Try again." };
   }
 
-  const provider = getProvider(providerName);
-
-  // Create payment via provider
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const paymentResult = await provider.createPayment({
-    bookingId: booking.id,
-    amountCents: service.price,
-    currency: "usd",
-    description: service.name,
-    clientEmail: data.email,
-    clientName: data.name,
-    successUrl: `${siteUrl}/booking/success?booking_id=${booking.id}`,
-    cancelUrl: `${siteUrl}/booking/cancelled?booking_id=${booking.id}`,
-  });
-
-  // Update booking with provider info
-  const updatePayload: Record<string, unknown> = {
-    updated_at: new Date().toISOString(),
-  };
-
-  if (providerName === "crypto") {
-    // Crypto: awaiting payment until webhook confirms
-    updatePayload.status = "awaiting_payment";
-    if (paymentResult.externalId) {
-      updatePayload.external_id = paymentResult.externalId;
-    }
-  } else {
-    // Manual: awaiting manual approval
-    updatePayload.status = "awaiting_payment";
-  }
-
-  await supabase.from("bookings").update(updatePayload).eq("id", booking.id);
-
-  // Create payment record
-  await supabase.from("payments").insert([
-    {
-      booking_id: booking.id,
-      provider: providerName,
-      amount_cents: service.price,
-      currency: "usd",
-      status: providerName === "crypto" ? "awaiting_payment" : "awaiting_payment",
-      external_id: paymentResult.externalId || null,
-    },
-  ]);
-
-  // Validate email env vars up front — fail fast with a clear message
-  // instead of silently swallowing Resend errors later.
+  // Validate email env vars
   let fromEmail: string;
   let adminEmail: string;
   try {
@@ -212,52 +137,37 @@ export async function createBooking(formData: FormData) {
     return { error: `Email not configured: ${e?.message || String(e)}` };
   }
 
-  // Notify admin (best effort; don't fail booking on email error)
-  let adminEmailError: string | null = null;
+  // Notify admin — you will contact the client manually
   try {
     await getResend().emails.send({
       from: fromEmail,
       to: adminEmail,
-      subject: `New booking awaiting payment — ${service.name}`,
-      text: `A new booking has been created and awaits payment.\n\nClient: ${data.name} (${data.email})\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nTime: ${data.dateTime} (${data.timezone})\nPayment method: ${providerName}\nBooking ID: ${booking.id}\nExternal ID: ${paymentResult.externalId || "—"}\n\nReview in admin dashboard.`,
+      subject: `New booking request — ${service.name}`,
+      text: `A new booking request has been received.\n\nClient: ${data.name} (${data.email})\nWhatsApp: ${data.phone}\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nMessage: ${data.message || "—"}\nBooking ID: ${booking.id}\n\nPlease contact the client within 24 hours via WhatsApp or email to discuss payment and service details.\n\nReview in admin dashboard.`,
     });
   } catch (e: any) {
-    adminEmailError = `${e?.message || String(e)}`;
     console.error(
       "[booking] admin notification email failed:",
-      adminEmailError,
+      e?.message || String(e),
       e?.stack || ""
     );
   }
 
   // Confirm booking to client
-  let clientEmailError: string | null = null;
   try {
     await getResend().emails.send({
       from: fromEmail,
       to: data.email,
-      subject: `Your booking is reserved — ${service.name} (Booking #${booking.id})`,
-      text: `Hi ${data.name},\n\nYour booking has been received and is awaiting payment.\n\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nScheduled: ${data.dateTime} (${data.timezone})\nBooking ID: ${booking.id}\nPayment method: ${providerName === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}\n\n${providerName === "crypto" ? "You will be redirected to complete your crypto payment. Once confirmed, your session is locked in." : "We'll review your booking and send you payment instructions (Payoneer request link or bank transfer) shortly."}\n\nSave the date.\n\n— Maragel`,
+      subject: `Your booking request is received — ${service.name} (Booking #${booking.id})`,
+      text: `Hi ${data.name},\n\nThank you for your booking request. We have received your request and Maragel will contact you within 24 hours via WhatsApp or email to discuss your service and payment details.\n\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nBooking ID: ${booking.id}\n\nSave the date.\n\n— Maragel`,
     });
   } catch (e: any) {
-    clientEmailError = `${e?.message || String(e)}`;
     console.error(
       "[booking] client confirmation email failed:",
-      clientEmailError,
+      e?.message || String(e),
       e?.stack || ""
     );
   }
 
-  // Redirect: crypto → provider invoice URL; manual → success page with instructions
-  const emailErrorParam = clientEmailError || adminEmailError
-    ? `&email_error=${encodeURIComponent(
-        clientEmailError || adminEmailError || ""
-      )}`
-    : "";
-
-  if (providerName === "crypto" && paymentResult.redirectUrl) {
-    redirect(paymentResult.redirectUrl);
-  }
-
-  redirect(`/booking/success?booking_id=${booking.id}&provider=${providerName}${emailErrorParam}`);
+  redirect(`/booking/success?booking_id=${booking.id}`);
 }

@@ -28,19 +28,11 @@ export const bookingFormSchema = z.object({
   email: EMAIL_SCHEMA,
   phone: PHONE_SCHEMA,
   service: z.string().min(1, "Please select a service"),
-  dateTime: z.string().min(1, "Please select a date and time"),
-  timezone: z.string().min(1, "Timezone is required"),
   message: MESSAGE_SCHEMA,
   consent: z
     .boolean()
     .refine((v) => v === true, { message: "You must consent to the terms" }),
   turnstileToken: z.string().default(""),
-  paymentProvider: z
-    .string()
-    .refine((v) => v === "crypto" || v === "manual", {
-      message: "Please select a payment method",
-    })
-    .default("manual"),
 });
 
 export const newsletterSchema = z.object({

@@ -8,18 +8,9 @@ export const dynamic = "force-dynamic";
 export default async function BookingSuccess({
   searchParams,
 }: {
-  searchParams: Promise<{
-    session_id?: string;
-    booking_id?: string;
-    provider?: string;
-    email_error?: string;
-  }>;
+  searchParams: Promise<{ booking_id?: string }>;
 }) {
-  const { booking_id, provider, email_error } = await searchParams;
-
-  const isManual = provider === "manual";
-  const isCrypto = provider === "crypto";
-  const emailFailed = Boolean(email_error);
+  const { booking_id } = await searchParams;
 
   return (
     <main className="min-h-screen flex flex-col relative bg-ink-bg text-ink">
@@ -39,7 +30,8 @@ export default async function BookingSuccess({
           Booking received
         </h1>
         <p className="text-cream-muted text-center text-lg max-w-md mx-auto mb-10 leading-relaxed">
-          Your session is reserved and awaits payment confirmation.
+          Thank you for your booking. Maragel will contact you within 24 hours
+          via WhatsApp or email to discuss your service and payment details.
         </p>
 
         {/* Booking card */}
@@ -50,7 +42,7 @@ export default async function BookingSuccess({
             </div>
             <div>
               <h2 className="text-ink font-serif font-semibold text-lg leading-none">
-                Confirmed &amp; Awaiting Payment
+                Booking received
               </h2>
               <p className="text-[11px] text-cream-muted tracking-widest uppercase">
                 Booking reference
@@ -69,95 +61,33 @@ export default async function BookingSuccess({
             </div>
             <div className="flex justify-between items-center p-3 rounded bg-dark/20 border border-hairline/10">
               <span className="text-xs text-cream-muted uppercase tracking-wider">
-                Payment method
-              </span>
-              <span
-                className={`text-xs font-medium flex items-center gap-2 ${
-                  isCrypto
-                    ? "text-gold"
-                    : "text-cream-muted"
-                }`}
-              >
-                {isCrypto ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}
-                {isCrypto && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-                )}
-              </span>
-            </div>
-            <div className="flex justify-between items-center p-3 rounded bg-dark/20 border border-hairline/10">
-              <span className="text-xs text-cream-muted uppercase tracking-wider">
                 Status
               </span>
               <span className="text-xs font-medium text-gold flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold/20" />
-                Awaiting payment
+                Awaiting contact
               </span>
             </div>
           </div>
         </div>
 
-        {emailFailed && (
-          <div className="w-full mb-10 rounded border border-crimson/30 bg-crimson-surface/10 p-8">
-            <div className="flex items-start gap-4">
-              <div className="w-8 h-8 rounded bg-crimson flex items-center justify-center text-white flex-shrink-0">
-                <span className="text-[10px] font-bold">⚠</span>
-              </div>
-              <div>
-                <h3 className="text-ink font-serif font-semibold text-lg mb-1">
-                  Email не удалось отправить
-                </h3>
-                <p className="text-sm text-crimson leading-relaxed">
-                  {email_error}
-                </p>
-                <p className="text-sm text-cream-muted mt-2">
-                  Бронирование сохранено, но подтверждение на почту не ушло.
-                  Проверьте переменные FROM_EMAIL / ADMIN_EMAIL в панели Vercel.
-                </p>
-              </div>
+        <div className="w-full mb-10 rounded border border-gold/20 bg-gold/5 p-8">
+          <div className="flex items-start gap-4">
+            <div className="w-8 h-8 rounded bg-gold flex items-center justify-center text-ink flex-shrink-0">
+              <span className="text-[10px] font-bold">📱</span>
+            </div>
+            <div>
+              <h3 className="text-ink font-serif font-semibold text-lg mb-1">
+                What happens next
+              </h3>
+              <p className="text-sm text-cream-muted leading-relaxed">
+                Maragel will reach out to you personally within 24 hours via
+                WhatsApp or email to confirm your service, discuss payment
+                options, and answer any questions you may have.
+              </p>
             </div>
           </div>
-        )}
-
-        {isManual && (
-          <div className="w-full mb-10 rounded border border-crimson/20 bg-crimson-surface/10 p-8">
-            <div className="flex items-start gap-4 mb-5">
-              <div className="w-8 h-8 rounded bg-crimson flex items-center justify-center text-white flex-shrink-0">
-                <span className="text-[10px] font-bold">💳</span>
-              </div>
-              <div>
-                <h3 className="text-ink font-serif font-semibold text-lg mb-1">
-                  Payment instructions
-                </h3>
-                <p className="text-sm text-cream-muted leading-relaxed">
-                  We’ve received your booking and will review it shortly. You’ll
-                  receive an email with payment details (Payoneer request link or
-                  bank transfer). Once payment is confirmed, your session is
-                  locked in.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {isCrypto && (
-          <div className="w-full mb-10 rounded border border-gold/20 bg-gold/5 p-8">
-            <div className="flex items-start gap-4 mb-5">
-              <div className="w-8 h-8 rounded bg-gold flex items-center justify-center text-ink flex-shrink-0">
-                <span className="text-[10px] font-bold">⟠</span>
-              </div>
-              <div>
-                <h3 className="text-ink font-serif font-semibold text-lg mb-1">
-                  Complete crypto payment
-                </h3>
-                <p className="text-sm text-cream-muted leading-relaxed">
-                  You’re being redirected to the NOWPayments invoice to complete
-                  your payment in crypto. Once confirmed, your session is locked
-                  in and you’ll receive a confirmation email.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
+        </div>
 
         <div className="w-full flex flex-col gap-3">
           <Link href="/">

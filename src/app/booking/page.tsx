@@ -1,5 +1,4 @@
 import { BookingForm } from "@/components/booking/booking-form";
-import { listProviders } from "@/lib/payment";
 import { SectionLabel } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import Footer from "@/components/sections/footer";
@@ -12,7 +11,6 @@ export default async function BookingPage({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
-  const availableProviders = listProviders().map((p) => p.name);
 
   return (
     <main className="min-h-screen flex flex-col relative">
@@ -24,17 +22,15 @@ export default async function BookingPage({
           </h1>
           <DiamondDivider className="w-8 h-8 mx-auto mb-4" />
           <p className="section-desc mx-auto max-w-2xl">
-            Pick a service, choose your date and time, and complete payment
-            through your chosen method.
+            Pick a service and submit your request. Maragel will contact you
+            within 24 hours via WhatsApp or email to discuss payment and service
+            details.
           </p>
         </div>
 
         {/* Centered booking form */}
         <div className="mt-16 md:mt-20 mx-auto max-w-2xl">
-          <BookingForm
-            defaultService={service}
-            availableProviders={availableProviders}
-          />
+          <BookingForm defaultService={service} />
         </div>
       </div>
 

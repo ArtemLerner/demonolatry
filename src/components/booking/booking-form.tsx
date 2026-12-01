@@ -15,17 +15,10 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
-function autoTimezone(): string {
-  if (typeof Intl === "undefined") return "UTC";
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
-}
-
 export function BookingForm({
   defaultService,
-  availableProviders = ["manual"],
 }: {
   defaultService?: string;
-  availableProviders?: ("crypto" | "manual")[];
 }) {
   const methods = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema) as any,
@@ -34,32 +27,15 @@ export function BookingForm({
       email: "",
       phone: "",
       service: defaultService || "consultation",
-      dateTime: "",
-      timezone: "",
       message: "",
       consent: false,
       turnstileToken: "",
-      paymentProvider: availableProviders[0] || "manual",
     },
   });
 
   const [status, setStatus] = React.useState<"idle" | "submitting" | "ok" | "error">("idle");
   const [serverMessage, setServerMessage] = React.useState("");
   const [turnstileToken, setTurnstileToken] = React.useState("");
-  const [selectedProvider, setSelectedProvider] = React.useState(
-    availableProviders[0] || "manual"
-  );
-
-  // Set timezone on client only to avoid hydration mismatch (server timezone !== browser timezone)
-  React.useEffect(() => {
-    methods.setValue("timezone", autoTimezone());
-  }, [methods]);
-
-  const minDateTime = React.useMemo(() => {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-    return now.toISOString().slice(0, 16);
-  }, []);
 
   const service = serviceByKey(methods.getValues("service"));
 
@@ -72,13 +48,10 @@ export function BookingForm({
     formData.append("email", values.email);
     formData.append("phone", values.phone);
     formData.append("service", values.service);
-    formData.append("dateTime", values.dateTime);
-    formData.append("timezone", values.timezone);
     formData.append("message", values.message);
     formData.append("consent", values.consent ? "true" : "false");
     formData.append("turnstileToken", turnstileToken);
     formData.append("website", ""); // honeypot
-    formData.append("paymentProvider", values.paymentProvider);
 
     try {
       const result = await createBooking(formData);
@@ -105,66 +78,39 @@ export function BookingForm({
             <div className="section-eyebrow block mb-2 text-sm">Book a session</div>
             <div className="w-12 h-[1px] bg-crimson mx-auto mb-6" />
             <p className="section-desc mx-auto max-w-xl">
-              Your card details never touch this site.
+              Maragel will contact you within 24 hours via WhatsApp or email to
+              confirm your service and payment details.
             </p>
           </div>
 
-          {/* Service + Date side by side */}
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
-              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                  Select service
-                </span>
-              </div>
-              <label className="field-label">Service</label>
-              <Controller
-                name="service"
-                control={methods.control}
-                render={({ field }) => (
-                  <select
-                    {...field}
-                    className="field w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
-                  >
-                    {SERVICES.filter((s) => s.active).map((s) => (
-                      <option key={s.key} value={s.key}>
-                        {s.name} — ${(s.price / 100).toFixed(2)} ({s.durationMin} min)
-                      </option>
-                    ))}
-                  </select>
-                )}
-              />
-              <p className="mt-3 text-[12px] text-muted">
-                {service ? service.description : ""}
-              </p>
+          {/* Service */}
+          <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
+            <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
+              <span className="w-1 h-1 rounded-full bg-crimson" />
+              <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
+                Select service
+              </span>
             </div>
-
-            <div className="p-8 rounded border border-hairline bg-surface border-t-2 border-t-crimson/30">
-              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <span className="w-1 h-1 rounded-full bg-crimson" />
-                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                  Date &amp; time
-                </span>
-              </div>
-              <label className="field-label">Preferred date &amp; time</label>
-              <Controller
-                name="dateTime"
-                control={methods.control}
-                render={({ field }) => (
-                  <Input
-                    type="datetime-local"
-                    min={minDateTime}
-                    {...field}
-                    suppressHydrationWarning
-                    className="w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
-                  />
-                )}
-              />
-              <p className="mt-3 text-[12px] text-muted" suppressHydrationWarning>
-                Your timezone: {methods.getValues("timezone") || "—"}
-              </p>
-            </div>
+            <label className="field-label">Service</label>
+            <Controller
+              name="service"
+              control={methods.control}
+              render={({ field }) => (
+                <select
+                  {...field}
+                  className="field w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                >
+                  {SERVICES.filter((s) => s.active).map((s) => (
+                    <option key={s.key} value={s.key}>
+                      {s.name} — ${(s.price / 100).toFixed(2)} ({s.durationMin} min)
+                    </option>
+                  ))}
+                </select>
+              )}
+            />
+            <p className="mt-3 text-[12px] text-muted">
+              {service ? service.description : ""}
+            </p>
           </div>
 
           {/* Your details full width */}
@@ -208,9 +154,10 @@ export function BookingForm({
                 control={methods.control}
                 render={({ field }) => (
                   <Input
-                    label="Phone (optional)"
+                    label="WhatsApp number"
                     placeholder="+1 (555) 000-0000"
                     {...field}
+                    required
                     className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
                   />
                 )}
@@ -242,7 +189,7 @@ export function BookingForm({
             />
           </div>
 
-          {/* Consent + payment */}
+          {/* Consent */}
           <div className="p-8 rounded border border-hairline bg-surface border-crimson/10 bg-crimson-surface/30">
             <div className="flex items-start gap-3 mb-6">
               <Controller
@@ -274,48 +221,6 @@ export function BookingForm({
                   className="w-full"
                 />
               </div>
-              <div className="flex items-center gap-2 mb-6 opacity-60 group-hover:opacity-100 transition-opacity">
-                <span className="text-[10px] font-mono text-muted uppercase tracking-widest">
-                  Payment method
-                </span>
-              </div>
-              <label className="field-label">How would you like to pay?</label>
-              <div className="grid gap-3">
-                {availableProviders.map((p) => (
-                  <label
-                    key={p}
-                    className={`flex items-center gap-3 rounded border p-4 transition-all ${
-                      selectedProvider === p
-                        ? "border-crimson bg-crimson-surface/30 shadow-glow"
-                        : "border-hairline hover:border-crimson/50 hover:bg-surface-hover"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="paymentProvider"
-                      value={p}
-                      checked={selectedProvider === p}
-                      onChange={() => setSelectedProvider(p)}
-                      className="w-4 h-4 text-crimson border-hairline focus:ring-crimson"
-                    />
-                    <div>
-                      <div className="text-sm font-semibold text-ink">
-                        {p === "crypto" ? "Crypto (USDT / BTC)" : "Bank / Payoneer"}
-                      </div>
-                      <div className="text-xs text-muted">
-                        {p === "crypto"
-                          ? "Instant payment via NOWPayments. No card data stored."
-                          : "Pay by bank transfer or Payoneer request link. We’ll confirm manually."}
-                      </div>
-                    </div>
-                  </label>
-                ))}
-                <input
-                  name="paymentProvider"
-                  type="hidden"
-                  value={selectedProvider}
-                />
-              </div>
             </div>
           </div>
 
@@ -327,15 +232,11 @@ export function BookingForm({
               disabled={status === "submitting"}
               className="w-full py-4 text-lg font-medium min-h-[52px]"
             >
-              {status === "submitting"
-                ? "Creating payment…"
-                : selectedProvider === "crypto"
-                ? "Proceed to crypto payment"
-                : "Book and await payment instructions"}
+              {status === "submitting" ? "Sending request…" : "Request booking"}
             </Button>
             {status === "ok" && (
               <p className="text-sm text-gold text-center">
-                Redirecting to payment…
+                Request sent. Maragel will contact you shortly.
               </p>
             )}
             {status === "error" && serverMessage && (
@@ -356,9 +257,6 @@ export function BookingForm({
               Turnstile protected
             </span>
           </div>
-          <p className="text-[11px] text-muted/40 text-center mt-2">
-            Crypto payments are processed by NOWPayments.
-          </p>
         </div>
       </section>
     </form>
