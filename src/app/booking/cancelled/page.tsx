@@ -5,8 +5,8 @@ import { Sigil } from "@/components/layout/signature";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Оплата отменена — Maragel",
-  description: "Сессия не подтверждена. Вы можете попробовать забронироваться снова.",
+  title: "Payment Cancelled — Maragel",
+  description: "Your session was not confirmed. You can try booking again whenever you're ready.",
   robots: { index: false, follow: false },
 };
 

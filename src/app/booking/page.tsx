@@ -7,20 +7,19 @@ import Footer from "@/components/sections/footer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Запись на сеанс — Maragel",
+  title: "Book a Session — Maragel",
   description:
-    "Запишитесь на консультацию или ритуальную сессию у Maragel. Бесплатная консультация, диагностика от $30, ритуалы от $150. Ответ в течение 24 часов.",
+    "Book a spiritual consultation or ritual session with Maragel. Free consultation, diagnostics from $30, rituals from $150. We respond within 24 hours.",
   openGraph: {
-    title: "Запись на сеанс — Maragel",
+    title: "Book a Session — Maragel",
     description:
-      "Запишитесь на консультацию или ритуальную сессию у Maragel. Бесплатная консультация, диагностика от $30, ритуалы от $150.",
+      "Book a spiritual consultation or ritual session with Maragel. Free consultation, diagnostics from $30, rituals from $150.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Запись на сеанс — Maragel",
-    description:
-      "Запишитесь на консультацию или ритуальную сессию у Maragel.",
+    title: "Book a Session — Maragel",
+    description: "Book a spiritual consultation or ritual session with Maragel.",
   },
 };
 
