@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { SectionLabel } from "@/components/layout/signature";
-import { DropCap } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import { CandleFlame } from "@/components/layout/signature";
 import { FadeInOnScroll } from "@/components/layout/fade-in";

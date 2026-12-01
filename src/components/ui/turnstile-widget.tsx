@@ -42,28 +42,13 @@ export function TurnstileWidget({
   const widgetIdRef = React.useRef<number | null>(null);
   const onVerifyRef = React.useRef(onVerify);
   const onErrorRef = React.useRef(onError);
-  onVerifyRef.current = onVerify;
-  onErrorRef.current = onError;
 
   React.useEffect(() => {
-    if (window.turnstile) {
-      initWidget();
-      return;
-    }
+    onVerifyRef.current = onVerify;
+    onErrorRef.current = onError;
+  }, [onVerify, onError]);
 
-    const script = document.createElement("script");
-    script.src = SCRIPT_URL;
-    script.async = true;
-    script.defer = true;
-    script.onload = () => initWidget();
-    document.head.appendChild(script);
-
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
-
-  const initWidget = () => {
+  const initWidget = React.useCallback(() => {
     if (!widgetRef.current || widgetIdRef.current !== null) return;
     if (!window.turnstile) return;
 
@@ -81,7 +66,25 @@ export function TurnstileWidget({
       },
     });
     widgetIdRef.current = id;
-  };
+  }, [siteKey]);
+
+  React.useEffect(() => {
+    if (window.turnstile) {
+      initWidget();
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = SCRIPT_URL;
+    script.async = true;
+    script.defer = true;
+    script.onload = () => initWidget();
+    document.head.appendChild(script);
+
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, [initWidget]);
 
   // Reset widget when component unmounts
   React.useEffect(() => {

@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createSupabaseServiceRole } from "@/lib/supabase/server";
-import { updateBookingStatus, addAdminNotes } from "@/actions/admin-bookings";
 import { logout } from "@/actions/admin";
-import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface RecentBooking {
@@ -88,7 +85,6 @@ export default async function AdminDashboard() {
     byPath,
   };
 
-  const statusMap = statusConfig;
   const serviceLabel = (key: string) => serviceLabels[key] || key;
 
   return (
@@ -274,7 +270,6 @@ export default async function AdminDashboard() {
             </div>
             <div className="space-y-3">
               {bookingsData.slice(0, 5).map((b) => {
-                const lead = (b as any).leads;
                 const st = statusConfig[b.status] || statusConfig.pending;
                 return (
                   <div key={b.id} className="flex items-center justify-between p-2 rounded bg-dark/30 border border-hairline/10">
@@ -321,14 +316,13 @@ export default async function AdminDashboard() {
                 </thead>
                 <tbody className="divide-y divide-hairline/10">
                   {bookingsData.map((b) => {
-                    const lead = (b as any).leads;
                     const st = statusConfig[b.status] || statusConfig.pending;
                     return (
                       <tr key={b.id} className="hover:bg-dark/20 transition-colors">
                         <td className="p-2">
-                          <div className="text-cream">{lead?.name || "—"}</div>
+                          <div className="text-cream">{b.client_name || "—"}</div>
                           <div className="text-cream-muted">
-                            {lead?.email || "—"}
+                            {b.client_email || "—"}
                           </div>
                         </td>
                         <td className="p-2 text-cream">{serviceLabel(b.service_key)}</td>

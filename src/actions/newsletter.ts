@@ -43,7 +43,9 @@ export async function signupNewsletter(formData: FormData) {
   });
 
   if (!parsed.success) {
-    const firstIssue = (parsed.error as any).issues?.[0] || (parsed.error as any).errors?.[0];
+    const issues = (parsed.error as { issues?: Array<{ message?: string }> }).issues;
+    const errors = (parsed.error as { errors?: Array<{ message?: string }> }).errors;
+    const firstIssue = issues?.[0] || errors?.[0];
     return { error: firstIssue?.message || "Invalid signup." };
   }
 

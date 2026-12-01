@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, SITE } from "@/content/site";
+import { NAV_LINKS } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export default function Header() {

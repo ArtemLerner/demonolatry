@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {}
+type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
 
 export function Link({ className, ...props }: LinkProps) {
   return (

@@ -79,7 +79,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
 Accordion.displayName = "Accordion";
 
 const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ value, children, className }, ref) => (
+  ({ children, className }, ref) => (
     <div ref={ref} className={cn("border-b border-hairline", className)}>
       {children}
     </div>

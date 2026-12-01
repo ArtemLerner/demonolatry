@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Sigil } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 
@@ -24,12 +25,12 @@ export default function NotFound() {
           The path you seek does not exist here. Perhaps it was never meant to
           be found.
         </p>
-        <a
+        <Link
           href="/"
           className="inline-block px-8 py-3 rounded border border-hairline text-ink hover:bg-surface-2 transition-colors decoration-none min-h-[44px]"
         >
           Return to the working
-        </a>
+        </Link>
       </div>
     </main>
   );

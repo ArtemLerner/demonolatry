@@ -81,11 +81,7 @@ interface CandlelightGlowProps {
   intensity?: "soft" | "strong";
 }
 
-export function CandlelightGlow({
-  className,
-  intensity = "soft",
-}: CandlelightGlowProps) {
-  const opacity = intensity === "strong" ? "0.35" : "0.15";
+export function CandlelightGlow({ className }: CandlelightGlowProps) {
   return (
     <div
       className={cn("candlelight-glow", className)}

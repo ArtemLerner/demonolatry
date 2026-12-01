@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 
 /**
  * Sticky mobile CTA bar: appears after the hero, hides near the booking form.
@@ -11,12 +10,11 @@ import { cn } from "@/lib/utils";
  */
 export function StickyMobileCTA({ bookingFormRef }: { bookingFormRef?: React.RefObject<HTMLDivElement> }) {
   const pathname = usePathname();
-  if (pathname === "/booking") return null;
-
   const [visible, setVisible] = React.useState(false);
   const [nearBooking, setNearBooking] = React.useState(false);
 
   React.useEffect(() => {
+    if (pathname === "/booking") return;
     if (typeof window === "undefined") return;
 
     const onScroll = () => {
@@ -31,9 +29,9 @@ export function StickyMobileCTA({ bookingFormRef }: { bookingFormRef?: React.Ref
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [bookingFormRef]);
+  }, [pathname, bookingFormRef]);
 
-  if (!visible || nearBooking) return null;
+  if (pathname === "/booking" || !visible || nearBooking) return null;
 
   return (
     <div className="sticky-cta visible">

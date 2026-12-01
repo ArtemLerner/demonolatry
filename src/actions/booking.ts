@@ -66,7 +66,9 @@ export async function createBooking(formData: FormData) {
   });
 
   if (!parsed.success) {
-    const firstIssue = (parsed.error as any).issues?.[0] || (parsed.error as any).errors?.[0];
+    const issues = (parsed.error as { issues?: Array<{ message?: string }> }).issues;
+    const errors = (parsed.error as { errors?: Array<{ message?: string }> }).errors;
+    const firstIssue = issues?.[0] || errors?.[0];
     return { error: firstIssue?.message || "Invalid submission." };
   }
 
@@ -133,8 +135,8 @@ export async function createBooking(formData: FormData) {
   try {
     fromEmail = getFromEmail();
     adminEmail = getAdminEmail();
-  } catch (e: any) {
-    return { error: `Email not configured: ${e?.message || String(e)}` };
+  } catch (e) {
+    return { error: `Email not configured: ${e instanceof Error ? e.message : String(e)}` };
   }
 
   // Notify admin — you will contact the client manually
@@ -145,11 +147,11 @@ export async function createBooking(formData: FormData) {
       subject: `New booking request — ${service.name}`,
       text: `A new booking request has been received.\n\nClient: ${data.name} (${data.email})\nWhatsApp: ${data.phone}\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nMessage: ${data.message || "—"}\nBooking ID: ${booking.id}\n\nPlease contact the client within 24 hours via WhatsApp or email to discuss payment and service details.\n\nReview in admin dashboard.`,
     });
-  } catch (e: any) {
+  } catch (e) {
     console.error(
       "[booking] admin notification email failed:",
-      e?.message || String(e),
-      e?.stack || ""
+      e instanceof Error ? e.message : String(e),
+      e instanceof Error ? e.stack : ""
     );
   }
 
@@ -161,11 +163,11 @@ export async function createBooking(formData: FormData) {
       subject: `Your booking request is received — ${service.name} (Booking #${booking.id})`,
       text: `Hi ${data.name},\n\nThank you for your booking request. We have received your request and Maragel will contact you within 24 hours via WhatsApp or email to discuss your service and payment details.\n\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nBooking ID: ${booking.id}\n\nSave the date.\n\n— Maragel`,
     });
-  } catch (e: any) {
+  } catch (e) {
     console.error(
       "[booking] client confirmation email failed:",
-      e?.message || String(e),
-      e?.stack || ""
+      e instanceof Error ? e.message : String(e),
+      e instanceof Error ? e.stack : ""
     );
   }
 

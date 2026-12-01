@@ -5,7 +5,6 @@ import { useScroll, useTransform, motion } from "framer-motion";
 import { SectionLabel } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
-import { cn } from "@/lib/utils";
 import { PATH } from "@/content/sections/path";
 
 export default function HowItWorks() {

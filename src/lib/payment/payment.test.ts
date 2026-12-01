@@ -69,9 +69,9 @@ describe("ManualProvider", () => {
 
   it("verifyWebhook throws (manual has no webhook)", async () => {
     const provider = new ManualProvider();
-    await expect(
-      provider.verifyWebhook(new Request("http://localhost/webhook", { method: "POST" }))
-    ).rejects.toThrow("Manual provider does not support webhooks");
+    await expect(provider.verifyWebhook()).rejects.toThrow(
+      "Manual provider does not support webhooks"
+    );
   });
 });
 
@@ -102,7 +102,7 @@ describe("payment registry", () => {
   });
 
   it("getProvider throws for unknown provider", () => {
-    expect(() => getProvider("unknown" as any)).toThrow("Unknown payment provider");
+    expect(() => getProvider("unknown")).toThrow("Unknown payment provider");
   });
 });
 

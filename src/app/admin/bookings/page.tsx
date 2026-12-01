@@ -3,9 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createSupabaseServiceRole } from "@/lib/supabase/server";
 import { updateBookingStatus, addAdminNotes } from "@/actions/admin-bookings";
 import { logout } from "@/actions/admin";
-import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 interface BookingRow {
   id: string;
@@ -122,7 +120,7 @@ export default async function AdminBookings() {
               </thead>
               <tbody className="divide-y divide-hairline/10">
                 {rows.map((b) => {
-                  const lead = (b as any).leads;
+                  const lead = (b as { leads?: { name?: string | null; email?: string | null; phone?: string | null } }).leads;
                   const st = statusConfig[b.status] || statusConfig.pending;
                   return (
                     <tr
@@ -171,7 +169,9 @@ export default async function AdminBookings() {
                       <td className="p-3">
                         <div className="flex items-center gap-2">
                           <form
-                            action={updateBookingStatus as any}
+                            action={async (formData: FormData) => {
+                              await updateBookingStatus(formData);
+                            }}
                             className="space-y-1"
                           >
                             <input type="hidden" name="booking_id" value={b.id} />
@@ -193,7 +193,12 @@ export default async function AdminBookings() {
                               Сохранить
                             </button>
                           </form>
-                          <form action={addAdminNotes as any} className="space-y-1">
+                          <form
+                            action={async (formData: FormData) => {
+                              await addAdminNotes(formData);
+                            }}
+                            className="space-y-1"
+                          >
                             <input type="hidden" name="booking_id" value={b.id} />
                             <textarea
                               name="notes"

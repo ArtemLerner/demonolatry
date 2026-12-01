@@ -66,10 +66,10 @@ export async function POST(req: NextRequest) {
   let result;
   try {
     result = await provider.verifyWebhook(req);
-  } catch (err: any) {
+  } catch (err) {
     // Never log full webhook bodies or secrets — only a safe summary.
     console.error(
-      `[webhook] verification failed for provider ${providerName}: ${err?.message || "invalid signature"}`
+      `[webhook] verification failed for provider ${providerName}: ${err instanceof Error ? err.message : "invalid signature"}`
     );
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
@@ -164,7 +164,7 @@ export async function POST(req: NextRequest) {
     { onConflict: "external_id" }
   );
 
-  const lead = (booking as any).leads;
+  const lead = (booking as { leads?: { name?: string | null; email?: string | null } }).leads;
   const clientEmail = lead?.email;
 
   // Send notification emails on genuine status change
@@ -176,11 +176,11 @@ export async function POST(req: NextRequest) {
         subject: `Your booking is confirmed — ${booking.service_key}`,
         text: `Hi ${lead?.name || "there"},\n\nYour booking is confirmed and payment received.\n\nService: ${booking.service_key}\nScheduled: ${booking.scheduled_at}\nTimezone: ${booking.timezone}\nBooking ID: ${booking.id}\n\nWe'll be in touch shortly with session details.\n\nSave the date.`,
       });
-    } catch (e: any) {
+    } catch (e) {
       console.error(
         "[webhook] client email failed:",
-        e?.message || String(e),
-        e?.stack || ""
+        e instanceof Error ? e.message : String(e),
+        e instanceof Error ? e.stack : ""
       );
     }
   }
@@ -192,11 +192,11 @@ export async function POST(req: NextRequest) {
       subject: `Payment ${result.status} — ${booking.service_key}`,
       text: `Booking payment status changed to ${result.status}.\n\nClient: ${clientEmail}\nService: ${booking.service_key}\nBooking ID: ${booking.id}\nExternal ID: ${result.externalId}\nAmount: ${result.amountCents != null ? (result.amountCents / 100).toFixed(2) : "—"}`,
     });
-  } catch (e: any) {
+  } catch (e) {
     console.error(
       "[webhook] admin email failed:",
-      e?.message || String(e),
-      e?.stack || ""
+      e instanceof Error ? e.message : String(e),
+      e instanceof Error ? e.stack : ""
     );
   }
 

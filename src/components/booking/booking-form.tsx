@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Link } from "@/components/ui/link";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
@@ -21,7 +20,7 @@ export function BookingForm({
   defaultService?: string;
 }) {
   const methods = useForm<BookingFormValues>({
-    resolver: zodResolver(bookingFormSchema) as any,
+    resolver: zodResolver(bookingFormSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -48,22 +47,22 @@ export function BookingForm({
     formData.append("email", values.email);
     formData.append("phone", values.phone);
     formData.append("service", values.service);
-    formData.append("message", values.message);
+    formData.append("message", values.message ?? "");
     formData.append("consent", values.consent ? "true" : "false");
     formData.append("turnstileToken", turnstileToken);
     formData.append("website", ""); // honeypot
 
     try {
       const result = await createBooking(formData);
-      if (result && (result as any).error) {
+      if (result && typeof result === "object" && "error" in result && result.error) {
         setStatus("error");
-        setServerMessage((result as any).error || "Submission failed.");
+        setServerMessage(String(result.error) || "Submission failed.");
       } else {
         setStatus("ok");
       }
-    } catch (e: any) {
+    } catch (e) {
       setStatus("error");
-      setServerMessage(e?.message || "Submission failed. Try again.");
+      setServerMessage(e instanceof Error ? e.message : "Submission failed. Try again.");
     }
   };
 

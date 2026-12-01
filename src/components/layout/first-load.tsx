@@ -12,7 +12,7 @@ export function FirstLoadMoment({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
-    setMounted(true);
+    const frame = requestAnimationFrame(() => setMounted(true));
 
     const alreadySeen = sessionStorage.getItem(STORAGE_KEY) === "1";
     const prefersReduced =
@@ -20,8 +20,11 @@ export function FirstLoadMoment({ children }: { children: React.ReactNode }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (alreadySeen || prefersReduced) {
-      setStage("done");
-      return;
+      const doneFrame = requestAnimationFrame(() => setStage("done"));
+      return () => {
+        cancelAnimationFrame(frame);
+        cancelAnimationFrame(doneFrame);
+      };
     }
 
     const t1 = setTimeout(() => setStage("sigil"), 300);
@@ -38,6 +41,7 @@ export function FirstLoadMoment({ children }: { children: React.ReactNode }) {
     window.addEventListener("pointerdown", handleTap, { once: true });
 
     return () => {
+      cancelAnimationFrame(frame);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);

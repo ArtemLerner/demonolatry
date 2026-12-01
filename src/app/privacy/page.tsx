@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </p>
 
         <p className="section-desc">
-          This privacy policy describes how Maragel ("we", "us", "our")
+          This privacy policy describes how Maragel (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;)
           collects, uses, and protects your personal information when you book
           a session or sign up for our newsletter.
         </p>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           You may request access to your data, correction, or deletion at any
           time by emailing{" "}
           <a href="mailto:hello@example.com" className="text-gold hover:underline">
-            hello@example.com
+            hello&amp;#64;example.com
           </a>
           . We will verify your identity and delete your personal data within 30
           days, except where retention is required by law.

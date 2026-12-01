@@ -2,27 +2,23 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { SITE, SOCIAL_LINKS, LEGAL_LINKS, DISCLAIMER } from "@/content/site";
+import { SITE, LEGAL_LINKS, DISCLAIMER } from "@/content/site";
 
 export default function Footer() {
-  const [year, setYear] = React.useState<number | null>(null);
-
-  React.useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top grid gap-6 md:grid-cols-4 mb-14">
           <div className="col-span-4 md:col-span-1">
-            <a
+            <Link
               href="/"
               className="footer-brand block mb-3 no-underline"
               aria-label="Home"
             >
               <span className="footer-brand-mark">Maragel</span>
-            </a>
+            </Link>
             <p className="footer-tagline">{SITE.tagline}</p>
             <div className="mt-4 flex items-center gap-2 text-xs text-muted">
               <span className="w-1 h-1 rounded-full bg-crimson" />
@@ -76,7 +72,7 @@ export default function Footer() {
           <p className="footer-copy">
             {DISCLAIMER}
             <br />
-            {year != null ? `© ${year} ${SITE.name}` : `© ${SITE.name}`}. All
+            {`© ${year} ${SITE.name}`}. All
             rights reserved.
           </p>
         </div>

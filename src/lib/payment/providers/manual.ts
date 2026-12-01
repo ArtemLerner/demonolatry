@@ -45,7 +45,7 @@ export class ManualProvider implements PaymentProvider {
     };
   }
 
-  async verifyWebhook(_request: Request): Promise<VerifyWebhookResult> {
+  async verifyWebhook(): Promise<VerifyWebhookResult> {
     // Manual provider has no webhook — this should never be called.
     throw new Error("Manual provider does not support webhooks");
   }

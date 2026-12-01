@@ -17,7 +17,7 @@ export async function GET() {
     .order("created_at", { ascending: false });
 
   const rows = (bookings || []).map((b) => {
-    const lead = (b as any).leads;
+    const lead = (b as { leads?: { name?: string | null; email?: string | null; phone?: string | null } }).leads;
     return [
       b.id,
       lead?.name || "",

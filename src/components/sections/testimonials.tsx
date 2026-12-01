@@ -9,8 +9,6 @@ import { cn } from "@/lib/utils";
 import { VOICES } from "@/content/sections/voices";
 
 export default function Testimonials() {
-  if (testimonials.length === 0) return null;
-
   const [active, setActive] = React.useState(0);
 
   React.useEffect(() => {
@@ -18,7 +16,9 @@ export default function Testimonials() {
       setActive((prev) => (prev + 1) % testimonials.length);
     }, 8000);
     return () => clearInterval(timer);
-  }, [testimonials.length]);
+  }, []);
+
+  if (testimonials.length === 0) return null;
 
   const t = testimonials[active];
 

@@ -46,7 +46,15 @@ export const newsletterSchema = z.object({
   turnstileToken: z.string().min(1, "Verification failed"),
 });
 
-export type BookingFormValues = z.infer<typeof bookingFormSchema>;
+export type BookingFormValues = {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  message?: string;
+  consent: boolean;
+  turnstileToken?: string;
+};
 export type NewsletterFormValues = z.infer<typeof newsletterSchema>;
 
 /**

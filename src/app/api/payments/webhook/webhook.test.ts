@@ -1,3 +1,4 @@
+import type { NextRequest } from "next/server";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 // ── Mock environment ─────────────────────────────────────────────────────────
@@ -165,7 +166,7 @@ describe("POST /api/payments/webhook", () => {
       headers: { "content-type": "application/json" },
     });
 
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(400);
@@ -182,7 +183,7 @@ describe("POST /api/payments/webhook", () => {
       }
     );
 
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(400);
@@ -195,7 +196,7 @@ describe("POST /api/payments/webhook", () => {
     );
 
     const req = makeRequest({ payment_id: "pay_123" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(400);
@@ -206,7 +207,7 @@ describe("POST /api/payments/webhook", () => {
     mockBookingNotFound();
 
     const req = makeRequest({ payment_id: "pay_999", payment_status: "finished" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(404);
@@ -223,7 +224,7 @@ describe("POST /api/payments/webhook", () => {
     });
 
     const req = makeRequest({ payment_id: "pay_123", payment_status: "finished" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(409);
@@ -234,7 +235,7 @@ describe("POST /api/payments/webhook", () => {
     mockBookingFound({ status: "paid" });
 
     const req = makeRequest({ payment_id: "pay_123", payment_status: "finished" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(200);
@@ -246,7 +247,7 @@ describe("POST /api/payments/webhook", () => {
     mockBookingFound();
 
     const req = makeRequest({ payment_id: "pay_123", payment_status: "finished" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
     const json = await res.json();
 
     expect(res.status).toBe(200);
@@ -254,9 +255,9 @@ describe("POST /api/payments/webhook", () => {
 
     // Booking should be updated to paid
     expect(mockSupabase.update).toHaveBeenCalled();
-    const updateCall = (mockSupabase.update as any).mock.calls[0][0];
-    expect(updateCall.status).toBe("paid");
-    expect(updateCall.paid_at).toBeDefined();
+    const updateCalls = mockSupabase.update.mock.calls as unknown[][];
+    const updateCall = updateCalls[0]?.[0];
+    expect(updateCall).toMatchObject({ status: "paid", paid_at: expect.any(String) });
 
     // Payment record should be upserted with idempotency key
     expect(mockSupabase.upsert).toHaveBeenCalled();
@@ -280,7 +281,7 @@ describe("POST /api/payments/webhook", () => {
     });
 
     const req = makeRequest({ payment_id: "pay_123", payment_status: "finished" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
 
     expect(res.status).toBe(200);
   });
@@ -296,11 +297,12 @@ describe("POST /api/payments/webhook", () => {
     });
 
     const req = makeRequest({ payment_id: "pay_123", payment_status: "failed" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
 
     expect(res.status).toBe(200);
-    const updateCall = (mockSupabase.update as any).mock.calls[0][0];
-    expect(updateCall.status).toBe("cancelled");
+    const updateCalls = mockSupabase.update.mock.calls as unknown[][];
+    const updateCall = updateCalls[0]?.[0];
+    expect(updateCall).toMatchObject({ status: "cancelled" });
   });
 
   it("maps NOWPayments statuses: refunded → refunded", async () => {
@@ -314,11 +316,12 @@ describe("POST /api/payments/webhook", () => {
     });
 
     const req = makeRequest({ payment_id: "pay_123", payment_status: "refunded" });
-    const res = await webhookPOST(req as any);
+    const res = await webhookPOST(req as NextRequest);
 
     expect(res.status).toBe(200);
-    const updateCall = (mockSupabase.update as any).mock.calls[0][0];
-    expect(updateCall.status).toBe("refunded");
+    const updateCalls = mockSupabase.update.mock.calls as unknown[][];
+    const updateCall = updateCalls[0]?.[0];
+    expect(updateCall).toMatchObject({ status: "refunded" });
   });
 });
 

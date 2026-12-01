@@ -4,9 +4,7 @@ import Link from "next/link";
 import { SectionLabel } from "@/components/layout/signature";
 import { HairlineFrame } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
-import { Button } from "@/components/ui/button";
 import { FadeInOnScroll } from "@/components/layout/fade-in";
-import { cn } from "@/lib/utils";
 import { BEGIN } from "@/content/sections/begin";
 
 export default function Begin() {

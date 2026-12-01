@@ -2,7 +2,7 @@
 
 import { compare } from "bcryptjs";
 import { createSupabaseServiceRole } from "@/lib/supabase/server";
-import { createSession, destroySession } from "@/lib/auth";
+import { createSession } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";

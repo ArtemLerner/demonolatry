@@ -25,7 +25,8 @@ export function Checkbox({
   inputClassName,
   ...props
 }: CheckboxProps & { inputClassName?: string }) {
-  const checkboxId = id || React.useId();
+  const generatedId = React.useId();
+  const checkboxId = id || generatedId;
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange?.(e.target.checked);
   };
