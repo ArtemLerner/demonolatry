@@ -35,7 +35,7 @@ export function BookingForm({
       phone: "",
       service: defaultService || "consultation",
       dateTime: "",
-      timezone: autoTimezone(),
+      timezone: "",
       message: "",
       consent: false,
       turnstileToken: "",
@@ -49,6 +49,11 @@ export function BookingForm({
   const [selectedProvider, setSelectedProvider] = React.useState(
     availableProviders[0] || "manual"
   );
+
+  // Set timezone on client only to avoid hydration mismatch (server timezone !== browser timezone)
+  React.useEffect(() => {
+    methods.setValue("timezone", autoTimezone());
+  }, [methods]);
 
   const minDateTime = React.useMemo(() => {
     const now = new Date();
@@ -151,12 +156,13 @@ export function BookingForm({
                     type="datetime-local"
                     min={minDateTime}
                     {...field}
+                    suppressHydrationWarning
                     className="w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
                   />
                 )}
               />
-              <p className="mt-3 text-[12px] text-muted">
-                Your timezone: {methods.getValues("timezone")}
+              <p className="mt-3 text-[12px] text-muted" suppressHydrationWarning>
+                Your timezone: {methods.getValues("timezone") || "—"}
               </p>
             </div>
           </div>
