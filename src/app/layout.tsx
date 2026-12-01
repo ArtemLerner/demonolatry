@@ -4,6 +4,9 @@ import { Inter } from "next/font/google";
 import { Cormorant_Garamond } from "next/font/google";
 import Header from "@/components/layout/header";
 import { Analytics } from "@vercel/analytics/next";
+import { SERVICES } from "@/config/services";
+import { SITE } from "@/content/site";
+import { QUESTIONS } from "@/content/sections/questions";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,19 +30,23 @@ export const metadata: Metadata = {
     template: "%s | Maragel",
     default: "Maragel — Demonologist & Ritual Practitioner",
   },
-  description:
-    "Maragel — private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia. Book a spiritual consultation or reading online. Free consultation, diagnostics from $30, rituals from $150.",
+  description: SITE.description,
+  keywords:
+    "demonolatry, occult practitioner, spiritual consultation, ritual guidance, Goetia, demonologist, booking, spiritual services, Maragel",
+  authors: [{ name: "Maragel", url: SITE_URL }],
+  creator: "Maragel",
+  publisher: "Maragel",
+  category: "Spiritual & Occult Services",
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: "Maragel",
+    locale: "ru_RU",
+    siteName: SITE.name,
     title: "Maragel — Demonologist & Ritual Practitioner",
-    description:
-      "Private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia. Free consultation, diagnostics from $30, rituals from $150.",
+    description: SITE.description,
     url: SITE_URL,
     images: [
       {
@@ -52,15 +59,27 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@maragel",
+    creator: "@maragel",
     title: "Maragel — Demonologist & Ritual Practitioner",
-    description:
-      "Private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia.",
+    description: SITE.description,
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   other: {
     "theme-color": "#0a0a0a",
-    "whatsapp": "+380674350404",
+    "whatsapp": SITE.whatsapp,
+    "format-detection": "telephone=no",
   },
 };
 
@@ -70,23 +89,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
+    <html lang="ru" className={`${inter.variable} ${cormorant.variable}`}>
       <head>
         <link rel="sitemap" href="/sitemap.xml" />
         <meta name="theme-color" content="#0a0a0a" />
         <script
-          id="json-ld"
+          id="json-ld-organization"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              name: "Maragel",
-              alternateName: ["Maragel Demonologist", "Maragel Ritual Work"],
-              description:
-                "Private consultations and ritual guidance in demonolatry. Over 5 years of experience working with the Goetia. Book a spiritual consultation or reading online.",
+              name: SITE.name,
+              alternateName: [
+                "Maragel Demonologist",
+                "Maragel Ritual Work",
+                "Occult Practitioner",
+              ],
+              description: SITE.description,
               url: SITE_URL,
-              telephone: "+380674350404",
+              telephone: SITE.whatsapp,
               areaServed: ["US", "UA", "World"],
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
@@ -98,6 +120,70 @@ export default function RootLayout({
                 "https://discord.gg",
                 "https://wa.me/380674350404",
               ],
+            }),
+          }}
+        />
+        <script
+          id="json-ld-website"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: SITE.name,
+              url: SITE_URL,
+              potentialAction: {
+                "@type": "SearchAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: `${SITE_URL}/booking?service={search_term_string}`,
+                },
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
+        <script
+          id="json-ld-services"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              SERVICES.filter((s) => s.active).map((service) => ({
+                "@context": "https://schema.org",
+                "@type": "Service",
+                serviceType: service.name,
+                provider: {
+                  "@type": "Organization",
+                  name: SITE.name,
+                },
+                description: service.description,
+                areaServed: ["US", "UA", "World"],
+                offers: {
+                  "@type": "Offer",
+                  price: service.price,
+                  priceCurrency: SITE.currency.toUpperCase(),
+                  availability: "https://schema.org/InStock",
+                },
+                duration: `PT${service.durationMin}M`,
+              }))
+            ),
+          }}
+        />
+        <script
+          id="json-ld-faq"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: QUESTIONS.items.map((q) => ({
+                "@type": "Question",
+                name: q.q,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: q.a,
+                },
+              })),
             }),
           }}
         />

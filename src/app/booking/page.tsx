@@ -1,9 +1,28 @@
+import type { Metadata } from "next";
 import { BookingForm } from "@/components/booking/booking-form";
 import { SectionLabel } from "@/components/layout/signature";
 import { DiamondDivider } from "@/components/layout/signature";
 import Footer from "@/components/sections/footer";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Запись на сеанс — Maragel",
+  description:
+    "Запишитесь на консультацию или ритуальную сессию у Maragel. Бесплатная консультация, диагностика от $30, ритуалы от $150. Ответ в течение 24 часов.",
+  openGraph: {
+    title: "Запись на сеанс — Maragel",
+    description:
+      "Запишитесь на консультацию или ритуальную сессию у Maragel. Бесплатная консультация, диагностика от $30, ритуалы от $150.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Запись на сеанс — Maragel",
+    description:
+      "Запишитесь на консультацию или ритуальную сессию у Maragel.",
+  },
+};
 
 export default async function BookingPage({
   searchParams,

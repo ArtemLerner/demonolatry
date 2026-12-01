@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Sigil } from "@/components/layout/signature";
 import { SectionLabel } from "@/components/layout/signature";
@@ -5,6 +6,12 @@ import { DiamondDivider } from "@/components/layout/signature";
 import Footer from "@/components/sections/footer";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Бронирование принято — Maragel",
+  description: "Ваше бронирование принято. Maragel свяжется с вами в течение 24 часов.",
+  robots: { index: false, follow: false },
+};
 
 export default async function BookingSuccess({
   searchParams,

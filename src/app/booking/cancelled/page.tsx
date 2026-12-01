@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Sigil } from "@/components/layout/signature";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Оплата отменена — Maragel",
+  description: "Сессия не подтверждена. Вы можете попробовать забронироваться снова.",
+  robots: { index: false, follow: false },
+};
 
 export default function BookingCancelled() {
   return (
