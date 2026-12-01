@@ -30,7 +30,6 @@ export async function createBooking(formData: FormData) {
     name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone"),
-    pageCode: formData.get("pageCode"),
     service: formData.get("service"),
     message: formData.get("message"),
     consent: formData.get("consent"),
@@ -60,7 +59,6 @@ export async function createBooking(formData: FormData) {
     name: raw.name,
     email: raw.email,
     phone: raw.phone,
-    pageCode: raw.pageCode,
     service: raw.service,
     message: sanitizeText(String(raw.message || "")),
     consent: String(raw.consent) === "true",
@@ -145,7 +143,7 @@ export async function createBooking(formData: FormData) {
       from: fromEmail,
       to: adminEmail,
       subject: `New booking request — ${service.name}`,
-      text: `A new booking request has been received.\n\nClient: ${data.name} (${data.email})\nWhatsApp: ${data.phone}\nPage code: ${data.pageCode}\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nMessage: ${data.message || "—"}\nBooking ID: ${booking.id}\n\nPlease contact the client within 24 hours via WhatsApp or email to discuss payment and service details.\n\nReview in admin dashboard.`,
+      text: `A new booking request has been received.\n\nClient: ${data.name} (${data.email})\nWhatsApp: ${data.phone}\nService: ${service.name} — $${(service.price / 100).toFixed(2)}\nMessage: ${data.message || "—"}\nBooking ID: ${booking.id}\n\nPlease contact the client within 24 hours via WhatsApp or email to discuss payment and service details.\n\nReview in admin dashboard.`,
     });
   } catch (e: any) {
     console.error(

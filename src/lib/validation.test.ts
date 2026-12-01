@@ -7,7 +7,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: true,
@@ -16,26 +15,11 @@ describe("bookingFormSchema", () => {
     expect(result.success).toBe(true);
   });
 
-  it("requires pageCode", () => {
-    const result = bookingFormSchema.safeParse({
-      name: "Artem",
-      email: "artem@example.com",
-      phone: "+1 (555) 000-0000",
-      service: "consultation",
-      message: "Hello",
-      consent: true,
-      turnstileToken: "tok_123",
-    });
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("pageCode"))).toBe(true);
-  });
-
   it("requires phone starting with +", () => {
     const result = bookingFormSchema.safeParse({
       name: "Artem",
       email: "artem@example.com",
       phone: "15550000000",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: true,
@@ -50,7 +34,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: true,
@@ -65,7 +48,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: false,

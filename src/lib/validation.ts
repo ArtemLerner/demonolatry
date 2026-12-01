@@ -23,12 +23,6 @@ const PHONE_SCHEMA = z
     message: "Phone number is too short — include country code",
   });
 
-const PAGE_CODE_SCHEMA = z
-  .string()
-  .min(1, "You need to write the page code")
-  .max(50, "Page code is too long")
-  .trim();
-
 const MESSAGE_SCHEMA = z
   .string()
   .max(1000, "Message is too long")
@@ -39,7 +33,6 @@ export const bookingFormSchema = z.object({
   name: NAME_SCHEMA,
   email: EMAIL_SCHEMA,
   phone: PHONE_SCHEMA,
-  pageCode: PAGE_CODE_SCHEMA,
   service: z.string().min(1, "Please select a service"),
   message: MESSAGE_SCHEMA,
   consent: z

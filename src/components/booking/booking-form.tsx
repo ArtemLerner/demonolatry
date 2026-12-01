@@ -47,7 +47,6 @@ export function BookingForm({
     formData.append("name", values.name);
     formData.append("email", values.email);
     formData.append("phone", values.phone);
-    formData.append("pageCode", values.pageCode);
     formData.append("service", values.service);
     formData.append("message", values.message);
     formData.append("consent", values.consent ? "true" : "false");
@@ -157,19 +156,6 @@ export function BookingForm({
                   <Input
                     label="WhatsApp number"
                     placeholder="+1 (555) 000-0000"
-                    {...field}
-                    required
-                    className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
-                  />
-                )}
-              />
-              <Controller
-                name="pageCode"
-                control={methods.control}
-                render={({ field }) => (
-                  <Input
-                    label="Page code"
-                    placeholder="Enter your page code"
                     {...field}
                     required
                     className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
