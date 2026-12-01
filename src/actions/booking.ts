@@ -84,6 +84,14 @@ export async function createBooking(formData: FormData) {
 
   const data = parsed.data;
 
+  // Validate scheduled date/time is in the future (at least 1 hour ahead).
+  const scheduledAt = new Date(data.dateTime);
+  const now = new Date();
+  const minFuture = new Date(now.getTime() + 60 * 60 * 1000);
+  if (isNaN(scheduledAt.getTime()) || scheduledAt <= minFuture) {
+    return { error: "Please select a date and time at least 1 hour in the future." };
+  }
+
   // Verify Turnstile
   const turnstile = await verifyTurnstile(data.turnstileToken, ip);
   if (!turnstile.success) {
@@ -126,7 +134,7 @@ export async function createBooking(formData: FormData) {
   }
 
   // Insert booking as pending
-  const scheduledAt = new Date(data.dateTime).toISOString();
+  const scheduledAtISO = scheduledAt.toISOString();
   const { data: booking, error: bookingError } = await supabase
     .from("bookings")
     .insert([
@@ -135,7 +143,7 @@ export async function createBooking(formData: FormData) {
         service_key: data.service,
         price_cents: service.price,
         status: "pending",
-        scheduled_at: scheduledAt,
+        scheduled_at: scheduledAtISO,
         timezone: data.timezone,
         message: data.message || null,
       },

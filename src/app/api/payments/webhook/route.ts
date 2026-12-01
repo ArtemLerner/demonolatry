@@ -31,6 +31,13 @@ async function getClientIP(): Promise<string | undefined> {
  * Provider is identified by ?provider=crypto query param.
  * Handles idempotent webhook processing: updates booking status and
  * sends notification emails only on genuine status transitions.
+ *
+ * Security:
+ * - Webhook signature is verified by the provider before any state change.
+ * - Amount paid is cross-checked against the booking price to prevent
+ *   underpayment from being accepted as paid.
+ * - Idempotency key is recorded so duplicate webhooks are safely skipped.
+ * - Never logs full webhook bodies or secrets.
  */
 export async function POST(req: NextRequest) {
   // Rate limit per IP (60 webhooks per minute per IP)
@@ -79,6 +86,19 @@ export async function POST(req: NextRequest) {
 
   const supabase = createSupabaseServiceRole();
 
+  // Idempotency: if a payment with this idempotency key already exists, skip.
+  // (external_id is unique on payments, so this is a fast no-op for retries.)
+  if (result.idempotencyKey) {
+    const { data: existing } = await supabase
+      .from("payments")
+      .select("external_id")
+      .eq("idempotency_key", result.idempotencyKey)
+      .single();
+    if (existing) {
+      return NextResponse.json({ ok: true, skipped: true });
+    }
+  }
+
   // Find booking by external_id
   const { data: booking, error: findError } = await supabase
     .from("bookings")
@@ -91,6 +111,22 @@ export async function POST(req: NextRequest) {
       `[webhook] booking not found for external_id ${result.externalId}`
     );
     return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+  }
+
+  // Amount verification: the webhook-reported amount must match the booking price.
+  // Crypto amounts can include minor rounding; allow up to ±1 cent tolerance.
+  if (result.amountCents != null) {
+    const expectedCents = booking.price_cents;
+    const paidCents = result.amountCents;
+    if (Math.abs(paidCents - expectedCents) > 1) {
+      console.error(
+        `[webhook] amount mismatch for booking ${booking.id}: expected ${expectedCents}¢, paid ${paidCents}¢`
+      );
+      return NextResponse.json(
+        { error: "Amount does not match booking price" },
+        { status: 409 }
+      );
+    }
   }
 
   // Idempotency: skip if already in target status
@@ -113,7 +149,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Update failed" }, { status: 500 });
   }
 
-  // Upsert payment record
+  // Upsert payment record (external_id is unique — duplicate webhooks are no-ops)
   await supabase.from("payments").upsert(
     {
       booking_id: booking.id,
@@ -122,6 +158,7 @@ export async function POST(req: NextRequest) {
       currency: "usd",
       status: result.status,
       external_id: result.externalId,
+      idempotency_key: result.idempotencyKey ?? null,
       paid_at: result.status === "paid" ? new Date().toISOString() : null,
     },
     { onConflict: "external_id" }

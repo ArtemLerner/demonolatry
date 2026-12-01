@@ -5,6 +5,22 @@ import { createSupabaseServiceRole } from "@/lib/supabase/server";
 import { createSession, destroySession } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { rateLimit } from "@/lib/rate-limit";
+import { createHash } from "crypto";
+
+async function getClientIP(): Promise<string | undefined> {
+  const h = await headers();
+  const forwarded = h.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim();
+  const real = h.get("x-real-ip");
+  if (real) return real;
+  return undefined;
+}
+
+function sha256(input: string): string {
+  return createHash("sha256").update(input).digest("hex");
+}
 
 export async function login(formData: FormData) {
   "use server";
@@ -13,6 +29,16 @@ export async function login(formData: FormData) {
 
   if (!email || !password) {
     redirect("/admin/login?error=missing");
+  }
+
+  // Rate limit per IP (10 login attempts per 10 minutes)
+  const ip = await getClientIP();
+  if (ip) {
+    const ipHash = sha256(ip);
+    const limit = rateLimit(`login:${ipHash}`, 10, 10 * 60 * 1000);
+    if (!limit.allowed) {
+      redirect("/admin/login?error=rate_limited");
+    }
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";

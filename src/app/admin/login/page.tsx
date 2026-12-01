@@ -32,6 +32,11 @@ export default async function LoginPage({
             Заполните оба поля.
           </div>
         )}
+        {error === "rate_limited" && (
+          <div className="mb-6 p-4 rounded border border-crimson bg-crimson-surface/20 text-sm text-crimson">
+            Слишком много попыток входа. Попробуйте позже.
+          </div>
+        )}
         {error === "not_configured" && (
           <div className="mb-6 p-4 rounded border border-crimson bg-crimson-surface/20 text-sm text-crimson">
             {message

@@ -16,6 +16,14 @@ export interface SessionPayload {
   exp?: number;
 }
 
+const sessionCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "strict" as const,
+  path: "/",
+  maxAge: SESSION_MAX_AGE,
+} as const;
+
 export async function createSession(user: {
   id: string;
   email: string;
@@ -31,13 +39,7 @@ export async function createSession(user: {
     .sign(signingKey);
 
   const cookieStore = await cookies();
-  cookieStore.set("session", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_MAX_AGE,
-  });
+  cookieStore.set("session", token, sessionCookieOptions);
 
   return token;
 }
@@ -69,7 +71,7 @@ export async function destroySession() {
   cookieStore.set("session", "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     path: "/",
     maxAge: 0,
   });

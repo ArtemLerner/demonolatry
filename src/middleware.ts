@@ -16,12 +16,43 @@ function simpleHash(str: string): string {
 
 const STATIC_PREFIXES = ["/_next", "/favicon.ico", "/robots.txt", "/sitemap.xml"];
 
+/**
+ * Security headers applied to every response.
+ * Defense-in-depth against XSS, clickjacking, MIME sniffing, and referrer leakage.
+ */
+function securityHeaders(response: NextResponse): NextResponse {
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self' https://challenges.cloudflare.com https://js.challenges.cloudflare.com",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https:",
+    "font-src 'self'",
+    "connect-src 'self' https:",
+    "frame-src 'self' https://challenges.cloudflare.com",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    "block-all-mixed-content",
+    "upgrade-insecure-requests",
+  ].join("; ");
+
+  response.headers.set("Content-Security-Policy", csp);
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=(), payment=()"
+  );
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip static assets
   if (STATIC_PREFIXES.some((p) => pathname.startsWith(p))) {
-    return NextResponse.next();
+    return securityHeaders(NextResponse.next());
   }
 
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
@@ -51,20 +82,20 @@ export async function middleware(request: NextRequest) {
      2. Admin auth protection
      ═════════════════════════════════════════════════════════════════ */
   if (!isAdminRoute && !isAdminApi) {
-    return NextResponse.next();
+    return securityHeaders(NextResponse.next());
   }
 
   const session = request.cookies.get("session")?.value;
   const isLogin = pathname === "/admin/login";
 
   if (!session) {
-    if (isLogin) return NextResponse.next();
+    if (isLogin) return securityHeaders(NextResponse.next());
     const loginUrl = new URL("/admin/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(loginUrl);
+    return securityHeaders(NextResponse.redirect(loginUrl));
   }
 
-  return NextResponse.next();
+  return securityHeaders(NextResponse.next());
 }
 
 export const config = {

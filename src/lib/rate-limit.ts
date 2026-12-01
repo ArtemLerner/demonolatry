@@ -1,7 +1,17 @@
 /**
  * In-memory fixed-window rate limiter.
- * Suitable for dev and single-instance deployments. For production on Vercel
- * serverless, swap this for Upstash Redis (see README).
+ *
+ * SECURITY NOTE: This store is per-process memory. On serverless platforms
+ * (Vercel, Netlify, AWS Lambda) each invocation runs in isolation, so rate
+ * limits are NOT shared across instances and CAN be bypassed by distributing
+ * requests across many invocations.
+ *
+ * For production, replace this with a shared store such as Upstash Redis:
+ *   import { Ratelimit } from "@upstash/ratelimit"
+ *   const ratelimit = new Ratelimit({ redis: new Redis({...}), limiter: Ratelimit.slidingWindow(10, "60 s") })
+ *
+ * Until then, this provides meaningful protection for single-instance dev
+ * deployments and small-scale hosting.
  */
 interface Window {
   count: number;

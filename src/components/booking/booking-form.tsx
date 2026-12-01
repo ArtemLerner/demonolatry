@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingFormSchema, type BookingFormValues } from "@/lib/validation";
 import { createBooking } from "@/actions/booking";
@@ -12,7 +12,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
-import { listProviders } from "@/lib/payment";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
@@ -28,8 +27,8 @@ export function BookingForm({
   defaultService?: string;
   availableProviders?: ("crypto" | "manual")[];
 }) {
-  const methods = useForm({
-    resolver: zodResolver(bookingFormSchema),
+  const methods = useForm<BookingFormValues>({
+    resolver: zodResolver(bookingFormSchema) as any,
     defaultValues: {
       name: "",
       email: "",
@@ -59,21 +58,22 @@ export function BookingForm({
 
   const service = serviceByKey(methods.getValues("service"));
 
-  const onSubmit = async (values: any) => {
-    const v = values as BookingFormValues;
+  const onSubmit = async (values: BookingFormValues) => {
     setStatus("submitting");
     setServerMessage("");
+
     const formData = new FormData();
-    formData.append("name", v.name);
-    formData.append("email", v.email);
-    formData.append("phone", v.phone);
-    formData.append("service", v.service);
-    formData.append("dateTime", v.dateTime);
-    formData.append("timezone", v.timezone);
-    formData.append("message", v.message);
-    formData.append("consent", v.consent ? "true" : "false");
+    formData.append("name", values.name);
+    formData.append("email", values.email);
+    formData.append("phone", values.phone);
+    formData.append("service", values.service);
+    formData.append("dateTime", values.dateTime);
+    formData.append("timezone", values.timezone);
+    formData.append("message", values.message);
+    formData.append("consent", values.consent ? "true" : "false");
     formData.append("turnstileToken", turnstileToken);
     formData.append("website", ""); // honeypot
+    formData.append("paymentProvider", values.paymentProvider);
 
     try {
       const result = await createBooking(formData);
@@ -91,7 +91,7 @@ export function BookingForm({
 
   return (
     <form
-      onSubmit={methods.handleSubmit(onSubmit as any)}
+      onSubmit={methods.handleSubmit(onSubmit)}
       className="space-y-8"
     >
       <section className="relative">
@@ -114,17 +114,22 @@ export function BookingForm({
                 </span>
               </div>
               <label className="field-label">Service</label>
-              <select
-                className="field"
-                defaultValue={defaultService || "consultation"}
-                onChange={(e) => methods.setValue("service", e.target.value as any)}
-              >
-                {SERVICES.filter((s) => s.active).map((s) => (
-                  <option key={s.key} value={s.key}>
-                    {s.name} — ${(s.price / 100).toFixed(2)} ({s.durationMin} min)
-                  </option>
-                ))}
-              </select>
+              <Controller
+                name="service"
+                control={methods.control}
+                render={({ field }) => (
+                  <select
+                    {...field}
+                    className="field w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                  >
+                    {SERVICES.filter((s) => s.active).map((s) => (
+                      <option key={s.key} value={s.key}>
+                        {s.name} — ${(s.price / 100).toFixed(2)} ({s.durationMin} min)
+                      </option>
+                    ))}
+                  </select>
+                )}
+              />
               <p className="mt-3 text-[12px] text-muted">
                 {service ? service.description : ""}
               </p>
@@ -138,12 +143,17 @@ export function BookingForm({
                 </span>
               </div>
               <label className="field-label">Preferred date &amp; time</label>
-              <Input
-                type="datetime-local"
-                min={minDateTime}
-                value={methods.getValues("dateTime")}
-                onChange={(e) => methods.setValue("dateTime", e.target.value)}
-                required
+              <Controller
+                name="dateTime"
+                control={methods.control}
+                render={({ field }) => (
+                  <Input
+                    type="datetime-local"
+                    min={minDateTime}
+                    {...field}
+                    className="w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                  />
+                )}
               />
               <p className="mt-3 text-[12px] text-muted">
                 Your timezone: {methods.getValues("timezone")}
@@ -160,26 +170,44 @@ export function BookingForm({
               </span>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              <Input
-                label="Full name"
-                placeholder="Your name"
-                value={methods.getValues("name")}
-                onChange={(e) => methods.setValue("name", e.target.value)}
-                required
+              <Controller
+                name="name"
+                control={methods.control}
+                render={({ field }) => (
+                  <Input
+                    label="Full name"
+                    placeholder="Your name"
+                    {...field}
+                    required
+                    className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                  />
+                )}
               />
-              <Input
-                label="Email"
-                type="email"
-                placeholder="you@example.com"
-                value={methods.getValues("email")}
-                onChange={(e) => methods.setValue("email", e.target.value)}
-                required
+              <Controller
+                name="email"
+                control={methods.control}
+                render={({ field }) => (
+                  <Input
+                    label="Email"
+                    type="email"
+                    placeholder="you@example.com"
+                    {...field}
+                    required
+                    className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                  />
+                )}
               />
-              <Input
-                label="Phone (optional)"
-                placeholder="+1 (555) 000-0000"
-                value={methods.getValues("phone")}
-                onChange={(e) => methods.setValue("phone", e.target.value)}
+              <Controller
+                name="phone"
+                control={methods.control}
+                render={({ field }) => (
+                  <Input
+                    label="Phone (optional)"
+                    placeholder="+1 (555) 000-0000"
+                    {...field}
+                    className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                  />
+                )}
               />
             </div>
           </div>
@@ -193,30 +221,42 @@ export function BookingForm({
               </span>
             </div>
             <label className="field-label">What brings you here? (brief)</label>
-            <Textarea
-              rows={4}
-              placeholder="A few sentences about the working you have in mind…"
-              value={methods.getValues("message")}
-              onChange={(e) => methods.setValue("message", e.target.value)}
-              hint="Please do not include health, financial, or other sensitive personal data in this field."
+            <Controller
+              name="message"
+              control={methods.control}
+              render={({ field }) => (
+                <Textarea
+                  rows={4}
+                  placeholder="A few sentences about the working you have in mind…"
+                  {...field}
+                  hint="Please do not include health, financial, or other sensitive personal data in this field."
+                  className="w-full mt-2 rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
+                />
+              )}
             />
           </div>
 
           {/* Consent + payment */}
           <div className="p-8 rounded border border-hairline bg-surface border-crimson/10 bg-crimson-surface/30">
             <div className="flex items-start gap-3 mb-6">
-              <Checkbox
-                label={
-                  <>
-                    I consent to my contact details being stored to process
-                    this booking, and I understand services are for spiritual
-                    and entertainment purposes only — no guaranteed outcomes,
-                    not medical/legal/financial advice.
-                  </>
-                }
-                required
-                checked={methods.getValues("consent")}
-                onChange={(checked) => methods.setValue("consent", checked)}
+              <Controller
+                name="consent"
+                control={methods.control}
+                render={({ field }) => (
+                  <Checkbox
+                    label={
+                      <>
+                        I consent to my contact details being stored to process
+                        this booking, and I understand services are for spiritual
+                        and entertainment purposes only — no guaranteed outcomes,
+                        not medical/legal/financial advice.
+                      </>
+                    }
+                    required
+                    checked={field.value as boolean}
+                    onChange={(v) => field.onChange(v)}
+                  />
+                )}
               />
             </div>
             <div className="mb-6">
