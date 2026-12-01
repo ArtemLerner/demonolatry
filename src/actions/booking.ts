@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createSupabaseServer } from "@/lib/supabase/server";
+import { createSupabaseServiceRole } from "@/lib/supabase/server";
 import { getResend, FROM_EMAIL, ADMIN_EMAIL } from "@/lib/resend";
 import { bookingFormSchema, sanitizeText } from "@/lib/validation";
 import { verifyTurnstile } from "@/lib/turnstile";
@@ -109,7 +109,7 @@ export async function createBooking(formData: FormData) {
     return { error: "Selected payment method is not available." };
   }
 
-  const supabase = await createSupabaseServer();
+  const supabase = createSupabaseServiceRole();
 
   // Insert lead
   const { data: lead, error: leadError } = await supabase
