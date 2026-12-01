@@ -15,6 +15,24 @@ export async function login(formData: FormData) {
     redirect("/admin/login?error=missing");
   }
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+  const isConfigured =
+    Boolean(supabaseUrl) &&
+    Boolean(serviceRoleKey) &&
+    !supabaseUrl.includes("your-project") &&
+    !serviceRoleKey.includes("your-") &&
+    !serviceRoleKey.includes("0x");
+
+  if (!isConfigured) {
+    redirect(
+      "/admin/login?error=not_configured&message=" +
+        encodeURIComponent(
+          "Админка ещё не настроена. Нужно задать переменные окружения Supabase (NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY), развернуть схему базы данных (supabase/schema.sql + supabase/migrations/002_payments.sql) и создать администратора через scripts/seed.ts."
+        )
+    );
+  }
+
   const supabase = createSupabaseServiceRole();
   const { data: user, error } = await supabase
     .from("admin_users")
