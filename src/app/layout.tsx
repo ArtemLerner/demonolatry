@@ -3,6 +3,7 @@ import * as React from "react";
 import { Inter } from "next/font/google";
 import { Cormorant_Garamond } from "next/font/google";
 import Header from "@/components/layout/header";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const inter = Inter({
@@ -105,6 +106,7 @@ export default function RootLayout({
         <a href="#content" className="skip-link">Skip to content</a>
         <Header />
         {children}
+        <Analytics />
       </body>
     </html>
   );
