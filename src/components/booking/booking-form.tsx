@@ -36,7 +36,6 @@ export function BookingForm({
   const [status, setStatus] = React.useState<"idle" | "submitting" | "ok" | "error">("idle");
   const [serverMessage, setServerMessage] = React.useState("");
   const [turnstileToken, setTurnstileToken] = React.useState("");
-  const [hasPageCode, setHasPageCode] = React.useState(false);
 
   const service = serviceByKey(methods.getValues("service"));
 
@@ -48,8 +47,7 @@ export function BookingForm({
     formData.append("name", values.name);
     formData.append("email", values.email);
     formData.append("phone", values.phone);
-    formData.append("hasPageCode", values.hasPageCode ? "true" : "false");
-    formData.append("pageCode", values.pageCode || "");
+    formData.append("pageCode", values.pageCode);
     formData.append("service", values.service);
     formData.append("message", values.message);
     formData.append("consent", values.consent ? "true" : "false");
@@ -165,42 +163,19 @@ export function BookingForm({
                   />
                 )}
               />
-              <div className="space-y-3">
-                <div className="flex items-center gap-3 mb-2">
-                  <Controller
-                    name="hasPageCode"
-                    control={methods.control}
-                    render={({ field }) => (
-                      <input
-                        type="checkbox"
-                        checked={field.value === true}
-                        onChange={(e) => {
-                          field.onChange(e.target.checked);
-                          setHasPageCode(e.target.checked);
-                        }}
-                        className="w-4 h-4 text-crimson border-hairline focus:ring-crimson"
-                      />
-                    )}
-                  />
-                  <label className="text-sm font-medium text-ink cursor-pointer">
-                    I have a page code
-                  </label>
-                </div>
-                {hasPageCode && (
-                  <Controller
-                    name="pageCode"
-                    control={methods.control}
-                    render={({ field }) => (
-                      <Input
-                        label="Page code (full code)"
-                        placeholder="Enter your page code here"
-                        {...field}
-                        className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
-                      />
-                    )}
+              <Controller
+                name="pageCode"
+                control={methods.control}
+                render={({ field }) => (
+                  <Input
+                    label="Page code"
+                    placeholder="Enter your page code"
+                    {...field}
+                    required
+                    className="w-full rounded border border-hairline bg-surface text-ink px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-crimson"
                   />
                 )}
-              </div>
+              />
             </div>
           </div>
 

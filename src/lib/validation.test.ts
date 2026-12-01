@@ -7,7 +7,6 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      hasPageCode: true,
       pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
@@ -17,28 +16,11 @@ describe("bookingFormSchema", () => {
     expect(result.success).toBe(true);
   });
 
-  it("accepts a valid booking without page code", () => {
+  it("requires pageCode", () => {
     const result = bookingFormSchema.safeParse({
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      hasPageCode: false,
-      pageCode: "",
-      service: "consultation",
-      message: "Hello",
-      consent: true,
-      turnstileToken: "tok_123",
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it("requires pageCode when hasPageCode is true", () => {
-    const result = bookingFormSchema.safeParse({
-      name: "Artem",
-      email: "artem@example.com",
-      phone: "+1 (555) 000-0000",
-      hasPageCode: true,
-      pageCode: "",
       service: "consultation",
       message: "Hello",
       consent: true,
@@ -53,8 +35,7 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "+1 (555) 000-0000",
-      hasPageCode: false,
-      pageCode: "",
+      pageCode: "PAGE-123",
       service: "consultation",
       message: "Hello",
       consent: false,
@@ -69,8 +50,7 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "not-an-email",
       phone: "+1 (555) 000-0000",
-      hasPageCode: false,
-      pageCode: "",
+      pageCode: "PAGE-123",
       service: "consultation",
       message: "",
       consent: true,
@@ -84,8 +64,7 @@ describe("bookingFormSchema", () => {
       name: "Artem",
       email: "artem@example.com",
       phone: "",
-      hasPageCode: false,
-      pageCode: "",
+      pageCode: "PAGE-123",
       service: "consultation",
       message: "",
       consent: true,

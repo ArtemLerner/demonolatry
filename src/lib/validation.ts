@@ -19,9 +19,9 @@ const PHONE_SCHEMA = z
 
 const PAGE_CODE_SCHEMA = z
   .string()
+  .min(1, "Page code is required")
   .max(50, "Page code is too long")
-  .trim()
-  .optional();
+  .trim();
 
 const MESSAGE_SCHEMA = z
   .string()
@@ -33,7 +33,6 @@ export const bookingFormSchema = z.object({
   name: NAME_SCHEMA,
   email: EMAIL_SCHEMA,
   phone: PHONE_SCHEMA,
-  hasPageCode: z.boolean().default(false),
   pageCode: PAGE_CODE_SCHEMA,
   service: z.string().min(1, "Please select a service"),
   message: MESSAGE_SCHEMA,
@@ -41,14 +40,6 @@ export const bookingFormSchema = z.object({
     .boolean()
     .refine((v) => v === true, { message: "You must consent to the terms" }),
   turnstileToken: z.string().default(""),
-}).refine((data) => {
-  if (data.hasPageCode && (!data.pageCode || data.pageCode.trim().length === 0)) {
-    return false;
-  }
-  return true;
-}, {
-  path: ["pageCode"],
-  message: "Please enter the full page code",
 });
 
 export const newsletterSchema = z.object({
