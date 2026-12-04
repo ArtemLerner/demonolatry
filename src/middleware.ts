@@ -55,8 +55,27 @@ export async function middleware(request: NextRequest) {
     return securityHeaders(NextResponse.next());
   }
 
-  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const ADMIN_PATH = "/adm-7xK9mP2vR8qW3zL1";
+  const isAdminRoute = pathname === ADMIN_PATH || pathname.startsWith(ADMIN_PATH + "/");
   const isAdminApi = pathname.startsWith("/api/admin");
+
+  /* ════════════════════════════════════════════════════════════════════
+     0. Secret admin URL gate — without correct ADMIN_ACCESS_KEY, 404.
+        Even guessing the path is not enough; you also need the key.
+     ════════════════════════════════════════════════════════════════════ */
+  const adminAccessKey = process.env.ADMIN_ACCESS_KEY;
+  const urlKey = request.nextUrl.searchParams.get("key");
+
+  if (isAdminRoute || isAdminApi) {
+    // Old /admin path is dead — return 404, never redirect (leaks existence).
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+      return securityHeaders(new NextResponse(null, { status: 404 }));
+    }
+
+    if (!adminAccessKey || !urlKey || urlKey !== adminAccessKey) {
+      return securityHeaders(new NextResponse(null, { status: 404 }));
+    }
+  }
 
   /* ═════════════════════════════════════════════════════════════════
      1. Visitor tracking (public pages only)
@@ -86,11 +105,12 @@ export async function middleware(request: NextRequest) {
   }
 
   const session = request.cookies.get("session")?.value;
-  const isLogin = pathname === "/admin/login";
+  const isLogin = pathname === ADMIN_PATH + "/login";
 
   if (!session) {
     if (isLogin) return securityHeaders(NextResponse.next());
-    const loginUrl = new URL("/admin/login", request.url);
+    const loginUrl = new URL(ADMIN_PATH + "/login", request.url);
+    loginUrl.searchParams.set("key", urlKey || "");
     loginUrl.searchParams.set("callbackUrl", pathname);
     return securityHeaders(NextResponse.redirect(loginUrl));
   }

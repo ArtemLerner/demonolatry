@@ -264,7 +264,7 @@ export default async function AdminDashboard() {
               <h2 className="font-serif font-semibold text-cream text-lg">
                 Последние брони
               </h2>
-              <Link href="/admin/bookings" className="text-xs text-gold hover:underline no-underline">
+              <Link href="/adm-7xK9mP2vR8qW3zL1/bookings" className="text-xs text-gold hover:underline no-underline">
                 Все →
               </Link>
             </div>

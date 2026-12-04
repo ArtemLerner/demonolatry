@@ -64,7 +64,7 @@ export default async function AdminBookings() {
               size="sm"
               className="text-cream-muted hover:text-gold border-hairline"
             >
-              <Link href="/admin/dashboard">
+              <Link href="/adm-7xK9mP2vR8qW3zL1/dashboard">
                 ← Назад к панели
               </Link>
             </Button>

@@ -3,9 +3,9 @@ import { login } from "@/actions/admin";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; message?: string }>;
+  searchParams: Promise<{ error?: string; message?: string; key?: string }>;
 }) {
-  const { error, message } = await searchParams;
+  const { error, message, key } = await searchParams;
 
   return (
     <main className="min-h-screen bg-ink-bg flex items-center justify-center px-4">
@@ -50,6 +50,13 @@ export default async function LoginPage({
             Войти в систему
           </h2>
           <form action={login} className="space-y-5">
+            {key && (
+              <input
+                type="hidden"
+                name="admin_access_key"
+                value={key}
+              />
+            )}
             <div>
               <label className="block text-xs font-medium mb-1.5 text-cream uppercase tracking-wider">
                 Email

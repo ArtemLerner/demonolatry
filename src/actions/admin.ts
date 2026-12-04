@@ -26,9 +26,20 @@ export async function login(formData: FormData) {
   "use server";
   const email = String(formData.get("email") || "").trim().toLowerCase();
   const password = String(formData.get("password") || "");
+  const accessKey = String(formData.get("admin_access_key") || "");
+
+  const keyParam = accessKey ? `?key=${encodeURIComponent(accessKey)}` : "";
+
+  const loginUrl = (error: string, message?: string) => {
+    let url = `/adm-7xK9mP2vR8qW3zL1/login${keyParam}?error=${error}`;
+    if (message) {
+      url += `&message=${encodeURIComponent(message)}`;
+    }
+    return url;
+  };
 
   if (!email || !password) {
-    redirect("/admin/login?error=missing");
+    redirect(loginUrl("missing"));
   }
 
   // Rate limit per IP (10 login attempts per 10 minutes)
@@ -37,7 +48,7 @@ export async function login(formData: FormData) {
     const ipHash = sha256(ip);
     const limit = rateLimit(`login:${ipHash}`, 10, 10 * 60 * 1000);
     if (!limit.allowed) {
-      redirect("/admin/login?error=rate_limited");
+      redirect(loginUrl("rate_limited"));
     }
   }
 
@@ -52,10 +63,10 @@ export async function login(formData: FormData) {
 
   if (!isConfigured) {
     redirect(
-      "/admin/login?error=not_configured&message=" +
-        encodeURIComponent(
-          "Админка ещё не настроена. Нужно задать переменные окружения Supabase (NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY), развернуть схему базы данных (supabase/schema.sql + supabase/migrations/002_payments.sql) и создать администратора через scripts/seed.ts."
-        )
+      loginUrl(
+        "not_configured",
+        "Админка ещё не настроена. Нужно задать переменные окружения Supabase (NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY), развернуть схему базы данных (supabase/schema.sql + supabase/migrations/002_payments.sql) и создать администратора через scripts/seed.ts."
+      )
     );
   }
 
@@ -67,12 +78,12 @@ export async function login(formData: FormData) {
     .single();
 
   if (error || !user) {
-    redirect("/admin/login?error=invalid");
+    redirect(loginUrl("invalid"));
   }
 
   const valid = await compare(password, user.password_hash);
   if (!valid) {
-    redirect("/admin/login?error=invalid");
+    redirect(loginUrl("invalid"));
   }
 
   await createSession({
@@ -81,7 +92,7 @@ export async function login(formData: FormData) {
     role: user.role,
   });
 
-  redirect("/admin/dashboard");
+  redirect(`/adm-7xK9mP2vR8qW3zL1/dashboard${keyParam}`);
 }
 
 export async function logout() {
@@ -94,5 +105,5 @@ export async function logout() {
     path: "/",
     maxAge: 0,
   });
-  redirect("/admin/login");
+  redirect("/adm-7xK9mP2vR8qW3zL1/login");
 }
